@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-76 -66 392 366" width="392" height="366">
+  <style>
+    .caja{fill:none;stroke:#1F5C4A;stroke-width:1.2;stroke-dasharray:6 4}
+    .prohibido{fill:#DCE8E2;opacity:.55}
+    .cota{stroke:#8A6A1F;stroke-width:1}
+    .et{font:11px Manrope,sans-serif;font-weight:800;fill:#8A6A1F}
+    .es{font:9px Manrope,sans-serif;fill:#5A6360}
+  </style>
+  <rect class="prohibido" x="-40" y="-40" width="320" height="283"/>
+  <rect x="0" y="0" width="240" height="203" fill="#fff"/>
+  <path fill="#1F5C4A" fill-rule="evenodd" d="M68.3,0L85.61,35.11L113.03,94.75L120.24,108.22L171.7,0L188.54,7.7L186.61,13.47L187.09,15.87L188.54,16.83L190.46,16.83L192.38,14.91L194.31,10.58L218.36,22.12L213.07,33.19L210.18,43.77L209.7,52.42L211.14,62.04L214.99,71.18L221.72,79.84L226.53,83.69L232.79,87.05L240,88.5L240,104.85L224.13,105.33L222.2,107.25L222.2,109.66L223.65,111.1L240,111.58L240,155.35L224.61,155.35L222.2,157.76L222.69,160.16L225.09,161.6L240,161.6L240,202.97L200.08,202.97L200.08,186.13L197.68,183.25L194.79,183.73L193.35,185.65L193.35,202.97L163.53,202.48L157.76,106.77L156.79,101.48L152.95,98.6L150.54,98.6L147.17,101.48L120.24,157.76L93.31,101.48L90.9,99.08L88.98,98.6L85.61,99.56L83.69,101.48L82.73,103.41L82.24,109.66L76.47,202.97L46.65,202.97L46.65,185.65L44.25,183.25L41.36,183.73L39.92,186.13L39.92,202.97L0,202.48L0,161.6L15.39,161.6L17.8,159.68L17.8,157.27L15.87,155.35L0,154.87L0,111.58L16.35,111.1L18.28,109.18L18.28,107.25L16.35,105.33L0,104.85L0,88.98L9.62,86.09L16.83,81.28L24.05,73.11L28.86,62.53L30.3,55.79L30.3,45.69L26.93,32.71L22.12,22.12L45.69,10.58L48.58,15.87L49.54,16.83L51.94,16.83L53.87,13.95L51.46,8.18Z"/>
+  <rect class="caja" x="-40" y="-40" width="320" height="283"/>
+  <rect class="caja" x="0" y="0" width="240" height="203" stroke="#A9B5B0" stroke-dasharray="3 3"/>
+
+  <!-- cota de X: se proyecta el ancho del asta fuera del dibujo -->
+  <line class="cota" x1="0" y1="170" x2="0" y2="238" stroke-dasharray="3 3"/>
+  <line class="cota" x1="80" y1="170" x2="80" y2="238" stroke-dasharray="3 3"/>
+  <line class="cota" x1="0" y1="232" x2="80" y2="232"/>
+  <line class="cota" x1="0" y1="226" x2="0" y2="238"/>
+  <line class="cota" x1="80" y1="226" x2="80" y2="238"/>
+  <text class="et" x="40" y="250" text-anchor="middle">X</text>
+
+  <!-- cota del margen superior -->
+  <line class="cota" x1="120" y1="-40" x2="120" y2="0"/>
+  <line class="cota" x1="114" y1="-40" x2="126" y2="-40"/>
+  <line class="cota" x1="114" y1="0" x2="126" y2="0"/>
+  <text class="et" x="130" y="-16">0,5 X</text>
+
+  <line class="cota" x1="-40" y1="100" x2="0" y2="100"/>
+  <line class="cota" x1="-40" y1="94" x2="-40" y2="106"/>
+  <text class="et" x="-72" y="96">0,5 X</text>
+
+  <text class="es" x="-70" y="272">X = ancho del asta = 80 de 240 unidades</text>
+  <text class="es" x="-70" y="286">nada entra en la zona clara: ni texto, ni foto, ni borde, ni otro logo</text>
+</svg>

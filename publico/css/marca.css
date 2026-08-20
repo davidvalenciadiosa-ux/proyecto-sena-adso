@@ -1,0 +1,83 @@
+/* =====================================================================
+   MOLDE — Sistema de marca
+   ---------------------------------------------------------------------
+   Fuente única de los tokens. Las dos hojas de la aplicación importan
+   este archivo: antes había dos verdes distintos conviviendo (#2f6f5b
+   en el diseñador y #1f5c4a en el panel) y nadie lo había notado.
+
+   Las fuentes se sirven desde aquí, no desde Google: una petición menos
+   a un tercero y un tiempo de carga que es nuestro y medible.
+   IMPORTANTE: esta hoja NO la cargan la ficha pública ni el cierre de
+   producción. Esas pesan 9,7 KB y 5 KB y van con fuentes del sistema.
+   ===================================================================== */
+
+@font-face {
+    font-family: Manrope;
+    src: url(../fuentes/Manrope-var-latin.woff2) format('woff2-variations');
+    font-weight: 400 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: "DM Serif Display";
+    src: url(../fuentes/DMSerifDisplay-latin.woff2) format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+:root {
+    /* --- Color. Cada uno con su contraste medido sobre blanco -------- */
+    --verde:        #1F5C4A;   /* 7,81:1 · marca, CTA, selección        */
+    --verde-hondo:  #103E32;   /* 11,95:1 · titulares y fondos          */
+    --verde-claro:  #E7F1ED;   /* superficie de lo elegido              */
+    --salvia:       #DCE8E2;
+    --tinta:        #1A1F1D;   /* 16,70:1 · texto                       */
+    --suave:        #5A6360;   /* 6,05:1 · texto secundario             */
+    --papel:        #FFFFFF;
+    --fondo:        #F7F6F2;   /* marfil                                */
+    --arena:        #EDE6DA;
+    --borde:        #DDD9D2;
+    --oro:          #8A6A1F;   /* 5,05:1 · advertencia. NO usar #A66B1F,
+                                  que da 4,43:1 y no pasa AA            */
+    --oro-c:        #FBF3E0;
+    --rojo:         #A33B2A;   /* 6,53:1 · error                        */
+    --rojo-c:       #FBEAE7;
+    --acero:        #3B6F8F;   /* 5,45:1 · información                  */
+
+    /* --- Forma. Rejilla de 8 px ------------------------------------- */
+    --e1: 8px;  --e2: 16px; --e3: 24px; --e4: 32px; --e6: 48px; --e8: 64px;
+    --r:   12px;   /* tarjetas          */
+    --r-s: 8px;    /* controles         */
+    --r-g: 16px;   /* contenedores      */
+
+    /* --- Tipografía -------------------------------------------------- */
+    --tipo:   Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --titulo: "DM Serif Display", Georgia, serif;
+    --mono:   ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* Las cifras nunca bailan al recalcular. */
+.cifra, td.cifra, .precio-cifra, input[type="number"] {
+    font-variant-numeric: tabular-nums;
+}
+
+/* --- Logotipo en la cabecera ---------------------------------------- */
+.marca-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    color: var(--verde);
+}
+.marca-logo img { height: 1.6rem; width: auto; display: block; }
+.marca-logo span {
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    font-size: 1.02rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>MOLDE · Análisis del diseñador público</title>
+<style>
+@font-face{font-family:Manrope;src:url(../tipografia/Manrope-var-latin.woff2) format('woff2-variations');font-weight:400 800}
+@font-face{font-family:"DM Serif Display";src:url(../tipografia/DMSerifDisplay-latin.woff2) format('woff2');font-weight:400}
+@font-face{font-family:"Archivo Black";src:url(../tipografia/ArchivoBlack-latin.woff2) format('woff2');font-weight:400}
+
+:root{
+  --verde:#1F5C4A; --hondo:#103E32; --tinta:#1A1F1D; --marfil:#F7F6F2;
+  --salvia:#DCE8E2; --arena:#EDE6DA; --borde:#DDD9D2; --gris:#5A6360;
+  --ambar:#8A6A1F; --rojo:#A33B2A; --acero:#3B6F8F;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{counter-reset:pag;margin:0;font-family:Manrope,system-ui,sans-serif;font-size:8.7pt;line-height:1.45;
+     color:var(--tinta);background:#8b8b8b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.hoja{counter-increment:pag;width:210mm;height:297mm;background:#fff;padding:15mm 17mm 13mm;position:relative;
+      overflow:hidden;page-break-after:always;margin:0 auto 6mm}
+.hoja:last-child{page-break-after:auto}
+.hoja.oscura{background:var(--hondo);color:#fff}
+.hoja.crema{background:var(--marfil)}
+
+/* --- cabecera y pie corridos --- */
+.cab{position:absolute;top:8mm;left:17mm;right:17mm;display:flex;justify-content:space-between;
+     align-items:center;font-size:7pt;letter-spacing:.16em;font-weight:600;color:var(--gris)}
+.cab img{height:5.2mm;vertical-align:middle;margin-right:2.5mm}
+.pie{position:absolute;bottom:7mm;left:17mm;right:17mm;display:flex;justify-content:space-between;
+     font-size:7pt;letter-spacing:.1em;color:var(--gris)}
+.num{font-weight:800;color:var(--verde)}
+.pie .num::before{content:counter(pag)}
+
+/* --- tipografia --- */
+h1{font-family:"DM Serif Display",Georgia,serif;font-size:23pt;line-height:1.06;margin:0 0 3mm;
+   color:var(--hondo);font-weight:400;letter-spacing:-.01em}
+h2{font-family:"DM Serif Display",Georgia,serif;font-size:12.5pt;margin:5.5mm 0 2mm;color:var(--verde);
+   font-weight:400}
+h2:first-of-type{margin-top:0}
+h3{font-size:8.6pt;font-weight:800;letter-spacing:.06em;margin:3.5mm 0 1.4mm;color:var(--hondo)}
+p{margin:0 0 2.2mm}
+.capitulo{font-size:7.2pt;font-weight:800;letter-spacing:.24em;color:var(--verde);margin-bottom:2mm}
+.bajada{font-size:9.4pt;color:var(--gris);line-height:1.4;margin:0 0 4.5mm;max-width:140mm}
+.destacado{font-family:"DM Serif Display",Georgia,serif;font-size:12.5pt;line-height:1.25;
+           color:var(--hondo);margin:0 0 4mm}
+
+/* --- bloques --- */
+table{width:100%;border-collapse:collapse;font-size:7.6pt;margin:0 0 3mm}
+th{background:var(--hondo);color:#fff;text-align:left;padding:1.4mm 2mm;font-weight:700;
+   font-size:6.9pt;letter-spacing:.08em}
+td{padding:1.25mm 2mm;border-bottom:.4pt solid var(--borde);vertical-align:top}
+tr:nth-child(even) td{background:#FAFAF8}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+td b{color:var(--hondo)}
+
+.nota{background:var(--salvia);border-left:1.2mm solid var(--verde);padding:2.2mm 3mm;margin:0 0 2.8mm}
+.nota>b:first-child{display:block;font-size:7.4pt;letter-spacing:.06em;color:var(--hondo);margin-bottom:1mm}
+.alerta{background:#FBEAE7;border-left:1.2mm solid var(--rojo);padding:2.2mm 3mm;margin:0 0 2.8mm}
+.alerta>b:first-child{display:block;font-size:7.4pt;letter-spacing:.06em;color:var(--rojo);margin-bottom:1mm}
+.arena{background:var(--arena);border-left:1.2mm solid var(--ambar);padding:2.2mm 3mm;margin:0 0 2.8mm}
+.arena>b:first-child{display:block;font-size:7.4pt;letter-spacing:.06em;color:#6b520f;margin-bottom:1mm}
+th code{background:transparent;color:inherit;padding:0}
+code,.mono{font-family:"Cascadia Mono",Consolas,monospace;font-size:8pt;background:var(--marfil);
+     padding:.3mm 1mm;border-radius:1mm}
+pre{font-family:"Cascadia Mono",Consolas,monospace;font-size:6.9pt;line-height:1.45;
+    background:var(--marfil);border:.4pt solid var(--borde);padding:2.2mm 3mm;margin:0 0 2.8mm;
+    white-space:pre-wrap}
+ul{margin:0 0 2.2mm;padding-left:4.5mm}li{margin-bottom:.5mm}
+.cols{display:flex;gap:8mm}.cols>*{flex:1}
+.fichas{display:flex;gap:4mm;flex-wrap:wrap;margin-bottom:4mm}
+.ficha{border:.4pt solid var(--borde);padding:2mm;text-align:center;background:#fff;flex:1;min-width:26mm}
+.ficha img{display:block;margin:0 auto 2mm}
+.ficha span{font-size:6.6pt;letter-spacing:.08em;color:var(--gris);font-weight:600}
+.swatch{height:8mm;border:.4pt solid rgba(0,0,0,.12)}
+.si{color:#1F5C4A;font-weight:700}.no{color:#A33B2A;font-weight:700}
+</style></head><body>
+</head><body>
+
+<section class="hoja oscura" style="padding:0">
+  <div style="position:absolute;inset:0;padding:30mm 20mm 16mm;display:flex;flex-direction:column;justify-content:space-between">
+    <div>
+      <img src="../MOLDE_Symbol_White.svg" style="width:34mm;display:block;margin-bottom:10mm">
+      <div style="font-size:8pt;font-weight:800;letter-spacing:.24em;color:#7FB39F;margin-bottom:3mm">ANÁLISIS · PRIMERA PASADA</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:29pt;line-height:1.1;max-width:130mm">
+        El diseñador público,<br>medido</div>
+      <p style="color:#B9D3C9;font-size:10pt;margin-top:5mm;max-width:120mm">
+        Qué hace bien la página que ya existe, qué la separa del sistema de marca 1.1
+        y qué se rompe de verdad. Nueve hallazgos, todos con la medición al lado.</p>
+    </div>
+    <div style="border-top:.4pt solid #35604F;padding-top:4mm;color:#8FB5A6;font-size:8pt;line-height:1.6">
+      <code style="background:transparent;color:#B9D3C9">index.php?r=disenar</code> · 19.568 bytes · 0,39 s<br>
+      agosto 2026 · acompaña a MOLDE Brand System 1.1
+    </div>
+  </div>
+</section>
+
+<section class="hoja">
+  <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / ANÁLISIS</span><span>MÉTODO</span></div>
+  <div class="capitulo">CÓMO SE MIRÓ</div>
+  <h1>Método</h1>
+  <p class="bajada">Nada de esto sale de una impresión. Cada hallazgo tiene una medición
+     reproducible detrás, y uno de los hallazgos es justamente que una impresión mentía.</p>
+
+  <table>
+    <tr><th style="width:44mm">Qué se midió</th><th>Cómo</th></tr>
+    <tr><td><b>Desbordamiento horizontal</b></td><td><code>scrollWidth</code> contra <code>clientWidth</code> a 320, 360, 390, 414, 600 y 900 px, y listado de los elementos que cruzan el borde</td></tr>
+    <tr><td><b>Contraste</b></td><td>Fórmula WCAG 2.2 sobre los nueve pares texto/fondo que la página usa de verdad</td></tr>
+    <tr><td><b>Paleta y tipografía</b></td><td>Extracción de todos los hex y las declaraciones <code>font-family</code> de las hojas de estilo</td></tr>
+    <tr><td><b>Cobertura del riel</b></td><td>Búsqueda de <code>riel</code> y <code>umbral</code> en las cuatro capas: vista, CSS público, CSS de app y JS</td></tr>
+    <tr><td><b>Composición</b></td><td>Capturas a 1440 px y comparación contra el sistema 1.1</td></tr>
+  </table>
+
+  <div class="alerta"><b>UNA FALSA ALARMA, Y POR QUÉ IMPORTA</b>
+    La captura a 390 px salió con el texto cortado a media palabra y las fichas saliéndose por la derecha.
+    Parecía un defecto grave de responsive. <b>No lo era:</b> el navegador sin cabeza recorta la imagen al
+    ancho pedido pero no siempre maqueta con ese ancho. Medido de verdad, a 390 px el contenido ocupa
+    exactamente 390 px. El defecto real está en otro sitio y es más pequeño — hallazgo 04.
+    Una captura no es una medición.</div>
+
+  <h2>Lo que ya está bien, y no hay que tocar</h2>
+  <table>
+    <tr><th style="width:9mm"></th><th style="width:52mm">Acierto</th><th>Evidencia</th></tr>
+    <tr><td class="si">✓</td><td><b>Habla por intención, no por módulo</b></td><td>«¿Cómo te gusta que quede?» · «De qué tan pegada al cuerpo estamos hablando». Es el principio UX 01 del manual, ya implementado.</td></tr>
+    <tr><td class="si">✓</td><td><b>El dinero está bien escrito</b></td><td>$17.158 · $857.914. Pesos, separador de miles, sin decimales: cumple el capítulo 08 completo.</td></tr>
+    <tr><td class="si">✓</td><td><b>Todo el texto pasa AA</b></td><td>Nueve pares medidos, de 5,05:1 a 17,77:1. Ninguno por debajo de 4,5.</td></tr>
+    <tr><td class="si">✓</td><td><b>La curva de escala</b></td><td>Cinco barras, de $23.111 a $16.164, con la cantidad elegida resaltada. Muestra la decisión, no solo el resultado.</td></tr>
+    <tr><td class="si">✓</td><td><b>El diferenciador está en la página</b></td><td>«Las tallas grandes no cuestan lo mismo» aparece abajo, no escondido en una nota.</td></tr>
+    <tr><td class="si">✓</td><td><b>Mobile-first de verdad</b></td><td>Los estilos base son los del celular; las media queries solo añaden. Sin desbordes de 360 a 900 px.</td></tr>
+  </table>
+
+  <div class="nota"><b>COMPARACIÓN ÚTIL</b>
+    Las maquetas que acompañaban el manual 1.0 hacían <b>peor</b> las dos primeras cosas: navegaban por
+    módulo («Componentes · Bolsillos · Estampados») y mezclaban USD con COP en la misma tarjeta.
+    La página construida ya es mejor que su propia maqueta en lo que más cuesta acertar.</div>
+
+  <div class="pie"><span>MOLDE · Análisis del diseñador público · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<section class="hoja crema">
+  <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / ANÁLISIS</span><span>01–03</span></div>
+  <div class="capitulo">HALLAZGOS · LOS QUE CAMBIAN EL PRODUCTO</div>
+  <h1>Tres de fondo</h1>
+
+  <h2>01 · La marca no está puesta</h2>
+  <p>El encabezado dice <b>TRAZO</b>, en texto con <i>letter-spacing</i>, sin símbolo. No hay Manrope
+     ni DM Serif: toda la página corre en <code>system-ui</code>. Y hay <b>dos verdes distintos dentro
+     de la misma aplicación</b>:</p>
+  <table>
+    <tr><th>Dónde</th><th style="width:24mm">Verde</th><th style="width:26mm">Sobre blanco</th><th>Nota</th></tr>
+    <tr><td><code>disenar.css</code> — la puerta de entrada</td><td class="n">#2F6F5B</td><td class="n">5,92:1</td><td>No es el color de marca</td></tr>
+    <tr><td><code>app.css</code> — la app con sesión</td><td class="n">#1F5C4A</td><td class="n">7,81:1</td><td>Este sí</td></tr>
+  </table>
+  <p>Los dos pasan AA, así que no es un problema de accesibilidad: es que la primera pantalla que ve
+     un desconocido está pintada con un verde que no es el de la marca.</p>
+  <p><b>Arreglo:</b> un solo archivo de tokens que las dos hojas importen, el símbolo en el encabezado,
+     y las dos familias servidas desde <code>marca/tipografia/</code>. El manual 1.1 ya autoriza cargar
+     Manrope y DM Serif <b>aquí</b> — es sitio público, no es la pantalla del taller.</p>
+
+  <h2>02 · La mejor idea del producto no está en la puerta de entrada</h2>
+  <p>Las marcas del riel que avisan dónde una pieza deja de caber en el rollo —lo que el capítulo 10 del
+     manual define como el modo correcto de mostrar un umbral— existen, pero solo dentro de la zona
+     con sesión.</p>
+  <table>
+    <tr><th>Capa</th><th style="width:34mm">Menciones de <code>riel</code> / <code>umbral</code></th></tr>
+    <tr><td><code>publico/css/app.css</code> (con sesión)</td><td class="n"><b>12</b></td></tr>
+    <tr><td><code>publico/js/configurador.js</code> (con sesión)</td><td class="n"><b>3</b></td></tr>
+    <tr><td><code>publico/css/disenar.css</code> (público)</td><td class="n">0</td></tr>
+    <tr><td><code>publico/js/disenar.js</code> (público)</td><td class="n">0</td></tr>
+    <tr><td><code>vistas/disenar/pagina.php</code> (público)</td><td class="n">0</td></tr>
+  </table>
+  <div class="alerta"><b>POR QUÉ ES EL HALLAZGO MÁS CARO</b>
+    El escalón es lo único que MOLDE tiene y Zakeke, PrintXpand y Konfiwear no. Quien entra por primera
+    vez ve un configurador de camisetas más — bonito, claro, pero uno más. Ve el precio, no ve
+    <b>por qué ese precio</b>. La página tiene fichas, no rieles, así que el arreglo no es copiar el
+    componente: hay que decidir cómo se ve un umbral cuando la opción es una tarjeta y no un deslizador.</div>
+  <p><b>Camino más corto:</b> marcar en la propia ficha la opción que cruza el escalón —«esta sube la
+     tela un 33,9 % en tu rollo»— en el momento de elegir, no después.</p>
+
+  <div class="pie"><span>MOLDE · Análisis del diseñador público · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<section class="hoja crema">
+  <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / ANÁLISIS</span><span>03</span></div>
+  <div class="capitulo">HALLAZGOS · Y UNA CORRECCIÓN</div>
+  <h1>Lo que medí mal</h1>
+  <p class="bajada">Un análisis que no corrige sus propios errores no es un análisis:
+     es una opinión con tablas.</p>
+
+<h2>03 · El precio NO desaparece — me equivoqué</h2>
+<div class="alerta"><b>Corrección de la primera versión de este análisis</b>
+  Escribí que el precio se salía de pantalla al desplazarse y que había que ponerle
+  <code>position: sticky</code>. <b>Ya lo tenía</b>, desde la media query de 46 rem
+  (<code>disenar.css</code>, <code>.lienzo { position: sticky; top: 1.25rem }</code>),
+  y el precio vive dentro de ese bloque, no fuera.</div>
+<p>Medido: la columna izquierda mide <b>641 px</b> de alto a 900 px de ancho y <b>727 px</b>
+   a 1440. El precio termina justo en ese borde. En cualquier ventana de <b>750 px de alto
+   o más</b> —que son casi todas— el bloque entero cabe y queda fijo mientras se recorren
+   las preguntas. La relación causa-efecto se ve.</p>
+<table>
+  <tr><th>Ancho</th><th style="width:34mm">Alto de la columna</th><th>¿Cabe en una ventana de 900 px?</th></tr>
+  <tr><td class="n">900</td><td class="n">641 px</td><td><span class="si">sí, sobran 259</span></td></tr>
+  <tr><td class="n">1440</td><td class="n">727 px</td><td><span class="si">sí, sobran 173</span></td></tr>
+</table>
+<h3>Por qué me equivoqué, que es lo que importa</h3>
+<p>Por mirar una captura de página completa en vez de medir. En una captura de página
+   entera el navegador <b>anula el <code>sticky</code></b> y dibuja cada elemento en su
+   posición natural, así que la columna izquierda aparecía terminando arriba mientras la
+   derecha seguía. Es <b>la segunda vez en este mismo análisis</b> que una captura me
+   miente sobre esta página: la primera fue el falso desbordamiento a 390 px.</p>
+<div class="nota"><b>La regla que queda</b>
+  En esta página, una captura no vale como evidencia de nada que dependa del desplazamiento
+  o del ancho de ventana. Solo cuenta lo que devuelva una medición en el navegador.</div>
+<h2>Lo que sí quedaba por hacer, y ya está hecho</h2>
+<table>
+  <tr><th style="width:52mm">Defecto</th><th>Estado</th></tr>
+  <tr><td>Desbordaba 15 px a 320 px</td><td><span class="si">Corregido</span> · <code>repeat(auto-fit, minmax(4.5rem, 1fr))</code>. Medido de nuevo a 320/360/390/414/900/1440: sin desbordes.</td></tr>
+  <tr><td>Dos verdes en la misma aplicación</td><td><span class="si">Corregido</span> · un solo <code>marca.css</code> con los tokens; <code>#2F6F5B</code> eliminado.</td></tr>
+  <tr><td>Sin símbolo ni tipografía de marca</td><td><span class="si">Corregido</span> · símbolo en la cabecera, Manrope y DM Serif servidas desde el propio dominio.</td></tr>
+  <tr><td>Lo elegido se distinguía solo por color</td><td><span class="si">Corregido</span> · palomita dibujada además del color.</td></tr>
+</table>
+<div class="pie"><span>MOLDE · Análisis del diseñador público · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<section class="hoja">
+  <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / ANÁLISIS</span><span>04–09</span></div>
+  <div class="capitulo">HALLAZGOS · LOS DE OFICIO</div>
+  <h1>Seis de acabado</h1>
+
+  <h2>04 · Desborda a 320 px, y se sabe por qué</h2>
+  <table>
+    <tr><th style="width:20mm">Ancho</th><th style="width:26mm">Viewport</th><th style="width:26mm">Contenido</th><th>Resultado</th></tr>
+    <tr><td class="n"><b>320</b></td><td class="n">320</td><td class="n"><b>335</b></td><td><span class="no">desborda +15 px</span></td></tr>
+    <tr><td class="n">360</td><td class="n">360</td><td class="n">360</td><td><span class="si">ok</span></td></tr>
+    <tr><td class="n">390</td><td class="n">390</td><td class="n">390</td><td><span class="si">ok</span></td></tr>
+    <tr><td class="n">414</td><td class="n">414</td><td class="n">414</td><td><span class="si">ok</span></td></tr>
+    <tr><td class="n">600 · 900</td><td class="n">600 · 900</td><td class="n">600 · 900</td><td><span class="si">ok</span></td></tr>
+  </table>
+  <p>El culpable, señalado por la medición: los dos <code>div.remate-caja</code>, de 316 px de ancho,
+     empezando en 18 y llegando a 335. La causa está una capa más abajo, en
+     <code>.tallas { grid-template-columns: repeat(4, 1fr) }</code>: el mínimo implícito de <code>1fr</code>
+     es <code>min-content</code>, y una cifra como <b>$18.997</b> no se deja encoger. Cuatro columnas
+     que no ceden más el <i>padding</i> de la caja se pasan del viewport.</p>
+  <pre>.tallas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* o, mejor, que se parta en dos filas en pantallas diminutas: */
+.tallas { grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); }</pre>
+  <p style="font-size:8.4pt;color:var(--gris)">320 px es un iPhone SE de primera generación y varios
+     Android de gama baja. No es mayoría, pero es exactamente el teléfono de quien todavía no sabe
+     si puede permitirse mandar a hacer 50 camisetas.</p>
+
+  <h2>05 · La prenda no cambia lo suficiente</h2>
+  <p>El dibujo responde al color y a las medidas. No responde a <b>bolsillo, estampado normal, estampado
+     a todo color, alto relieve ni bordado</b>: cinco de las siete preguntas no se ven en la camiseta.
+     El capítulo 06 del manual pide que la prenda sea el objeto que la persona está construyendo, y hoy
+     la mitad de lo que construye es invisible.</p>
+
+  <h2>06 · Todas las preguntas pesan lo mismo</h2>
+  <p>«¿Le ponemos bolsillo?» y «¿Cuántas vas a mandar a hacer?» tienen idéntica jerarquía visual: mismo
+     recuadro, mismo tamaño de título, misma posición. La primera mueve el precio unos cientos de pesos;
+     la segunda lo mueve un <b>30 %</b>. La página no distingue una decisión menor de la decisión más
+     cara de la pantalla.</p>
+
+  <h2>07 · Huérfanos en las rejillas</h2>
+  <p>Tres listas tienen cinco opciones en una rejilla de dos columnas, así que <b>Bordado</b>,
+     <b>Felpa (tipo buzo)</b> y <b>200</b> quedan solos en su fila. Además las fichas no igualan altura:
+     las de una línea y las de tres conviven en la misma fila. Se arregla con
+     <code>align-items: stretch</code> y decidiendo si la quinta opción va sola a lo ancho o si la
+     rejilla pasa a tres columnas desde tableta.</p>
+
+  <h2>08 · El estado elegido se apoya casi solo en el color</h2>
+  <p>Una ficha seleccionada se marca con fondo verde muy claro y borde verde. El borde tiene contraste
+     suficiente para sobrevivir en escala de grises (5,92:1), así que no es un fallo de accesibilidad;
+     pero el capítulo 07 pide <b>color más texto o icono</b>, y una marca de verificación en la esquina
+     cuesta nada y quita toda duda.</p>
+
+  <h2>09 · El encabezado no lleva a ningún sitio</h2>
+  <p>Arriba solo hay «TRAZO» y «Entrar». Falta lo que el capítulo 10 llama navegación por intención:
+     esta pantalla es el <b>Diseñador</b>, y no existe todavía ni Inicio, ni Proveedores, ni Producción,
+     ni Aprendizaje. Quien termina de armar su camiseta no tiene a dónde ir.</p>
+
+  <div class="pie"><span>MOLDE · Análisis del diseñador público · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<section class="hoja crema">
+  <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / ANÁLISIS</span><span>ORDEN</span></div>
+  <div class="capitulo">EN QUÉ ORDEN</div>
+  <h1>Qué haría primero</h1>
+  <p class="bajada">Ordenado por lo que cambia para quien entra, no por lo que cuesta arreglar.</p>
+
+  <table>
+    <tr><th style="width:8mm">#</th><th style="width:50mm">Cambio</th><th style="width:20mm">Esfuerzo</th><th>Qué gana</th></tr>
+    <tr><td class="num">1</td><td><b>Precio pegajoso</b></td><td>3 líneas de CSS</td><td>«Costo vivo» empieza a existir. Es el mejor retorno de la lista.</td></tr>
+    <tr><td class="num">2</td><td><b>minmax(0,1fr) en .tallas</b></td><td>1 línea</td><td>Cierra el único defecto medible de maquetación.</td></tr>
+    <tr><td class="num">3</td><td><b>Tokens, símbolo y fuentes</b></td><td>Media tarde</td><td>La puerta de entrada deja de tener un verde que no es el de la marca.</td></tr>
+    <tr><td class="num">4</td><td><b>El umbral en la ficha</b></td><td>El más grande</td><td>Lo único que MOLDE tiene y el mercado no, visible sin registrarse.</td></tr>
+    <tr><td class="num">5</td><td><b>Jerarquía de la pregunta de cantidad</b></td><td>Pequeño</td><td>La decisión del 30 % deja de parecer la del bolsillo.</td></tr>
+    <tr><td class="num">6</td><td><b>Bolsillo y estampado en el dibujo</b></td><td>Mediano</td><td>La prenda vuelve a ser el objeto que se construye.</td></tr>
+    <tr><td class="num">7</td><td><b>Rejillas y marca de verificación</b></td><td>Pequeño</td><td>Acabado.</td></tr>
+    <tr><td class="num">8</td><td><b>Navegación por intención</b></td><td>Depende del alcance</td><td>Hay a dónde ir después de armar la camiseta.</td></tr>
+  </table>
+
+  <h2>Lo que falta por mirar</h2>
+  <p>Esta pasada cubrió el diseñador público. Todavía sin analizar:</p>
+  <ul>
+    <li>El panel con sesión: referencias, insumos y producciones.</li>
+    <li>La ficha en PDF, contra las reglas de fotocopia del capítulo 11.</li>
+    <li>La pantalla de cierre de producción — la más importante del producto.</li>
+    <li>Teclado y lector de pantalla en el recorrido completo.</li>
+    <li>Qué se ve realmente en un teléfono de verdad, no en un navegador sin cabeza.</li>
+  </ul>
+
+  <div class="nota"><b>UNA COSA QUE NO ES UN HALLAZGO</b>
+    La página no tiene ningún problema de contraste. Los nueve pares medidos pasan AA, y cinco pasan AAA.
+    Eso no es suerte: los colores de <code>disenar.css</code> están elegidos con cuidado, y de hecho
+    el ámbar y el rojo que usa son <b>mejores</b> que los que proponía el manual 1.0. Por eso el manual
+    1.1 los adoptó.</div>
+
+  <div class="pie"><span>MOLDE · Análisis del diseñador público · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<section class="hoja crema">
+ <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / ANÁLISIS</span><span>CONSTRUIDO</span></div>
+ <div class="capitulo">LO QUE SE CONSTRUYÓ</div>
+ <h1>El escalón, en<br>la puerta de entrada</h1>
+ <p class="bajada">El hallazgo 02 decía que la mejor idea del producto no estaba donde entra
+    la gente. Ya está. Y con ella aparecieron dos cifras que había que corregir.</p>
+
+ <h2>El eje</h2>
+ <p>Las cuatro opciones de corte no son categorías: son <b>48, 52, 56 y 60 cm</b> de ancho de
+    pecho. Puestas sobre una regla, debajo se dibuja el punto exacto donde cada talla deja de
+    caber a lo ancho del rollo. Arriba, cada ficha dice cuánta tela más gasta.</p>
+
+ <img src="eje_comparacion.png" style="width:100%;display:block;border:.4pt solid var(--borde)">
+
+ <div class="nota"><b>Lo que hay que mirar</b>
+   Es la misma pantalla, las mismas cuatro opciones, en las mismas posiciones. Lo único que
+   cambió es el rollo. <b>Los puntos no se movieron y las marcas sí.</b> Arriba solo cruzan
+   la M y la S, y lo hacen antes de la primera opción; abajo cruzan las cuatro tallas, justo
+   en medio de la decisión. Ninguna tabla de recargos puede animar eso, porque en una tabla
+   de recargos no hay nada que mover.</div>
+
+ <h2>Las dos cifras que no reproducían</h2>
+ <table>
+  <tr><th style="width:44mm">Lo que decía el proyecto</th><th style="width:26mm">¿Reproduce?</th><th>Lo que da el motor</th></tr>
+  <tr><td><b>+2,1 %</b> de tela en rollo de 1,50 m</td><td><span class="si">Sí</span></td><td>+1,0 a +2,2 % según cantidad; <b>+1,6 %</b> con 50 unidades</td></tr>
+  <tr><td><b>+80,7 %</b> en rollo de 1,20 m</td><td><span class="no">No, por lote</span></td><td><b>+33,9 %</b>. El +80,7 % es una cifra POR TALLA: las que cruzan suben <b>+87 %</b>, las que ya habían cruzado no se mueven</td></tr>
+  <tr><td><b>$218.517</b> de pérdida</td><td><span class="no">No</span></td><td>Entre <b>$23.861 y $159.071</b> según el corte y el rollo</td></tr>
+ </table>
+ <p>El argumento no se cae: se afina. La pérdida por precio único <b>no es constante</b> — se
+    dispara justo cuando el corte elegido deja unas tallas a un lado del escalón y otras al
+    otro. Eso es más difícil de decir y bastante más difícil de refutar que un número suelto.</p>
+ <div class="arena"><b>Y no va a volver a pasar</b>
+   Las cifras dejaron de escribirse a mano. El eje las calcula en vivo, y
+   <code>cli\pruebas_escalon.php</code> comprueba en cada ejecución que la pantalla y el motor
+   digan lo mismo. Si dejan de coincidir, la suite falla. La auditoría completa está en
+   <code>docserificacion_cifras.md</code>.</div>
+
+ <div class="pie"><span>MOLDE · Análisis del diseñador público · agosto 2026</span><span class="num"></span></div>
+</section>
+
+</body></html>

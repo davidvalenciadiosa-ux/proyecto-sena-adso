@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Mobile-first: la mayoría de usuarias entran desde el celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Talleres · MOLDE</title>
+    <link rel="stylesheet" href="/trazo/publico/css/app.css">
+    <link rel="icon" href="/trazo/publico/img/MOLDE_Micro.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="barra">
+    <a class="marca-logo" href="index.php?r=referencias">
+        <img src="/trazo/publico/img/MOLDE_Symbol_Green.svg" alt="" width="26" height="22">
+        <span>MOLDE</span>
+    </a>
+
+            <!-- Navegacion por intencion, no por tabla: lo que la persona
+             quiere hacer, en el orden en que lo hace. -->
+        <nav class="nav">
+            <a href="index.php?r=panel">Inicio</a>
+            <a href="index.php?r=referencias">Prendas</a>
+            <a href="index.php?r=insumos">Precios</a>
+            <a href="index.php?r=talleres">Talleres</a>
+            <a href="index.php?r=producciones">Producciones</a>
+        </nav>
+        <form method="post" action="index.php?r=salir" class="nav-salir">
+            <input type="hidden" name="_csrf" value="d698a51af10e8496aa2aa4d1da44ddfeee40fd3696766c5db2a25000f33a4fec">            <button type="submit" class="enlace-boton">Usuario de prueba · Salir</button>
+        </form>
+    </header>
+
+<main class="contenedor">
+
+    
+    <div class="encabezado-seccion">
+    <h1>Talleres</h1>
+    <a class="boton boton-pequeno" href="index.php?r=talleres%2Feditar">Nuevo taller</a>
+</div>
+
+<div class="tarjeta">
+    <p>
+        Tu agenda de a quién le mandas a hacer. Sirve para que cada producción
+        apunte a un taller de verdad y no a un nombre escrito a mano: así, cuando
+        dos producciones no cuadran, el sistema puede decirte <strong>en cuál de
+        los dos talleres</strong> pasó.
+    </p>
+    <p class="nota">
+        Aquí no hay estrellas ni reseñas. La puntualidad no se pregunta: sale de
+        comparar la fecha que pactaste con la que te entregaron. Es tu histórico,
+        no la opinión de nadie.
+    </p>
+</div>
+
+<section class="tarjeta">
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>Taller</th>
+                <th class="ocultar-movil">Contacto</th>
+                <th>Tu histórico</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+                            <tr>
+                    <td>
+                        <strong>Confecciones El Poblado</strong>
+                                                    <span class="marca-estimado">del catálogo</span>
+                                                <span class="meta">Envigado</span>
+                    </td>
+                    <td class="ocultar-movil">
+                                                    Punto y terminación                                                            <span class="meta">604 000 0012</span>
+                                                                        </td>
+                    <td>
+                                                    <span class="meta">todavía no le has mandado nada</span>
+                                            </td>
+                    <td class="acciones">
+                                                    <span class="meta">no se edita</span>
+                                            </td>
+                </tr>
+                            <tr>
+                    <td>
+                        <strong>Taller Satélite La 33</strong>
+                                                    <span class="marca-estimado">del catálogo</span>
+                                                <span class="meta">Medellín</span>
+                    </td>
+                    <td class="ocultar-movil">
+                                                    Confección plana y punto                                                            <span class="meta">604 000 0011</span>
+                                                                        </td>
+                    <td>
+                                                    <span class="meta">todavía no le has mandado nada</span>
+                                            </td>
+                    <td class="acciones">
+                                                    <span class="meta">no se edita</span>
+                                            </td>
+                </tr>
+                    </tbody>
+    </table>
+</section>
+
+</main>
+
+<footer class="pie">
+    MOLDE · Software de costeo para confección
+</footer>
+
+</body>
+</html>

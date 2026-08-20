@@ -1,0 +1,10 @@
+/* Fuentes de marca MOLDE, servidas desde el propio dominio.
+   Solo el subconjunto latino: es lo unico que la interfaz escribe.
+   Servirlas nosotros evita una peticion a un tercero y hace que el
+   tiempo de carga sea medible y nuestro. */
+@font-face{font-family:Manrope;src:url(Manrope-var-latin.woff2) format('woff2-variations');
+           font-weight:400 800;font-display:swap}
+@font-face{font-family:"DM Serif Display";src:url(DMSerifDisplay-latin.woff2) format('woff2');
+           font-weight:400;font-display:swap}
+@font-face{font-family:"Archivo Black";src:url(ArchivoBlack-latin.woff2) format('woff2');
+           font-weight:400;font-display:swap}

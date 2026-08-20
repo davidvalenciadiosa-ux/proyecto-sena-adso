@@ -1,0 +1,450 @@
+/* =====================================================================
+   TRAZO — Diseñador público
+   ---------------------------------------------------------------------
+   Pantalla para alguien que no sabe nada de confección y no tiene por
+   qué. Todo grande, todo tocable, cero jerga.
+
+   Mobile-first: la mitad de la gente va a llegar por un enlace de
+   WhatsApp desde el celular.
+   ===================================================================== */
+
+@import url("marca.css");
+
+/* Los tokens viven en marca.css. Aqui solo queda el alias que usaba
+   esta hoja antes de que existiera el sistema. */
+:root { --verde-c: var(--verde-claro); }
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--tinta);
+    font: 16px/1.55 var(--tipo);
+}
+
+/* --- Cabecera -------------------------------------------------------- */
+
+.cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1.15rem;
+    background: var(--papel);
+    border-bottom: 1px solid var(--borde);
+}
+
+.acceso { color: var(--suave); text-decoration: none; font-size: 0.88rem; }
+.acceso:hover { color: var(--verde); }
+
+/* --- Portada --------------------------------------------------------- */
+
+.portada { padding: 2rem 1.15rem 1.25rem; max-width: 46rem; margin: 0 auto; }
+.portada h1 { font-size: 1.75rem; line-height: 1.15; margin: 0 0 0.6rem; letter-spacing: -0.01em; }
+.portada p { margin: 0; color: var(--suave); font-size: 1rem; }
+
+/* --- Estructura ------------------------------------------------------ */
+
+.taller { max-width: 68rem; margin: 0 auto; padding: 0 1.15rem 2rem; display: grid; gap: 1.25rem; }
+
+/* --- La prenda ------------------------------------------------------- */
+
+.lienzo { display: grid; gap: 1rem; }
+
+.prenda {
+    background: var(--papel);
+    border: 1px solid var(--borde);
+    border-radius: var(--r);
+    padding: 1.25rem 1rem 1rem;
+    text-align: center;
+}
+
+#dibujo { width: 100%; max-height: 46vh; display: block; }
+
+/* Sin transición en el trazado: debe seguir al dedo sin retraso. El
+   color sí puede permitirse una. */
+#cuerpo { transition: fill 0.18s ease; }
+
+.paleta { display: flex; justify-content: center; gap: 0.6rem; margin-top: 0.9rem; }
+
+.tono {
+    width: 2.1rem; height: 2.1rem; border-radius: 50%;
+    background: var(--t); border: 2px solid var(--borde);
+    cursor: pointer; padding: 0;
+}
+.tono.elegido { border-color: var(--tinta); transform: scale(1.12); }
+
+.medida-viva { margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--suave); }
+
+/* --- El precio ------------------------------------------------------- */
+
+.precio {
+    background: var(--papel);
+    border: 1px solid var(--borde);
+    border-radius: var(--r);
+    padding: 1.25rem;
+}
+
+.precio-rotulo { margin: 0; font-size: 0.78rem; text-transform: uppercase;
+                 letter-spacing: 0.08em; color: var(--suave); }
+
+.precio-cifra {
+    margin: 0.15rem 0 0.2rem;
+    font-size: 3rem; font-weight: 800; line-height: 1;
+    color: var(--verde); letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.precio-pie { margin: 0; color: var(--suave); font-size: 0.9rem; }
+
+/* Mientras recalcula se atenúa apenas. No se vacía: un número que
+   parpadea en cada toque se siente roto. */
+body.calculando .precio-cifra { opacity: 0.5; }
+
+.aviso-salto {
+    margin-top: 1rem; padding: 0.85rem 0.95rem;
+    background: var(--oro-c); border-radius: 10px;
+    font-size: 0.88rem; line-height: 1.45; color: #6b5215;
+}
+
+.desglose { margin-top: 1rem; border-top: 1px solid var(--borde); padding-top: 0.75rem; }
+.desglose summary { cursor: pointer; font-size: 0.9rem; color: var(--suave); }
+.desglose ul { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+.desglose li { display: flex; justify-content: space-between; gap: 1rem;
+               padding: 0.45rem 0; border-bottom: 1px solid var(--borde); font-size: 0.92rem; }
+.desglose li:last-child { border-bottom: none; }
+.desglose li.sutil { color: var(--suave); font-size: 0.84rem; }
+.desglose b { font-variant-numeric: tabular-nums; }
+
+.microcopia { margin: 0.85rem 0 0; font-size: 0.78rem; color: var(--suave); line-height: 1.45; }
+
+/* --- Controles ------------------------------------------------------- */
+
+.controles { display: grid; gap: 1rem; }
+
+.grupo {
+    background: var(--papel);
+    border: 1px solid var(--borde);
+    border-radius: var(--r);
+    padding: 1.1rem;
+    margin: 0;
+}
+
+.grupo legend { font-weight: 700; font-size: 1.02rem; padding: 0; }
+.ayuda { margin: 0.15rem 0 0.85rem; color: var(--suave); font-size: 0.86rem; }
+
+.fichas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; align-items: stretch; }
+
+/* Fichas grandes y tocables. El radio real se esconde pero sigue ahí:
+   el teclado y el lector de pantalla funcionan igual. */
+.ficha {
+    position: relative;
+    display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.85rem 0.9rem;
+    border: 2px solid var(--borde); border-radius: 11px;
+    cursor: pointer; background: var(--papel);
+    transition: border-color 0.12s ease, background 0.12s ease;
+    min-height: 3.4rem;
+}
+.ficha:hover { border-color: #c9c3b8; }
+
+.ficha input {
+    position: absolute; opacity: 0; width: 0; height: 0;
+}
+.ficha:focus-within { outline: 3px solid #a9d3c4; outline-offset: 2px; }
+
+.ficha.elegida { border-color: var(--verde); background: var(--verde-c); }
+
+/* La elegida no se distingue solo por color: lleva una palomita dibujada.
+   Regla del capitulo 06 del manual, y de la WCAG 1.4.1 antes que eso.
+   Va con currentColor y sin texto, asi que no la lee el lector de
+   pantalla: el estado real ya lo da el radio que hay debajo. */
+.ficha.elegida::after {
+    content: "";
+    position: absolute; top: 0.55rem; right: 0.6rem;
+    width: 0.85rem; height: 0.5rem;
+    border-left: 2.5px solid var(--verde);
+    border-bottom: 2.5px solid var(--verde);
+    transform: rotate(-45deg);
+}
+.ficha.elegida .ficha-nombre { padding-right: 1.3rem; }
+
+.ficha-nombre  { font-weight: 600; font-size: 0.95rem; }
+.ficha-detalle { font-size: 0.78rem; color: var(--suave); line-height: 1.35; }
+
+/* --- Cuánto cuesta según cuántas (la curva de escala, sin el nombre) -- */
+
+.escala { margin-top: 1rem; display: grid; gap: 0.35rem; }
+
+.escala-fila { display: grid; grid-template-columns: 2.8rem 1fr 5rem;
+               align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+
+.escala-n { color: var(--suave); font-variant-numeric: tabular-nums; }
+.escala-barra { height: 1.4rem; background: var(--fondo); border-radius: 5px; overflow: hidden; }
+.escala-barra i { display: block; height: 100%; background: #dfe8e4; }
+.escala-p { text-align: right; font-variant-numeric: tabular-nums; }
+
+.escala-actual .escala-n { font-weight: 800; color: var(--tinta); }
+.escala-actual .escala-barra i { background: var(--verde); }
+.escala-actual .escala-p { font-weight: 700; }
+
+/* --- Remate ---------------------------------------------------------- */
+
+.remate {
+    max-width: 68rem; margin: 0 auto; padding: 0 1.15rem 2.5rem;
+    display: grid; gap: 1.25rem;
+}
+
+.remate-caja {
+    background: var(--papel); border: 1px solid var(--borde);
+    border-radius: var(--r); padding: 1.35rem;
+}
+.remate-caja h2 { margin: 0 0 0.6rem; font-size: 1.15rem; }
+.remate-caja p { margin: 0 0 0.7rem; color: var(--suave); font-size: 0.94rem; }
+.remate-caja p:last-child { margin-bottom: 0; }
+.remate-caja a { color: var(--verde); }
+
+.tallas {
+    display: grid;
+    /* minmax(0,...) y no 1fr a secas: el minimo implicito de 1fr es
+       min-content, y una cifra como $18.997 no se deja encoger. A 320 px
+       eso desbordaba la caja 15 px. Con auto-fit ademas parte en dos filas. */
+    grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+    gap: 0.5rem; margin: 1rem 0;
+}
+
+.talla {
+    display: flex; flex-direction: column; gap: 0.1rem; text-align: center;
+    padding: 0.7rem 0.35rem; border: 1px solid var(--borde); border-radius: 10px;
+}
+.talla-n { font-weight: 800; font-size: 0.95rem; }
+.talla-c { font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.talla-d { font-size: 0.7rem; color: var(--oro); }
+
+.perdida { margin: 0; font-size: 0.94rem; color: var(--tinta) !important; }
+
+.pie { text-align: center; padding: 1.5rem 1rem 2.5rem; color: var(--suave); font-size: 0.8rem; }
+
+/* =====================================================================
+   DESDE TABLETA
+   ===================================================================== */
+
+@media (min-width: 46rem) {
+    .portada { padding-top: 3rem; }
+    .portada h1 { font-size: 2.4rem; }
+    .portada p { font-size: 1.1rem; max-width: 34rem; }
+
+    .taller { grid-template-columns: 1fr 1fr; align-items: start; }
+
+    /* El dibujo y el precio se quedan a la vista mientras se mueven los
+       controles: es la relación causa-efecto que hay que poder ver. */
+    .lienzo { position: sticky; top: 1.25rem; }
+
+    .fichas { grid-template-columns: repeat(2, 1fr); }
+    .remate { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 64rem) {
+    .precio-cifra { font-size: 3.5rem; }
+    .tallas { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
+
+/* =====================================================================
+   EL EJE DEL ESCALÓN
+   ---------------------------------------------------------------------
+   Las cuatro opciones de corte no son categorías: son 48, 52, 56 y 60 cm
+   de ancho de pecho. Sobre una regla se puede dibujar debajo el punto
+   exacto donde cada talla deja de caber a lo ancho del rollo.
+
+   Al cambiar de tela los puntos NO se mueven y las marcas SÍ. Ese gesto
+   es el argumento entero del producto, y es lo único que una tabla de
+   recargos no puede imitar: en una tabla no hay nada que mover.
+
+   D-22: las marcas están ANTES de elegir. Un aviso que salta al cruzar se
+   lee como error y la persona deshace; una marca que ya estaba se lee
+   como información y la persona decide.
+
+   Y el color no es rojo a propósito. En la zona con sesión cruzar un
+   umbral usa --alerta porque ahí se afina una referencia propia. En la
+   puerta de entrada cruzar un escalón no es un error: es una decisión
+   cara. Ámbar #8A6A1F, que pasa AA con 5,05:1.
+   ===================================================================== */
+
+.eje {
+    margin-top: 1.15rem;
+    padding: 1rem 1.1rem 0.9rem;
+    background: var(--fondo);
+    border-radius: var(--r-s);
+}
+
+.eje-titulo {
+    margin: 0 0 0.9rem;
+    font-size: 0.76rem; font-weight: 800;
+    letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--suave);
+}
+
+.eje-regla {
+    position: relative;
+    height: 4.6rem;
+    margin: 0 0.9rem;
+}
+
+.eje-linea {
+    position: absolute; left: 0; right: 0; top: 1.85rem;
+    height: 3px; border-radius: 2px;
+    background: #cfcabf;
+}
+
+/* --- Las marcas de umbral, una por talla ---------------------------- */
+
+.eje-marca {
+    position: absolute; top: 0.95rem;
+    width: 2px; height: 1.75rem;
+    background: var(--oro);
+    transform: translateX(-1px);
+    /* Se mueven al cambiar de tela. Es el gesto que demuestra el
+       argumento, así que tiene que verse — pero corto. */
+    transition: left 0.2s ease;
+}
+
+.eje-marca-rotulo {
+    position: absolute; top: 0;
+    font-size: 0.66rem; font-weight: 800;
+    letter-spacing: 0.04em; color: var(--oro);
+    transform: translateX(-50%);
+    transition: left 0.2s ease;
+    white-space: nowrap;
+}
+
+/* Cuando dos marcas caen casi encima, el rótulo estorba y la raya no.
+   Se calla el rótulo y se deja la raya, que es el dato. */
+.eje-marca-rotulo.muda { display: none; }
+
+/* --- Los puntos de cada opción -------------------------------------- */
+
+.eje-punto {
+    position: absolute; top: 1.42rem;
+    width: 0.85rem; height: 0.85rem;
+    margin-left: -0.425rem;
+    border-radius: 50%;
+    background: var(--papel);
+    border: 3px solid #cfcabf;
+    transition: border-color 0.12s ease, background 0.12s ease;
+}
+.eje-punto.elegido {
+    background: var(--verde);
+    border-color: var(--verde);
+    box-shadow: 0 0 0 5px var(--verde-claro);
+}
+
+/* El nombre debajo del punto. Sin esto el eje no se conecta con las
+   fichas de arriba, que están en dos filas y no en una. */
+.eje-nombre {
+    position: absolute; top: 2.75rem;
+    transform: translateX(-50%);
+    text-align: center;
+    font-size: 0.68rem; line-height: 1.25;
+    color: var(--suave);
+    white-space: nowrap;
+}
+.eje-nombre b { display: block; font-weight: 700; color: var(--tinta); }
+.eje-punto.elegido + .eje-nombre b { color: var(--verde); }
+
+.eje-pie {
+    margin: 0.35rem 0 0;
+    font-size: 0.79rem; line-height: 1.45;
+    color: var(--suave);
+}
+.eje-pie b { color: var(--tinta); }
+
+/* --- La insignia de salto dentro de la ficha ------------------------ */
+
+.ficha-salto {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.71rem; font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #6b520f;
+    background: var(--oro-c);
+    border-radius: 999px;
+    padding: 0.12rem 0.5rem;
+}
+.ficha-salto.baja { color: var(--verde); background: var(--verde-claro); }
+
+/* Desde tableta las cuatro opciones de corte van en UNA fila, para que
+   caigan encima de su punto en el eje. En el celular siguen en dos. */
+@media (min-width: 46rem) {
+    .fichas.fichas-eje { grid-template-columns: repeat(4, 1fr); }
+    .fichas.fichas-eje .ficha-detalle { display: none; }
+}
+
+/* En la fila de cuatro la ficha es estrecha: la insignia se compacta para
+   no partirse en tres líneas. */
+@media (min-width: 46rem) {
+    .fichas-eje .ficha { padding: 0.75rem 0.6rem; }
+    .fichas-eje .ficha-salto {
+        font-size: 0.67rem;
+        padding: 0.1rem 0.4rem;
+        white-space: nowrap;
+    }
+    .fichas-eje .ficha.elegida .ficha-nombre { padding-right: 1.1rem; }
+}
+
+/* En pantallas muy angostas los nombres del eje se rozan. Se encoge el
+   nombre y se calla el centímetro: la posición del punto ya dice dónde
+   está, y el nombre está repetido en la ficha de arriba. */
+@media (max-width: 24rem) {
+    .eje-regla { margin: 0 0.5rem; }
+    .eje-nombre { font-size: 0.6rem; }
+    .eje-nombre .cm { display: none; }
+}
+
+/* --- La franja por talla, con el escalón dicho ----------------------- */
+
+.talla-u {
+    font-size: 0.66rem; font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--suave);
+    margin-top: 0.15rem;
+}
+.talla-u.cruzada { color: var(--oro); }
+
+/* La talla que ya saltó lleva el borde ámbar. No es un error —es una
+   talla más cara— así que no va en rojo. */
+.talla.talla-cruzada {
+    border-color: #d9c9a4;
+    background: #fdfaf2;
+}
+
+/* --- Compartir el diseño --------------------------------------------- */
+
+.copiar {
+    display: block; width: 100%;
+    margin-top: 0.9rem;
+    padding: 0.7rem 1rem;
+    font: 600 0.88rem var(--tipo);
+    color: var(--verde);
+    background: var(--papel);
+    border: 1.5px solid var(--verde);
+    border-radius: var(--r-s);
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+.copiar:hover { background: var(--verde-claro); }
+.copiar:focus-visible { outline: 3px solid #a9d3c4; outline-offset: 2px; }
+
+/* El acuse no es un color: es una palabra. Regla del capítulo 06. */
+.copiar.hecho {
+    background: var(--verde); color: var(--papel);
+}
+.copiar-crudo {
+    display: block; width: 100%;
+    margin-top: 0.9rem; padding: 0.6rem;
+    font: 0.82rem var(--mono);
+    border: 1.5px solid var(--verde); border-radius: var(--r-s);
+}

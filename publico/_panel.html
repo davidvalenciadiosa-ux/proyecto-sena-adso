@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Mobile-first: la mayoría de usuarias entran desde el celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tu marca · MOLDE</title>
+    <link rel="stylesheet" href="/trazo/publico/css/app.css">
+    <link rel="icon" href="/trazo/publico/img/MOLDE_Micro.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="barra">
+    <a class="marca-logo" href="index.php?r=referencias">
+        <img src="/trazo/publico/img/MOLDE_Symbol_Green.svg" alt="" width="26" height="22">
+        <span>MOLDE</span>
+    </a>
+
+            <!-- Navegacion por intencion, no por tabla: lo que la persona
+             quiere hacer, en el orden en que lo hace. -->
+        <nav class="nav">
+            <a href="index.php?r=panel">Inicio</a>
+            <a href="index.php?r=referencias">Prendas</a>
+            <a href="index.php?r=insumos">Precios</a>
+            <a href="index.php?r=talleres">Talleres</a>
+            <a href="index.php?r=producciones">Producciones</a>
+        </nav>
+        <form method="post" action="index.php?r=salir" class="nav-salir">
+            <input type="hidden" name="_csrf" value="d698a51af10e8496aa2aa4d1da44ddfeee40fd3696766c5db2a25000f33a4fec">            <button type="submit" class="enlace-boton">Usuario de prueba · Salir</button>
+        </form>
+    </header>
+
+<main class="contenedor">
+
+            <div class="aviso aviso-ok">
+            Hola, Usuario de prueba.        </div>
+    
+    <div class="encabezado-seccion">
+    <h1>Hola, Usuario de prueba</h1>
+    <a class="boton boton-pequeno" href="index.php?r=referencias%2Fcrear">Nueva referencia</a>
+</div>
+
+    <!-- Lo primero es lo único que caduca. Cada producción vencida es un
+         dato de consumo real que no ha entrado, y sin ese dato la
+         calibración no existe. -->
+    <section class="tarjeta tarjeta-urgente">
+        <h2>
+            Una producción ya debería estar entregada        </h2>
+        <p>
+            Manda el enlace de cierre y pide que escriban cuántos metros gastaron.
+            Es un número por tela y nada más. Sin ese dato, MOLDE sigue estimando
+            desde la geometría y nunca aprende cómo produces de verdad.
+        </p>
+
+        <ul class="lista-simple">
+                            <li>
+                    <strong>Oversize negra</strong>
+                    <span class="meta">
+                        50 unidades ·
+                        pactada para el 2026-08-18                                                    · Taller de Nelson                                            </span>
+                    <a href="index.php?r=produccion%2Fcierre&t=gMoIPFyuMowlh5oUPUbRK7LXfQ3Ov0GxYBAuBICm-fE">
+                        Abrir el cierre
+                    </a>
+                </li>
+                    </ul>
+    </section>
+
+<div class="rejilla-panel">
+
+    <section class="tarjeta">
+        <h2>Tus prendas</h2>
+        <p class="cifra-panel">2</p>
+        <p class="meta">
+            referencias guardadas        </p>
+        <a href="index.php?r=referencias">Ver todas</a>
+    </section>
+
+    <section class="tarjeta">
+        <h2>Producciones</h2>
+        <p class="cifra-panel">1</p>
+        <p class="meta">
+            abierta                    </p>
+        <a href="index.php?r=producciones">Ver producciones</a>
+    </section>
+
+    <section class="tarjeta">
+        <h2>Talleres</h2>
+        <p class="cifra-panel">2</p>
+        <p class="meta">en tu agenda</p>
+        <a href="index.php?r=talleres">Ver talleres</a>
+    </section>
+
+    <!-- Qué parte de los costos todavía es prestada. No es un indicador
+         decorativo: si la marca costea con precios de otro pero registra su
+         consumo real, el histórico deja de medir su realidad. -->
+    <section class="tarjeta">
+        <h2>Precios tuyos</h2>
+        <p class="cifra-panel">0<span class="unidad">%</span></p>
+        <p class="meta">
+            0 confirmados ·
+            11 del catálogo
+        </p>
+        <a href="index.php?r=insumos">Corregir precios</a>
+    </section>
+
+</div>
+
+    <section class="tarjeta">
+        <h2>Todavía estamos aprendiendo</h2>
+        <p>
+                            Cuando cierres tu primera producción, MOLDE va a comparar lo que
+                estimó con lo que el taller gastó de verdad.
+                        A partir de la segunda, las estimaciones empiezan a salir corregidas
+            con tu histórico.
+        </p>
+        <p class="nota">
+            Es lo único que este sistema tiene y una calculadora de costos no:
+            estima, el taller produce, alguien escribe un número, y la siguiente
+            estimación sale mejor.
+        </p>
+    </section>
+
+</main>
+
+<footer class="pie">
+    MOLDE · Software de costeo para confección
+</footer>
+
+</body>
+</html>

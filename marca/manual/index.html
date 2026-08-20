@@ -1,0 +1,1082 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>MOLDE · Manual de marca 2.0</title>
+<style>
+@font-face{font-family:Manrope;src:url(../tipografia/Manrope-var-latin.woff2) format('woff2-variations');font-weight:400 800}
+@font-face{font-family:"DM Serif Display";src:url(../tipografia/DMSerifDisplay-latin.woff2) format('woff2');font-weight:400}
+:root{--verde:#1F5C4A;--hondo:#103E32;--tinta:#1A1F1D;--marfil:#F7F6F2;--salvia:#DCE8E2;
+      --arena:#EDE6DA;--borde:#DDD9D2;--gris:#5A6360;--ambar:#8A6A1F;--rojo:#A33B2A;--acero:#3B6F8F}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{counter-reset:pag;margin:0;font-family:Manrope,system-ui,sans-serif;font-size:9.4pt;
+     line-height:1.5;color:var(--tinta);background:#8b8b8b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hoja{counter-increment:pag;width:210mm;height:297mm;background:#fff;padding:15mm 17mm 13mm;
+      position:relative;overflow:hidden;page-break-after:always;margin:0 auto 6mm}
+.hoja:last-child{page-break-after:auto}
+.hoja.oscura{background:var(--hondo);color:#fff}
+.hoja.crema{background:var(--marfil)}
+.cab{position:absolute;top:8mm;left:17mm;right:17mm;display:flex;justify-content:space-between;
+     align-items:center;font-size:6.6pt;letter-spacing:.16em;font-weight:700;color:var(--gris)}
+.cab img{height:4.6mm;vertical-align:middle;margin-right:2.5mm}
+.pie{position:absolute;bottom:7mm;left:17mm;right:17mm;display:flex;justify-content:space-between;
+     font-size:6.6pt;letter-spacing:.1em;color:var(--gris)}
+.pie .num::before{content:counter(pag)}
+.num{font-weight:800;color:var(--verde)}
+h1{font-family:"DM Serif Display",Georgia,serif;font-size:26pt;line-height:1.06;margin:0 0 3mm;
+   color:var(--hondo);font-weight:400}
+h2{font-family:"DM Serif Display",Georgia,serif;font-size:14pt;margin:6.5mm 0 2.4mm;color:var(--verde);font-weight:400}
+h2:first-of-type{margin-top:0}
+h3{font-size:8.7pt;font-weight:800;letter-spacing:.09em;margin:3.5mm 0 1.4mm;color:var(--hondo);text-transform:uppercase}
+p{margin:0 0 2.2mm}
+.capitulo{font-size:7.4pt;font-weight:800;letter-spacing:.24em;color:var(--verde);margin-bottom:2mm}
+.bajada{font-size:10.4pt;color:var(--gris);line-height:1.42;margin:0 0 5.5mm;max-width:140mm}
+.destacado{font-family:"DM Serif Display",Georgia,serif;font-size:13.6pt;line-height:1.25;color:var(--hondo);margin:0 0 3mm}
+table{width:100%;border-collapse:collapse;font-size:8.1pt;margin:0 0 3.4mm}
+th{background:var(--hondo);color:#fff;text-align:left;padding:1.4mm 2mm;font-weight:700;font-size:7.3pt;letter-spacing:.08em}
+th code{background:transparent;color:inherit;padding:0}
+td{padding:1.5mm 2.2mm;border-bottom:.4pt solid var(--borde);vertical-align:top}
+tr:nth-child(even) td{background:#FAFAF8}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+td b{color:var(--hondo)}
+.nota,.alerta,.arena{padding:2.6mm 3.4mm;margin:0 0 3.2mm}
+.nota{background:var(--salvia);border-left:1.2mm solid var(--verde)}
+.alerta{background:#FBEAE7;border-left:1.2mm solid var(--rojo)}
+.arena{background:var(--arena);border-left:1.2mm solid var(--ambar)}
+.nota>b:first-child,.alerta>b:first-child,.arena>b:first-child{display:block;font-size:7.6pt;
+    letter-spacing:.08em;margin-bottom:1mm;text-transform:uppercase}
+.nota>b:first-child{color:var(--hondo)}.alerta>b:first-child{color:var(--rojo)}.arena>b:first-child{color:#6b520f}
+code{font-family:"Cascadia Mono",Consolas,monospace;font-size:8pt;background:var(--marfil);padding:.3mm 1mm}
+pre{font-family:"Cascadia Mono",Consolas,monospace;font-size:7.4pt;line-height:1.45;background:var(--marfil);
+    border:.4pt solid var(--borde);padding:2.2mm 3mm;margin:0 0 2.8mm;white-space:pre-wrap}
+ul{margin:0 0 2.2mm;padding-left:4.5mm}li{margin-bottom:.5mm}
+.cols{display:flex;gap:7mm}.cols>*{flex:1}
+.si{color:var(--verde);font-weight:800}.no{color:var(--rojo);font-weight:800}
+
+/* ---- ESPECIMENES: lo que hace que esto sea un manual y no un texto ---- */
+.escena{border:.4pt solid var(--borde);background:#fff;padding:5mm;margin-bottom:3mm;
+        display:flex;align-items:center;justify-content:center;position:relative}
+.escena.verde{background:var(--verde);border-color:var(--verde)}
+.escena.crema{background:var(--marfil)}
+.rot{position:absolute;top:1.5mm;left:2mm;font-size:6pt;font-weight:800;letter-spacing:.1em;
+     color:var(--gris);text-transform:uppercase}
+.par{display:flex;gap:3mm;margin-bottom:3mm}
+.par>div{flex:1;border:.4pt solid var(--borde);background:#fff;position:relative;
+         padding:6mm 4mm 4mm;display:flex;align-items:center;justify-content:center;min-height:26mm}
+.par .marca{position:absolute;top:1.6mm;left:2.2mm;font-size:6.8pt;font-weight:800;letter-spacing:.08em}
+.par .bien{border-color:#9CC3B4}.par .bien .marca{color:var(--verde)}
+.par .mal{border-color:#E3B9B1;background:#FDF7F6}.par .mal .marca{color:var(--rojo)}
+.par .desc{position:absolute;bottom:1.6mm;left:2mm;right:2mm;font-size:6.8pt;color:var(--gris);text-align:center}
+.rejilla4{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-bottom:3mm}
+.rejilla3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-bottom:3mm}
+.rejilla2{display:grid;grid-template-columns:repeat(2,1fr);gap:4mm;margin-bottom:3mm}
+</style></head><body>
+
+<!-- 1 PORTADA -->
+<section class="hoja oscura" style="padding:0">
+ <div style="position:absolute;inset:0;padding:32mm 20mm 18mm;display:flex;flex-direction:column;justify-content:space-between">
+  <div>
+   <img src="../MOLDE_Compact_White.svg" style="width:88mm;display:block;margin-bottom:16mm">
+   <div style="width:34mm;height:.8mm;background:#4E8571;margin-bottom:8mm"></div>
+   <div style="font-family:'DM Serif Display',serif;font-size:30pt;line-height:1.08">Manual de marca</div>
+   <p style="color:#B9D3C9;font-size:10.5pt;margin-top:4mm;max-width:112mm">
+     Versión 2.0 · agosto 2026. Un manual que muestra, no que describe:
+     todo lo que se puede dibujar, está dibujado.</p>
+  </div>
+  <div style="border-top:.4pt solid #35604F;padding-top:5mm;color:#8FB5A6;font-size:8pt;line-height:1.65">
+   El símbolo y el wordmark de este documento salen del contorno real del archivo original,
+   trazado píxel a píxel. No hay ninguna reconstrucción «parecida».<br>
+   Proyecto formativo · Análisis y Desarrollo de Software · SENA.
+  </div>
+ </div>
+</section>
+
+<!-- 2 LA MARCA EN UNA PAGINA -->
+<section class="hoja crema">
+ <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / MANUAL DE MARCA</span><span>2.0</span></div>
+ <div class="capitulo">TODO EL SISTEMA, DE UN VISTAZO</div>
+ <h1>La marca en una página</h1>
+
+ <div class="rejilla2" style="margin-bottom:5mm">
+  <div>
+   <h3>Marca</h3>
+   <div class="escena" style="padding:7mm 4mm"><img src="../MOLDE_Compact_Green.svg" style="width:72mm"></div>
+   <h3>Símbolo</h3>
+   <div style="display:flex;gap:3mm">
+    <div class="escena" style="flex:1;padding:7mm"><img src="../MOLDE_Symbol_Green.svg" style="width:19mm"></div>
+    <div class="escena verde" style="flex:1;padding:7mm"><img src="../MOLDE_Symbol_White.svg" style="width:19mm"></div>
+    <div class="escena" style="flex:1;padding:7mm"><img src="../MOLDE_Symbol_Black.svg" style="width:19mm"></div>
+   </div>
+  </div>
+  <div>
+   <h3>Color</h3>
+   <div style="display:flex;height:20mm;margin-bottom:3mm">
+    <div style="flex:3;background:#1F5C4A"></div><div style="flex:1.5;background:#103E32"></div>
+    <div style="flex:1.5;background:#1A1F1D"></div><div style="flex:1;background:#DCE8E2"></div>
+    <div style="flex:1;background:#EDE6DA"></div>
+   </div>
+   <h3>Tipografía</h3>
+   <div style="font-family:'DM Serif Display',serif;font-size:21pt;color:var(--hondo);line-height:1.1">De la idea</div>
+   <div style="font-size:9.5pt;font-weight:800;letter-spacing:-.01em">al costo real.</div>
+   <div style="font-size:7.4pt;color:var(--gris);margin-top:1.5mm">DM Serif Display · Manrope</div>
+  </div>
+ </div>
+
+ <div class="rejilla3">
+  <div>
+   <h3>La promesa</h3>
+   <p>Antes de producir, MOLDE te ayuda a entender qué estás haciendo y cuánto puede costarte hacerlo.</p>
+  </div>
+  <div>
+   <h3>La prueba</h3>
+   <p>El mismo cambio de diseño cuesta <b>+1,6 %</b> de tela en un rollo y <b>+33,9 %</b> en otro. Las tallas que cruzan el escalón suben <b>+87 %</b>.
+      Vender todas al mismo precio cuesta entre <b>$24.000</b> y <b>$159.000</b> en un lote de 50,
+      según si el corte parte la curva de tallas por un escalón.</p>
+  </div>
+  <div>
+   <h3>La jerarquía</h3>
+   <p>Si una regla de marca estorba la captura del consumo real del taller, <b>gana la captura</b>.
+      Es la única jerarquía del sistema.</p>
+  </div>
+ </div>
+
+ <h2>Las cinco decisiones que casi nunca cambian</h2>
+ <table>
+  <tr><th style="width:38mm">Decisión</th><th>Regla</th></tr>
+  <tr><td><b>El verde no se reparte</b></td><td>Entre 5 y 15 % de cualquier pieza. Vale porque no está en todas partes.</td></tr>
+  <tr><td><b>El dinero es en pesos</b></td><td><code>$45.300</code>. Sin decimales, sin USD, sin abreviar.</td></tr>
+  <tr><td><b>Estimado se dice</b></td><td>Si un número es prestado, la pantalla lo dice con palabras, no con un color.</td></tr>
+  <tr><td><b>El taller pesa poco</b></td><td>Ficha y cierre: sin fuentes de marca, sin JavaScript, sin imágenes.</td></tr>
+  <tr><td><b>Primero la M</b></td><td>El símbolo se lee como letra y después como patrón. Nunca como camiseta.</td></tr>
+ </table>
+ <div class="pie"><span>MOLDE Brand System 2.0 · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<!-- 3 POR QUE EXISTE -->
+<section class="hoja">
+ <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / MANUAL DE MARCA</span><span>01</span></div>
+ <div class="capitulo">01 · LO QUE SOSTIENE LA MARCA</div>
+ <h1>El escalón</h1>
+ <p class="bajada">Una marca de costeo que promete exactitud sin poder demostrarla es publicidad.
+    Esta página es el permiso para todo lo demás.</p>
+
+ <p>El costo de una prenda <b>no sube en línea recta</b>. Una pieza cabe cierto número de veces a lo
+    ancho del rollo; cuando crece lo suficiente para que quepa una vez menos, el consumo salta de golpe.
+    Dónde cae el salto lo decide el ancho del rollo, no el diseño.</p>
+
+ <div class="escena crema" style="padding:6mm 4mm 4mm;display:block">
+  <div class="rot">CONSUMO DE TELA SEGÚN EL ANCHO DE LA PIEZA</div>
+  <svg viewBox="0 0 640 190" style="width:100%;display:block">
+   <defs><style>
+     .ej{stroke:#B9BDBA;stroke-width:1}.rot2{font:9px Manrope,sans-serif;fill:#5A6360}
+     .esc{stroke:#1F5C4A;stroke-width:3;fill:none;stroke-linejoin:round}
+     .lin{stroke:#A33B2A;stroke-width:2;fill:none;stroke-dasharray:5 4}
+     .cae{stroke:#8A6A1F;stroke-width:1;stroke-dasharray:3 3}
+     .et{font:9px Manrope,sans-serif;font-weight:700}
+   </style></defs>
+   <line class="ej" x1="46" y1="12" x2="46" y2="156"/><line class="ej" x1="46" y1="156" x2="618" y2="156"/>
+   <text class="rot2" x="6" y="20">metros</text><text class="rot2" x="556" y="174">ancho de la pieza</text>
+   <!-- escalones reales -->
+   <polyline class="esc" points="52,140 168,140 168,104 300,104 300,66 434,66 434,28 610,28"/>
+   <!-- lo que suponen las tablas de recargos -->
+   <line class="lin" x1="52" y1="140" x2="610" y2="30"/>
+   <!-- caidas -->
+   <line class="cae" x1="168" y1="104" x2="168" y2="156"/>
+   <line class="cae" x1="300" y1="66" x2="300" y2="156"/>
+   <line class="cae" x1="434" y1="28" x2="434" y2="156"/>
+   <text class="et" x="120" y="172" fill="#8A6A1F">4 por fila</text>
+   <text class="et" x="212" y="172" fill="#8A6A1F">3 por fila</text>
+   <text class="et" x="344" y="172" fill="#8A6A1F">2 por fila</text>
+   <text class="et" x="490" y="172" fill="#8A6A1F">1 por fila</text>
+   <text class="et" x="440" y="52" fill="#1F5C4A">lo que pasa de verdad</text>
+   <text class="et" x="330" y="122" fill="#A33B2A">lo que supone una tabla de recargos</text>
+  </svg>
+ </div>
+
+ <h2>El mismo cambio, dos precios</h2>
+ <table>
+  <tr><th>Pasar una camiseta de holgada a oversize</th><th style="width:32mm">Rollo de 1,50 m</th><th style="width:32mm">Rollo de 1,20 m</th></tr>
+  <tr><td>Tela del lote completo</td><td class="n"><b>+1,6 %</b></td><td class="n"><b>+33,9 %</b></td></tr>
+    <tr><td>Las tallas que cruzan el escalón</td><td class="n">ninguna cruza</td><td class="n"><b>+87 %</b></td></tr>
+ </table>
+ <p>Zakeke, PrintXpand, Konfiwear y DesignO cobran ese cambio con un recargo fijo: el mismo número para
+    los dos casos. No se equivocan por poco — no están calculando lo mismo.</p>
+
+ <h2>Lo que el escalón le cuesta a alguien</h2>
+ <div class="destacado">Vender todas las tallas al mismo precio cuesta entre $24.000 y $159.000 en un lote de 50 — y lo que decide en qué extremo caes es si el corte parte la curva por un escalón.</div>
+ <p>Las tallas grandes cruzan el escalón antes que las pequeñas. Si la marca cobra lo mismo por todas
+    —que es lo que hace todo el mundo— las grandes se venden por debajo de su costo y las pequeñas
+    pagan la diferencia. El lote parece rentable en promedio y no lo es por talla.</p>
+
+ <div class="nota"><b>La frase que resume el proyecto</b>
+   No hubo que programar el escalón. Hubo que <b>no promediarlo</b>.</div>
+
+ <div class="arena"><b>Regla de comunicación</b>
+   Ninguna pieza de MOLDE promete exactitud a secas. Se promete <b>una estimación que se corrige</b>,
+   y se dice cuándo un número todavía es prestado. La marca gana confianza por admitir el margen.</div>
+
+ <div class="pie"><span>MOLDE Brand System 2.0 · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<!-- 4 ESENCIA Y PERSONALIDAD -->
+<section class="hoja">
+ <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / MANUAL DE MARCA</span><span>02</span></div>
+ <div class="capitulo">02 · ESENCIA Y PERSONALIDAD</div>
+ <h1>Qué es y cómo suena</h1>
+
+ <div class="cols">
+  <div>
+   <h3>Propósito</h3>
+   <p>Hacer que producir ropa deje de depender de cálculos dispersos, intuiciones y cotizaciones
+      difíciles de comparar.</p>
+   <h3>Idea central</h3>
+   <div class="destacado" style="margin-bottom:2mm">De la idea al costo real.</div>
+   <p style="font-size:7.6pt;color:var(--gris)">Concepto rector de comunicación. No va debajo del logotipo.</p>
+   <h3>El recorrido</h3>
+   <p>Partir de una prenda · personalizarla · definir materiales · añadir bolsillos, estampados,
+      bordados y costuras · estimar el costo talla por talla · comparar alternativas · producir ·
+      registrar lo que pasó · mejorar la próxima estimación.</p>
+  </div>
+  <div>
+   <h3>Lo que MOLDE no es</h3>
+   <p>Declararlo evita que la identidad derive hacia territorios que no le pertenecen.</p>
+   <ul>
+    <li><b>No es un marketplace.</b> No cobra por conectar marcas con talleres.</li>
+    <li><b>No es un ERP.</b> No lleva inventario, nómina ni contabilidad.</li>
+    <li><b>No es un ranking.</b> No decide qué proveedor es «mejor».</li>
+    <li><b>No es una app de moda.</b> El resultado no es una imagen bonita: es una decisión de producción.</li>
+   </ul>
+   <div class="nota" style="margin-top:3mm"><b>Sensación objetivo</b>
+     «Esto parece serio, pero entiendo cómo usarlo.»</div>
+  </div>
+ </div>
+
+ <h2>Personalidad</h2>
+ <div class="rejilla2" style="gap:3mm">
+  <table style="margin:0"><tr><th>Somos</th><th style="width:26mm">No somos</th></tr>
+   <tr><td><b>Claros</b></td><td>Simplistas</td></tr>
+   <tr><td><b>Técnicos</b></td><td>Complicados</td></tr>
+   <tr><td><b>Profesionales</b></td><td>Corporativos</td></tr>
+   <tr><td><b>Cercanos</b></td><td>Infantiles</td></tr>
+   <tr><td><b>Precisos</b></td><td>Fríos</td></tr>
+  </table>
+  <table style="margin:0"><tr><th>Somos</th><th style="width:26mm">No somos</th></tr>
+   <tr><td><b>Modernos</b></td><td>Futuristas</td></tr>
+   <tr><td><b>Visuales</b></td><td>Decorativos</td></tr>
+   <tr><td><b>Confiables</b></td><td>Solemnes</td></tr>
+   <tr><td><b>Del lugar</b></td><td>Folclóricos</td></tr>
+   <tr><td><b>Premium</b></td><td>Pretenciosos</td></tr>
+  </table>
+ </div>
+
+ <h2>Los seis principios</h2>
+ <div class="rejilla3" style="gap:4mm">
+  <div><h3>01 · Claridad antes que complejidad</h3>
+   <p>MOLDE hace cálculos complejos. El usuario no tiene por qué sentir esa complejidad.</p></div>
+  <div><h3>02 · Mostrar antes que explicar</h3>
+   <p>Prenda → visual → resultado, antes que campo → parámetro → tabla → cálculo.</p></div>
+  <div><h3>03 · Datos reales antes que falsa precisión</h3>
+   <p>Si es estimación se llama estimación. Si hubo ajuste, se explica de cuántas producciones salió.</p></div>
+  <div><h3>04 · La confección es el contexto</h3>
+   <p>No usar lenguaje de software solo para parecer tecnológico.</p></div>
+  <div><h3>05 · La herramienta trabaja para la persona</h3>
+   <p>La interfaz se adapta al conocimiento del usuario, no al revés.</p></div>
+  <div><h3>06 · Lo que va al taller pesa poco</h3>
+   <p>Ahí la marca se expresa quitando. Una pantalla que tarda no se usa, y sin ella no hay aprendizaje.</p></div>
+ </div>
+
+ <div class="pie"><span>MOLDE Brand System 2.0 · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<!-- 5 ANATOMIA DEL SIMBOLO -->
+<section class="hoja crema">
+ <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / MANUAL DE MARCA</span><span>03</span></div>
+ <div class="capitulo">03 · EL SÍMBOLO</div>
+ <h1>Anatomía</h1>
+ <p class="bajada">Una M construida con dos piezas de patronaje enfrentadas. Primero se lee la letra;
+    después se descubre el patrón. Ese segundo hallazgo es parte de la personalidad, y por eso
+    no se explica en la interfaz: se deja encontrar.</p>
+
+ <div class="escena crema" style="padding:7mm 2mm"><img src="anatomia.svg" style="width:168mm"></div>
+
+ <div class="alerta"><b>Principio innegociable</b>
+   No debe interpretarse ni redibujarse como una camiseta. La ambigüedad es intencional: si alguien
+   ve primero una prenda y después la letra, el símbolo dejó de funcionar como marca.</div>
+
+ <h2>De dónde salen estos archivos</h2>
+ <p>El símbolo no se redibujó «parecido» al original. Se <b>trazó</b>: el bitmap se recorrió con
+    seguimiento de contorno (Moore-neighbour) y el resultado se simplificó con Douglas-Peucker a
+    1,2 px de tolerancia. Cada vértice del SVG sale de un píxel del archivo original.</p>
+ <table>
+  <tr><th style="width:44mm">Dato del trazado</th><th>Valor</th></tr>
+  <tr><td>Original</td><td class="n">2172 × 724 px · 251.532 píxeles de tinta verde</td></tr>
+  <tr><td>Contornos hallados</td><td class="n">8 verdes (símbolo + M O L D E) · 43 grises (el descriptor)</td></tr>
+  <tr><td>Caja del símbolo</td><td class="n">499 × 422 px → normalizado a <b>240 × 203</b></td></tr>
+  <tr><td>Proporción</td><td class="n">1,182 : 1</td></tr>
+  <tr><td>Vértices del símbolo</td><td class="n">90 · el archivo pesa 1.318 bytes</td></tr>
+  <tr><td>Relleno</td><td class="n"><code>fill-rule="evenodd"</code> — los anillos internos hacen las contras</td></tr>
+ </table>
+ <div class="nota"><b>El wordmark ya está en curvas</b>
+   Al trazar el bitmap completo, «MOLDE» y el descriptor quedaron como trayectos, no como texto.
+   Los archivos no dependen de ninguna fuente instalada y no hay nada que convertir antes de imprimir.</div>
+
+ <div class="pie"><span>MOLDE Brand System 2.0 · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<!-- 6 VERSIONES Y REDUCCION -->
+<section class="hoja">
+ <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / MANUAL DE MARCA</span><span>04</span></div>
+ <div class="capitulo">04 · VERSIONES</div>
+ <h1>Cinco, y cuándo</h1>
+
+ <div class="escena" style="padding:6mm 5mm;display:block">
+  <div class="rot">PRINCIPAL · uso institucional</div>
+  <img src="../MOLDE_Primary_Green.svg" style="width:120mm;display:block;margin:2mm auto 0">
+ </div>
+ <div style="display:flex;gap:3mm;margin-bottom:3mm">
+  <div class="escena" style="flex:2;padding:6mm 4mm 4mm;display:block">
+   <div class="rot">COMPACTO · el de uso habitual</div>
+   <img src="../MOLDE_Compact_Green.svg" style="width:60mm;display:block;margin:2mm auto 0">
+  </div>
+  <div class="escena" style="flex:1;padding:6mm 4mm 4mm;display:block;text-align:center">
+   <div class="rot">VERTICAL</div>
+   <img src="../MOLDE_Symbol_Green.svg" style="width:17mm;display:block;margin:1mm auto 1.5mm">
+   <img src="../MOLDE_Compact_Green.svg" style="width:26mm;clip-path:inset(0 0 0 33%)">
+  </div>
+  <div class="escena verde" style="flex:1;padding:6mm 4mm 4mm;display:block;text-align:center">
+   <div class="rot" style="color:#9FC4B6">SÍMBOLO · avatar</div>
+   <img src="../MOLDE_Symbol_White.svg" style="width:19mm;margin-top:2mm">
+  </div>
+ </div>
+
+ <h2>La escalera de reducción</h2>
+ <div class="escena" style="padding:5mm 4mm;gap:8mm;align-items:flex-end">
+  <img src="../MOLDE_Symbol_Green.svg" style="width:33mm">
+  <img src="../MOLDE_Symbol_Green.svg" style="width:16.5mm">
+  <img src="../MOLDE_Symbol_Green.svg" style="width:11mm">
+  <img src="../MOLDE_Symbol_Green.svg" style="width:8.25mm">
+  <img src="../MOLDE_Symbol_Green.svg" style="width:5.5mm">
+  <span style="width:4mm"></span>
+  <img src="../MOLDE_Micro.svg" style="width:5.5mm">
+  <img src="../MOLDE_Micro.svg" style="width:11mm">
+ </div>
+ <div style="display:flex;gap:8mm;padding:0 4mm;margin:-2mm 0 3mm;font-size:6.4pt;
+             letter-spacing:.06em;color:var(--gris);font-weight:700">
+  <span style="width:33mm;text-align:center">100 px</span><span style="width:16.5mm;text-align:center">48</span>
+  <span style="width:11mm;text-align:center">32</span><span style="width:8.25mm;text-align:center">24</span>
+  <span style="width:5.5mm;text-align:center">16</span><span style="width:4mm"></span>
+  <span style="width:5.5mm;text-align:center;color:var(--verde)">16</span>
+  <span style="width:11mm;text-align:center;color:var(--verde)">MICRO</span>
+ </div>
+
+ <div class="cols">
+  <div>
+   <table style="margin:0">
+    <tr><th>Versión</th><th style="width:20mm">Digital</th><th style="width:18mm">Impresión</th></tr>
+    <tr><td><b>Principal</b></td><td class="n">180 px</td><td class="n">45 mm</td></tr>
+    <tr><td><b>Compacto</b></td><td class="n">110 px</td><td class="n">28 mm</td></tr>
+    <tr><td><b>Vertical</b></td><td class="n">90 px</td><td class="n">22 mm</td></tr>
+    <tr><td><b>Símbolo</b></td><td class="n">24 px</td><td class="n">6 mm</td></tr>
+    <tr><td><b>Micro</b></td><td class="n">16 px</td><td>—</td></tr>
+   </table>
+  </div>
+  <div>
+   <h3>Por qué existe Micro</h3>
+   <p>El piquete de registro mide 7 de 203 unidades de alto. A 16 px eso son <b>0,55 px</b>: menos de un
+      píxel, así que no se dibuja como una muesca sino como suciedad en el borde.</p>
+   <p>Micro no es otro logo. Es el mismo contorno con una tolerancia de <b>5 unidades sobre 240</b> —
+      exactamente el tamaño por debajo del cual un detalle deja de existir a 16 px. Pasa de 90 vértices
+      a 43. Lo que desaparece, desaparece por aritmética.</p>
+  </div>
+ </div>
+ <div class="pie"><span>MOLDE Brand System 2.0 · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<!-- 7 AREA DE SEGURIDAD + USOS INCORRECTOS -->
+<section class="hoja crema">
+ <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / MANUAL DE MARCA</span><span>05</span></div>
+ <div class="capitulo">05 · AIRE Y USOS INCORRECTOS</div>
+ <h1>Lo que no se hace</h1>
+
+ <div class="cols" style="margin-bottom:3mm">
+  <div style="flex:1.1"><img src="area.svg" style="width:100%;display:block"></div>
+  <div>
+   <h3>Área de seguridad</h3>
+   <p><b>X = el ancho del asta</b>, medido sobre el contorno real: 80 de 240 unidades.
+      Espacio libre mínimo de <b>0,5 X</b> en los cuatro lados. En aplicaciones institucionales, 1 X.</p>
+   <p>Se define desde el símbolo y no desde una letra del wordmark porque el símbolo es el único
+      elemento que aparece en <b>todas</b> las versiones, incluido el favicon.</p>
+   <div class="nota" style="margin-top:3mm"><b>Fondos</b>
+     Sobre blanco, marfil o foto clara: logo verde. Sobre Verde MOLDE, verde profundo o foto oscura:
+     logo blanco. Sobre foto con detalle: no se pone encima.</div>
+  </div>
+ </div>
+
+ <h2>Ocho maneras de romperlo</h2>
+ <div class="rejilla4">
+  <div class="par" style="margin:0"><div class="mal" style="min-height:33mm">
+    <span class="marca">NO</span><img src="../MOLDE_Symbol_Green.svg" style="width:26mm;transform:scaleX(1.45)">
+    <span class="desc">Estirado</span></div></div>
+  <div class="par" style="margin:0"><div class="mal" style="min-height:33mm">
+    <span class="marca">NO</span><img src="../MOLDE_Symbol_Green.svg" style="width:16mm;transform:rotate(-14deg)">
+    <span class="desc">Inclinado</span></div></div>
+  <div class="par" style="margin:0"><div class="mal" style="min-height:33mm">
+    <span class="marca">NO</span><img src="../MOLDE_Symbol_Green.svg" style="width:16mm;filter:drop-shadow(1.2mm 1.2mm 0.7mm rgba(0,0,0,.45))">
+    <span class="desc">Con sombra</span></div></div>
+  <div class="par" style="margin:0"><div class="mal" style="min-height:33mm">
+    <span class="marca">NO</span><img src="../MOLDE_Symbol_Green.svg" style="width:16mm;filter:hue-rotate(190deg) saturate(3.5)">
+    <span class="desc">Color no aprobado</span></div></div>
+ </div>
+ <div class="rejilla4">
+  <div class="par" style="margin:0"><div class="mal" style="min-height:33mm">
+    <span class="marca">NO</span>
+    <span style="position:relative;display:inline-block;width:16mm;height:13.5mm">
+      <img src="../MOLDE_Symbol_Green.svg" style="position:absolute;width:16mm;clip-path:inset(0 50% 0 0)">
+      <img src="../MOLDE_Symbol_Green.svg" style="position:absolute;width:16mm;clip-path:inset(0 0 0 50%);filter:hue-rotate(300deg) saturate(4)">
+    </span><span class="desc">Cada mitad de un color</span></div></div>
+  <div class="par" style="margin:0"><div class="mal" style="min-height:33mm;
+       background:repeating-linear-gradient(38deg,#7d8a84 0 3mm,#59635e 3mm 6mm,#98a49e 6mm 9mm)">
+    <span class="marca" style="color:#fff">✗</span><img src="../MOLDE_Symbol_Green.svg" style="width:16mm">
+    <span class="desc" style="color:#fff">Sobre foto con detalle</span></div></div>
+  <div class="par" style="margin:0"><div class="mal" style="min-height:33mm">
+    <span class="marca">NO</span>
+    <span style="display:flex;align-items:center;gap:1.5mm">
+      <img src="../MOLDE_Symbol_Green.svg" style="width:11mm">
+      <b style="font:800 13pt system-ui;color:var(--verde);letter-spacing:0">Molde</b></span>
+    <span class="desc">Rehecho con otra fuente</span></div></div>
+  <div class="par" style="margin:0"><div class="mal" style="min-height:33mm">
+    <span class="marca">NO</span>
+    <span style="display:flex;align-items:center;gap:6mm">
+      <img src="../MOLDE_Symbol_Green.svg" style="width:11mm">
+      <img src="../MOLDE_Symbol_Green.svg" style="width:11mm;transform:scaleX(-1)"></span>
+    <span class="desc">Piezas separadas</span></div></div>
+ </div>
+
+ <div class="alerta"><b>La regla detrás de las ocho</b>
+   El símbolo es un contorno cerrado de una sola tinta. Todo lo que le añada una dimensión —una sombra,
+   un degradado, un segundo color, un giro— lo convierte en ilustración. Y una ilustración no se puede
+   bordar en una etiqueta de tela ni sobrevive a una fotocopia.</div>
+
+ <div class="pie"><span>MOLDE Brand System 2.0 · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<!-- 8 COLOR -->
+<section class="hoja">
+ <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / MANUAL DE MARCA</span><span>06</span></div>
+ <div class="capitulo">06 · COLOR</div>
+ <h1>Paleta medida</h1>
+ <p class="bajada">Cada contraste está calculado con la fórmula de la WCAG 2.2 sobre los pares que la
+    interfaz usa de verdad. Dos colores de la versión anterior cambiaron porque no pasaban.</p>
+
+ <div style="display:flex;margin-bottom:1mm">
+  <div style="flex:3;background:#1F5C4A;height:38mm;padding:2.5mm;color:#fff">
+    <div style="font-weight:800;font-size:8.4pt">Verde MOLDE</div>
+    <div style="font-size:7.4pt;opacity:.8">#1F5C4A</div>
+    <div style="position:relative;top:19mm;font-size:7pt;opacity:.85">marca · CTA · selección<br>7,81:1 sobre blanco</div>
+  </div>
+  <div style="flex:1.4;background:#103E32;height:38mm;padding:2.5mm;color:#fff">
+    <div style="font-weight:800;font-size:8.4pt">Verde profundo</div>
+    <div style="font-size:7.4pt;opacity:.8">#103E32</div>
+    <div style="position:relative;top:19mm;font-size:7pt;opacity:.85">titulares<br>11,95:1</div>
+  </div>
+  <div style="flex:1.4;background:#1A1F1D;height:38mm;padding:2.5mm;color:#fff">
+    <div style="font-weight:800;font-size:8.4pt">Tinta</div>
+    <div style="font-size:7.4pt;opacity:.8">#1A1F1D</div>
+    <div style="position:relative;top:19mm;font-size:7pt;opacity:.85">texto<br>16,70:1</div>
+  </div>
+  <div style="flex:1.1;background:#DCE8E2;height:38mm;padding:2.5mm">
+    <div style="font-weight:800;font-size:8.4pt">Salvia</div><div style="font-size:7.4pt;color:var(--gris)">#DCE8E2</div>
+    <div style="position:relative;top:19mm;font-size:7pt;color:var(--gris)">superficies</div></div>
+  <div style="flex:1.1;background:#EDE6DA;height:38mm;padding:2.5mm">
+    <div style="font-weight:800;font-size:8.4pt">Arena</div><div style="font-size:7.4pt;color:var(--gris)">#EDE6DA</div>
+    <div style="position:relative;top:19mm;font-size:7pt;color:var(--gris)">calidez</div></div>
+  <div style="flex:1.1;background:#F7F6F2;height:38mm;padding:2.5mm;border:.4pt solid var(--borde)">
+    <div style="font-weight:800;font-size:8.4pt">Marfil</div><div style="font-size:7.4pt;color:var(--gris)">#F7F6F2</div>
+    <div style="position:relative;top:19mm;font-size:7pt;color:var(--gris)">fondo</div></div>
+ </div>
+ <div style="display:flex;gap:1mm;margin-bottom:4mm">
+  <div style="flex:1;background:#8A6A1F;height:16mm;padding:2.4mm;color:#fff">
+    <b style="font-size:7.6pt">Ámbar</b> <span style="font-size:7pt;opacity:.85">#8A6A1F · advertencia · 5,05:1</span></div>
+  <div style="flex:1;background:#A33B2A;height:16mm;padding:2.4mm;color:#fff">
+    <b style="font-size:7.6pt">Rojo</b> <span style="font-size:7pt;opacity:.85">#A33B2A · error · 6,53:1</span></div>
+  <div style="flex:1;background:#3B6F8F;height:16mm;padding:2.4mm;color:#fff">
+    <b style="font-size:7.6pt">Azul acero</b> <span style="font-size:7pt;opacity:.85">#3B6F8F · info · 5,45:1</span></div>
+ </div>
+
+ <h2>Los dos que cambiaron</h2>
+ <div class="par">
+  <div class="mal" style="min-height:20mm;background:#fff;flex-direction:column">
+   <span class="marca">NO · ANTES</span>
+   <div style="color:#A66B1F;font-size:10pt;font-weight:700">Sube la tela un 12 %</div>
+   <div style="font-size:7pt;color:var(--gris);margin-top:1.5mm">#A66B1F sobre blanco · <b>4,43:1</b></div>
+   <span class="desc">AA para texto normal exige 4,5. Fallaba por siete centésimas.</span>
+  </div>
+  <div class="bien" style="min-height:20mm;flex-direction:column">
+   <span class="marca">SÍ · AHORA</span>
+   <div style="color:#8A6A1F;font-size:10pt;font-weight:700">Sube la tela un 12 %</div>
+   <div style="font-size:7pt;color:var(--gris);margin-top:1.5mm">#8A6A1F sobre blanco · <b>5,05:1</b></div>
+   <span class="desc">Es el valor que ya estaba en el código desde la fase 3.</span>
+  </div>
+ </div>
+ <p>Con el rojo pasó lo mismo: el propuesto (#B34A3C) daba 5,30:1 y el que ya usaba
+    <code>app.css</code> da 6,53:1. <b>En los dos casos el código llevaba el valor mejor que el manual.</b>
+    Se adopta el del código.</p>
+
+ <h2>Proporción</h2>
+ <div style="display:flex;height:9mm;margin-bottom:1.5mm;font-size:6.6pt;font-weight:800;color:#fff;line-height:9mm">
+  <div style="flex:67;background:#F7F6F2;color:var(--gris);text-align:center;border:.4pt solid var(--borde)">BLANCO / MARFIL 60–75 %</div>
+  <div style="flex:20;background:#1A1F1D;text-align:center">TINTA 15–25 %</div>
+  <div style="flex:10;background:#1F5C4A;text-align:center">VERDE 5–15</div>
+  <div style="flex:3;background:#A33B2A;text-align:center">&lt;5</div>
+ </div>
+ <div class="nota"><b>La regla</b>
+   El verde vale porque no está en todas partes. Una pantalla verde entera no es más de marca:
+   es menos, porque el verde deja de significar «esto es importante».</div>
+ <p style="font-size:7.6pt;color:var(--gris)">El color nunca es el único portador de información:
+    siempre color + texto. Salvia y Arena son fondos, no color de texto pequeño.
+    Pantone: <b>no definido</b> hasta una prueba real de impresión contra el maestro.</p>
+
+ <div class="pie"><span>MOLDE Brand System 2.0 · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<!-- 9 TIPOGRAFIA -->
+<section class="hoja crema">
+ <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / MANUAL DE MARCA</span><span>07</span></div>
+ <div class="capitulo">07 · TIPOGRAFÍA</div>
+ <h1>Dos familias</h1>
+
+ <div class="escena crema" style="display:block;padding:5mm">
+  <div class="rot">DM SERIF DISPLAY · titulares y campaña</div>
+  <div style="font-family:'DM Serif Display',serif;font-size:30pt;line-height:1.05;color:var(--hondo);margin-top:3mm">
+    De la idea al costo real</div>
+  <div style="font-family:'DM Serif Display',serif;font-size:15pt;color:var(--verde);margin-top:2mm">
+    Las tallas grandes no cuestan lo mismo</div>
+  <div style="font-size:7pt;color:var(--gris);margin-top:2.5mm">
+    Nunca en formularios, tablas, cuerpos largos ni cifras operativas.</div>
+ </div>
+
+ <div class="escena crema" style="display:block;padding:5mm">
+  <div class="rot">MANROPE · aplicación, datos, todo lo demás</div>
+  <div style="font-weight:800;font-size:15pt;margin-top:3mm;letter-spacing:-.01em">Registrar consumo real</div>
+  <div style="font-weight:600;font-size:11pt;margin-top:1mm">Cuántas vas a mandar a hacer</div>
+  <div style="font-size:9pt;margin-top:1mm;max-width:120mm">Este cambio aumenta el consumo de tela cerca de
+    un 12 %. Puedes seguir: solo queremos que lo sepas antes y no después de cotizar.</div>
+  <div style="font-weight:800;font-size:19pt;color:var(--verde);margin-top:2mm;font-variant-numeric:tabular-nums">$17.158</div>
+  <div style="font-size:7.4pt;color:var(--gris);letter-spacing:.06em;margin-top:1mm">50 UNIDADES · $857.914 EN TOTAL</div>
+ </div>
+
+ <div class="cols">
+  <div>
+   <table style="margin:0">
+    <tr><th>Nivel</th><th>Especificación</th></tr>
+    <tr><td>Hero</td><td>DM Serif · 48–72 px</td></tr>
+    <tr><td>H1</td><td>DM Serif · 38–48 px</td></tr>
+    <tr><td>H2</td><td>DM Serif o Manrope 600 · 28–32</td></tr>
+    <tr><td>H3</td><td>Manrope 600 · 20–24</td></tr>
+    <tr><td>Cuerpo</td><td>Manrope 400 · 16</td></tr>
+    <tr><td>Pequeño</td><td>Manrope 400–500 · 13–14</td></tr>
+    <tr><td>Datos</td><td>Manrope 600/700 tabulares</td></tr>
+   </table>
+   <p style="font-size:7.4pt;color:var(--gris);margin-top:2mm">Rejilla de 8 px: 8 / 16 / 24 / 32 / 48 / 64 / 96.
+     Borde 1 px. Radio 8 en controles, 12 en tarjetas, 16 máximo. Sombra solo con jerarquía espacial real.</p>
+  </div>
+  <div>
+   <h3>Presupuesto de fuentes por superficie</h3>
+   <p>Las dos familias pesan <b>49,5 KB</b> juntas, solo el subconjunto latino. La ficha que abre el
+      taller pesa <b>9,7 KB enteros</b>. Ponerle fuentes de marca la hace seis veces más pesada.</p>
+   <table style="margin:0">
+    <tr><th>Superficie</th><th style="width:30mm">Tipografía</th></tr>
+    <tr><td>Sitio público y campaña</td><td>Manrope + DM Serif</td></tr>
+    <tr><td>App con sesión</td><td>Manrope</td></tr>
+    <tr><td><b>Ficha del taller</b></td><td><b>Solo sistema</b></td></tr>
+    <tr><td><b>Cierre de producción</b></td><td><b>Solo sistema</b></td></tr>
+   </table>
+  </div>
+ </div>
+
+ <div class="nota"><b>El wordmark no es tipografía</b>
+   «MOLDE» y el descriptor están en curvas dentro del SVG. No se rehacen escribiendo con una fuente,
+   ni siquiera con la que se les parezca. Si hace falta el nombre en texto corriente, se escribe
+   <b>MOLDE</b> en Manrope 800 y no se le llama logotipo.</div>
+
+ <div class="pie"><span>MOLDE Brand System 2.0 · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<!-- 10 DINERO -->
+<section class="hoja">
+ <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / MANUAL DE MARCA</span><span>08</span></div>
+ <div class="capitulo">08 · DINERO Y CIFRAS</div>
+ <h1>Cómo se escribe<br>un número</h1>
+ <p class="bajada">Es un producto de costeo: la forma de escribir una cifra no es un detalle
+    tipográfico, es la parte del producto que el usuario mira más veces.</p>
+
+ <div class="par">
+  <div class="bien" style="flex-direction:column;min-height:24mm">
+   <span class="marca">SÍ</span>
+   <div style="font-variant-numeric:tabular-nums;text-align:right;font-size:11pt;font-weight:700;line-height:1.6">
+     $17.158<br>$857.914<br>$1.842.500</div>
+   <span class="desc">Pesos. Punto de miles. Sin decimales. Alineadas a la derecha, tabulares.</span>
+  </div>
+  <div class="mal" style="flex-direction:column;min-height:24mm">
+   <span class="marca">NO</span>
+   <div style="text-align:right;font-size:11pt;font-weight:700;line-height:1.6;color:#8a5a52">
+     $16.90 COP<br>$845.00 COP<br>$1.8M</div>
+   <span class="desc">Dólares con etiqueta COP. 845 pesos no alcanzan para una hoodie.</span>
+  </div>
+ </div>
+
+ <div class="alerta"><b>De dónde sale ese «así no»</b>
+   No es un ejemplo inventado: son las cifras que traían las maquetas del manual anterior.
+   En una marca cuyo tercer principio es <i>datos reales antes que falsa precisión</i>, ese es el
+   peor lugar posible para equivocarse. <b>Ninguna maqueta de MOLDE lleva cifras inventadas:</b>
+   se sacan del motor con un caso real.</div>
+
+ <h2>Cada cifra dice su estado</h2>
+ <div class="rejilla4">
+  <div style="border:.4pt solid var(--borde);background:#fff;padding:3mm">
+   <div style="font-size:6.6pt;letter-spacing:.08em;color:var(--gris);font-weight:700">TELA</div>
+   <div style="font-weight:800;font-size:12pt;font-variant-numeric:tabular-nums">$9.480</div>
+   <div style="display:inline-block;margin-top:1.5mm;background:var(--arena);color:#6b520f;
+        font-size:6.4pt;font-weight:800;padding:.6mm 1.6mm;letter-spacing:.06em">ESTIMADO</div>
+   <div style="font-size:6.6pt;color:var(--gris);margin-top:1.5mm">Precio del catálogo</div>
+  </div>
+  <div style="border:.4pt solid var(--borde);background:#fff;padding:3mm">
+   <div style="font-size:6.6pt;letter-spacing:.08em;color:var(--gris);font-weight:700">TELA</div>
+   <div style="font-weight:800;font-size:12pt;font-variant-numeric:tabular-nums">$8.900</div>
+   <div style="font-size:6.6pt;color:var(--gris);margin-top:3.4mm">Tu precio. Sin etiqueta.</div>
+  </div>
+  <div style="border:.4pt solid var(--borde);background:#fff;padding:3mm">
+   <div style="font-size:6.6pt;letter-spacing:.08em;color:var(--gris);font-weight:700">CONSUMO</div>
+   <div style="font-weight:800;font-size:12pt;font-variant-numeric:tabular-nums">96,6 m</div>
+   <div style="display:inline-block;margin-top:1.5mm;background:var(--salvia);color:var(--hondo);
+        font-size:6.4pt;font-weight:800;padding:.6mm 1.6mm;letter-spacing:.06em">AJUSTADO</div>
+   <div style="font-size:6.6pt;color:var(--gris);margin-top:1.5mm">Con tus 7 producciones</div>
+  </div>
+  <div style="border:.4pt solid var(--borde);background:#fff;padding:3mm">
+   <div style="font-size:6.6pt;letter-spacing:.08em;color:var(--gris);font-weight:700">CONSUMO</div>
+   <div style="font-weight:800;font-size:12pt;font-variant-numeric:tabular-nums">94,1 m</div>
+   <div style="display:inline-block;margin-top:1.5mm;border:.4pt solid var(--borde);color:var(--gris);
+        font-size:6.4pt;font-weight:800;padding:.5mm 1.6mm;letter-spacing:.06em">APRENDIENDO</div>
+   <div style="font-size:6.6pt;color:var(--gris);margin-top:1.5mm">Falta una producción</div>
+  </div>
+ </div>
+
+ <div class="cols">
+  <div>
+   <h3>Reglas fijas</h3>
+   <ul>
+    <li><b>Siempre pesos colombianos.</b> Nunca dólares, ni conversión.</li>
+    <li><b>Punto de miles, sin decimales.</b> La coma se reserva para metros y porcentajes: 4,8 % · 1,7 m.</li>
+    <li><b>Tabulares siempre.</b> Si los números bailan al recalcular, la columna deja de leerse.</li>
+    <li>«por unidad» y «por lote», nunca «/u» ni «x und».</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Porcentajes y comparaciones</h3>
+   <ul>
+    <li>Un porcentaje dice <b>respecto a qué</b>: «+12 % frente al corte holgado».</li>
+    <li>Margen sobre precio de venta: <code>precio = costo ÷ (1 − margen)</code>. Nunca markup:
+        un markup del 60 % suena a 60 % de ganancia y deja 37,5 %, y ese malentendido es justo
+        el problema que MOLDE existe para resolver.</li>
+    <li>Un ahorro se compara contra una alternativa <b>con nombre</b>, no contra «la más cara».</li>
+   </ul>
+  </div>
+ </div>
+ <div class="pie"><span>MOLDE Brand System 2.0 · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<!-- 11 COMPONENTES -->
+<section class="hoja crema">
+ <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / MANUAL DE MARCA</span><span>09</span></div>
+ <div class="capitulo">09 · COMPONENTES DE INTERFAZ</div>
+ <h1>Las piezas</h1>
+
+ <h2>Botones</h2>
+ <div class="escena crema" style="gap:6mm;padding:7mm">
+  <span style="background:var(--verde);color:#fff;font-weight:700;font-size:8.4pt;padding:3.2mm 6.5mm;border-radius:2.1mm">Registrar consumo</span>
+  <span style="background:#fff;color:var(--verde);font-weight:700;font-size:8.4pt;padding:3.1mm 6.5mm;
+        border:.5pt solid var(--verde);border-radius:2.1mm">Comparar proveedores</span>
+  <span style="color:var(--verde);font-weight:700;font-size:8.4pt;text-decoration:underline">¿En qué se va?</span>
+  <span style="background:#E7E4DE;color:#9A9A94;font-weight:700;font-size:8.4pt;padding:3.2mm 6.5mm;border-radius:2.1mm">Guardar diseño</span>
+ </div>
+ <p style="font-size:7.4pt;color:var(--gris);margin-top:-1mm">Principal · secundario · enlace · desactivado.
+    El texto describe la acción: nunca «Aceptar», «Enviar» ni «Procesar».</p>
+
+ <h2>Opción: elegida y sin elegir</h2>
+ <div class="rejilla4">
+  <div style="border:.7pt solid var(--verde);background:#E7F1ED;border-radius:2.1mm;padding:3.4mm;position:relative">
+   <span style="position:absolute;top:1.6mm;right:2mm;color:var(--verde);font-weight:800;font-size:8pt">✓</span>
+   <div style="font-weight:700;font-size:8.4pt">Normal</div>
+   <div style="font-size:7.2pt;color:var(--gris)">Como una camiseta corriente</div></div>
+  <div style="border:.4pt solid var(--borde);background:#fff;border-radius:2.1mm;padding:3.4mm">
+   <div style="font-weight:700;font-size:8.4pt">Oversize</div>
+   <div style="font-size:7.2pt;color:var(--gris)">Bien suelta, hombro caído</div></div>
+  <div style="border:.4pt solid var(--borde);background:#fff;border-radius:2.1mm;padding:3.4mm;position:relative">
+   <div style="font-weight:700;font-size:8.4pt">Ajustada</div>
+   <div style="font-size:7.2pt;color:var(--gris)">Marca la figura</div></div>
+  <div style="border:.4pt solid #D9C9A4;background:#FBF6EA;border-radius:2.1mm;padding:3.4mm">
+   <div style="font-weight:700;font-size:8.4pt">Holgada</div>
+   <div style="font-size:7.2pt;color:#6b520f">Cruza un escalón: +33,9 % de tela en tu rollo</div></div>
+ </div>
+ <p style="font-size:7.4pt;color:var(--gris);margin-top:-1mm">La opción elegida lleva <b>marca de
+    verificación además del color</b>. La cuarta muestra el aviso de umbral en la propia ficha,
+    antes de elegir.</p>
+
+ <h2>El umbral es un estado, no un mensaje</h2>
+ <div class="par">
+  <div class="bien" style="flex-direction:column;min-height:38mm;padding-top:8mm">
+   <span class="marca">SÍ</span>
+   <svg viewBox="0 0 300 62" style="width:100%">
+    <style>.rl{stroke:#DDD9D2;stroke-width:6;stroke-linecap:round}
+      .rf{stroke:#1F5C4A;stroke-width:6;stroke-linecap:round}
+      .mk{stroke:#8A6A1F;stroke-width:2}.tx{font:8px Manrope,sans-serif;fill:#5A6360}
+      .tb{font:9px Manrope,sans-serif;font-weight:800;fill:#1F5C4A}</style>
+    <line class="rl" x1="14" y1="30" x2="286" y2="30"/>
+    <line class="rf" x1="14" y1="30" x2="150" y2="30"/>
+    <line class="mk" x1="188" y1="18" x2="188" y2="42"/>
+    <line class="mk" x1="216" y1="18" x2="216" y2="42"/>
+    <line class="mk" x1="248" y1="18" x2="248" y2="42"/>
+    <circle cx="150" cy="30" r="9" fill="#1F5C4A"/>
+    <text class="tx" x="180" y="14">M</text><text class="tx" x="209" y="14">L</text><text class="tx" x="241" y="14">XL</text>
+    <text class="tb" x="14" y="57">52 cm de ancho</text>
+    <text class="tx" x="150" y="57">las marcas llevan ahí desde el principio</text>
+   </svg>
+   <span class="desc">Marcas fijas en el riel, una por talla, en la posición exacta.</span>
+  </div>
+  <div class="mal" style="flex-direction:column;min-height:38mm;padding-top:8mm">
+   <span class="marca">NO</span>
+   <svg viewBox="0 0 300 62" style="width:100%">
+    <style>.rl2{stroke:#DDD9D2;stroke-width:6;stroke-linecap:round}
+      .rf2{stroke:#A33B2A;stroke-width:6;stroke-linecap:round}.tx2{font:8px Manrope,sans-serif;fill:#A33B2A}</style>
+    <line class="rl2" x1="14" y1="30" x2="286" y2="30"/>
+    <line class="rf2" x1="14" y1="30" x2="222" y2="30"/>
+    <circle cx="222" cy="30" r="9" fill="#A33B2A"/>
+    <rect x="120" y="40" width="166" height="18" rx="3" fill="#FBEAE7" stroke="#A33B2A" stroke-width=".7"/>
+    <text class="tx2" x="127" y="53">⚠ Has superado el umbral de encaje</text>
+   </svg>
+   <span class="desc">Un aviso que aparece al cruzar. Se lee como error: la persona deshace.</span>
+  </div>
+ </div>
+ <p>Es el mismo dato con dos significados opuestos. Un mensaje que aparece de golpe dice
+    «hiciste algo mal»; una marca que ya estaba dice «aquí hay un borde, decidí vos».
+    <b>El usuario tiene que ver el borde antes de cruzarlo.</b></p>
+
+ <div class="pie"><span>MOLDE Brand System 2.0 · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<!-- 12 VOZ -->
+<section class="hoja">
+ <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / MANUAL DE MARCA</span><span>10</span></div>
+ <div class="capitulo">10 · VOZ Y TONO</div>
+ <h1>Explicar sin<br>presumir</h1>
+ <p class="bajada">Clara · precisa · tranquila · útil · humana. La marca no demuestra que sabe más
+    que el usuario: le ayuda a decidir mejor. Estos son mensajes reales del producto, no ejemplos.</p>
+
+ <div class="par">
+  <div class="bien" style="flex-direction:column;align-items:flex-start;min-height:0;padding:6mm 4mm 5mm">
+   <span class="marca">SÍ · ERROR</span>
+   <div style="font-size:9pt">No pudimos calcular el costo porque falta el ancho de la tela.</div>
+  </div>
+  <div class="mal" style="flex-direction:column;align-items:flex-start;min-height:0;padding:6mm 4mm 5mm">
+   <span class="marca">NO</span>
+   <div style="font-size:9pt;font-family:monospace">ERROR 422 — PARAMETER WIDTH REQUIRED</div>
+  </div>
+ </div>
+ <div class="par">
+  <div class="bien" style="flex-direction:column;align-items:flex-start;min-height:0;padding:6mm 4mm 5mm">
+   <span class="marca">SÍ · APRENDIZAJE</span>
+   <div style="font-size:9pt">Tus últimas 7 producciones usaron en promedio 4,8 % más tela que nuestra
+     estimación. A partir de ahora aplicamos ese ajuste.</div>
+  </div>
+  <div class="mal" style="flex-direction:column;align-items:flex-start;min-height:0;padding:6mm 4mm 5mm">
+   <span class="marca">NO</span>
+   <div style="font-size:9pt">Factor de calibración recalculado: 1,048. Muestra n=7.</div>
+  </div>
+ </div>
+ <div class="par">
+  <div class="bien" style="flex-direction:column;align-items:flex-start;min-height:0;padding:6mm 4mm 5mm">
+   <span class="marca">SÍ · DISPERSIÓN</span>
+   <div style="font-size:9pt">Estas dos producciones no son comparables: la de marzo llevó tela rayada,
+     que obliga a casar el dibujo. No vamos a ajustar con ellas.</div>
+  </div>
+  <div class="mal" style="flex-direction:column;align-items:flex-start;min-height:0;padding:6mm 4mm 5mm">
+   <span class="marca">NO</span>
+   <div style="font-size:9pt">Muestra estadísticamente insuficiente: alta dispersión detectada.</div>
+  </div>
+ </div>
+ <p style="font-size:7.6pt;color:var(--gris);margin-top:-1mm">El tercer par es el más importante:
+    decir «hay dispersión» no le sirve a nadie. Hay que <b>señalar la causa y enlazar a las dos
+    producciones concretas, con su taller</b>.</p>
+
+ <div class="cols" style="margin-top:2mm">
+  <div>
+   <h3>Preferir · evitar</h3>
+   <table style="margin:0">
+    <tr><th>Preferir</th><th>Evitar</th></tr>
+    <tr><td><b>Cuánto cuesta producirla</b></td><td>Costeo paramétrico</td></tr>
+    <tr><td><b>Tela</b></td><td>Materia prima textil</td></tr>
+    <tr><td><b>Lo que realmente gastaste</b></td><td>Consumo real observado</td></tr>
+    <tr><td><b>Deja de caber en el rollo</b></td><td>Se cruza el umbral de encaje</td></tr>
+    <tr><td><b>Cuánto tienes que poner</b></td><td>Inversión requerida</td></tr>
+   </table>
+  </div>
+  <div>
+   <h3>Del código a la pantalla</h3>
+   <table style="margin:0">
+    <tr><th>En el código</th><th>En la pantalla</th></tr>
+    <tr><td><code>calibracion</code></td><td>MOLDE está aprendiendo cómo produces</td></tr>
+    <tr><td><code>umbral</code></td><td>Donde la pieza deja de caber</td></tr>
+    <tr><td><code>merma</code></td><td>Tela que se pierde al cortar</td></tr>
+    <tr><td><code>snapshot</code></td><td>Esta ficha ya no cambia</td></tr>
+    <tr><td><code>curva</code></td><td>Cuántas de cada talla</td></tr>
+   </table>
+  </div>
+ </div>
+ <p style="font-size:7.4pt;color:var(--gris)"><b>Nunca en pantalla:</b> ERP · SKU · parametrización ·
+    benchmark · pipeline · calibración · modelo predictivo · dataset · insight · dashboard · onboarding.
+    Pueden existir en el código y en la sustentación.</p>
+
+ <div class="pie"><span>MOLDE Brand System 2.0 · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<!-- 13 SUPERFICIES DEL TALLER -->
+<section class="hoja crema">
+ <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / MANUAL DE MARCA</span><span>11</span></div>
+ <div class="capitulo">11 · LAS SUPERFICIES DEL TALLER</div>
+ <h1>Donde la marca<br>se expresa quitando</h1>
+ <p class="bajada">Tres pantallas no se parecen al resto del sistema, y tienen que seguir sin parecerse.
+    Son las que deciden si MOLDE funciona.</p>
+
+ <div class="cols">
+  <div style="flex:1.05">
+   <div style="background:#fff;border:.4pt solid var(--borde);padding:4mm;font-size:6.6pt;line-height:1.5">
+    <div style="display:flex;align-items:center;gap:2mm;border-bottom:1pt solid #000;padding-bottom:1.6mm">
+      <img src="../MOLDE_Symbol_Black.svg" style="width:4.5mm">
+      <b style="font-size:8pt;letter-spacing:.04em">FICHA TÉCNICA</b>
+      <span style="margin-left:auto;font-size:6pt">v2 · 14 ago 2026</span></div>
+    <div style="font-weight:800;font-size:9pt;margin:2mm 0 .6mm">Oversize negra</div>
+    <div style="color:#444">Jersey 30/1 · rollo 1,50 m · 50 unidades</div>
+    <table style="width:100%;font-size:6.2pt;margin:2.5mm 0 0;border-collapse:collapse">
+     <tr><td style="border-bottom:.7pt solid #000;font-weight:800;padding:1mm 0">PIEZA</td>
+         <td style="border-bottom:.7pt solid #000;font-weight:800">S</td><td style="border-bottom:.7pt solid #000;font-weight:800">M</td>
+         <td style="border-bottom:.7pt solid #000;font-weight:800">L</td><td style="border-bottom:.7pt solid #000;font-weight:800">XL</td></tr>
+     <tr><td style="border-bottom:.3pt solid #bbb;padding:.9mm 0">Delantero ancho</td><td>52</td><td>55</td><td>58</td><td>61</td></tr>
+     <tr><td style="border-bottom:.3pt solid #bbb;padding:.9mm 0">Largo total</td><td>68</td><td>71</td><td>74</td><td>77</td></tr>
+     <tr><td style="border-bottom:.3pt solid #bbb;padding:.9mm 0">Manga</td><td>19</td><td>20</td><td>21</td><td>22</td></tr>
+     <tr><td style="padding:.9mm 0">Unidades</td><td>10</td><td>18</td><td>15</td><td>7</td></tr>
+    </table>
+    <div style="margin-top:2.5mm;border-top:.7pt solid #000;padding-top:1.6mm;font-size:6pt;color:#333">
+      Sin precios. Esta ficha va al taller para cotizar y cortar.</div>
+   </div>
+   <div style="text-align:center;font-size:6.4pt;color:var(--gris);margin-top:1.5mm;letter-spacing:.08em;font-weight:700">
+     LA FICHA, PENSADA PARA FOTOCOPIA</div>
+  </div>
+  <div>
+   <h3>La ficha</h3>
+   <p><b>No lleva precios.</b> Va al taller para que cotice y corte, no es un extracto de la estructura
+      de costos de la marca.</p>
+   <p>Cada emisión <b>congela</b> medidas, tela y curva. Si la marca cambia algo después, el taller que
+      ya tiene el enlace sigue viendo lo que cotizó. Una ficha que cambia sola no es un documento.</p>
+   <p>El PDF está pensado para <b>fotocopia</b>: negro sobre blanco, jerarquía por peso, reglas y
+      espaciado. Que el generador no soporte <i>flex</i> ni <i>grid</i> deja de ser un obstáculo —
+      una ficha es tabular, y las tablas son la maquetación correcta.</p>
+   <table style="margin-top:3mm">
+    <tr><th>Superficie</th><th style="width:18mm">Peso</th><th style="width:16mm">Carga</th></tr>
+    <tr><td>Enlace público de la ficha</td><td class="n"><b>9,7 KB</b></td><td class="n">34 ms</td></tr>
+    <tr><td>Cierre de producción</td><td class="n"><b>5 KB</b></td><td class="n">33 ms</td></tr>
+   </table>
+   <p style="font-size:7.4pt;color:var(--gris)">CSS embebido · cero JavaScript · cero fuentes ·
+      cero imágenes. Lo abre un taller con datos móviles en un teléfono viejo.</p>
+  </div>
+ </div>
+
+ <div class="nota"><b>La pantalla más importante del producto</b>
+   El cierre de producción pide <b>un número por tela</b>, precargado con el estimado, con todo lo demás
+   plegado, por un enlace propio sin cuenta. Si la estimación acertó, cerrar una producción es
+   pulsar un botón.</div>
+ <p>El riesgo del proyecto no es técnico. Si registrar el consumo real cuesta trabajo, no se registra;
+    y sin ese dato el ciclo de aprendizaje —lo único que MOLDE tiene y el mercado no— deja de existir.
+    <b>Ninguna decisión de marca puede añadir un paso aquí.</b></p>
+
+ <div class="arena"><b>Una lección que vale la regla</b>
+   El precampo de esa pantalla se pintaba con coma decimal («96,6»). El navegador considera eso inválido
+   en un campo numérico y <b>mostraba la casilla vacía</b>: justo lo que el precargado existía para evitar.
+   La regla de los diez segundos no se sostiene en la intención — se sostiene en abrir la pantalla y mirarla.</div>
+
+ <p style="font-size:7.6pt"><b>Lo que sí lleva marca:</b> el símbolo, en negro, arriba a la izquierda,
+    a 6 mm. Suficiente para que el taller sepa de dónde viene el papel. Nada más.</p>
+
+ <div class="pie"><span>MOLDE Brand System 2.0 · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<!-- 14 APLICACIONES -->
+<section class="hoja">
+ <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / MANUAL DE MARCA</span><span>12</span></div>
+ <div class="capitulo">12 · APLICACIONES</div>
+ <h1>De un favicon a<br>una etiqueta de tela</h1>
+
+ <div class="rejilla4">
+  <div class="escena" style="flex-direction:column;padding:4mm 3mm">
+   <div style="background:var(--verde);width:18mm;height:18mm;display:flex;align-items:center;justify-content:center">
+     <img src="../MOLDE_Symbol_White.svg" style="width:11mm"></div>
+   <div style="font-size:6.2pt;color:var(--gris);margin-top:2mm;font-weight:700;letter-spacing:.06em">AVATAR</div></div>
+  <div class="escena" style="flex-direction:column;padding:4mm 3mm">
+   <div style="display:flex;gap:2.5mm;align-items:flex-end">
+     <img src="../MOLDE_Micro.svg" style="width:4.23mm"><img src="../MOLDE_Micro.svg" style="width:8.5mm">
+     <img src="../MOLDE_Micro.svg" style="width:12.7mm"></div>
+   <div style="font-size:6.2pt;color:var(--gris);margin-top:2mm;font-weight:700;letter-spacing:.06em">FAVICON 16·32·48</div></div>
+  <div class="escena" style="flex-direction:column;padding:4mm 3mm;background:var(--arena)">
+   <div style="background:#E4DCCB;border:.4pt solid #CDBFA6;width:24mm;height:11mm;display:flex;
+        align-items:center;justify-content:center;gap:1.5mm">
+     <img src="../MOLDE_Symbol_Green.svg" style="width:5mm">
+     <span style="font-size:5.4pt;letter-spacing:.14em;color:var(--verde);font-weight:800">MOLDE</span></div>
+   <div style="font-size:6.2pt;color:var(--gris);margin-top:2mm;font-weight:700;letter-spacing:.06em">ETIQUETA DE TELA</div></div>
+  <div class="escena" style="flex-direction:column;padding:4mm 3mm">
+   <div style="display:flex;align-items:center;gap:2.5mm">
+     <img src="../MOLDE_Compact_Green.svg" style="width:20mm">
+     <span style="width:.4pt;height:8mm;background:var(--borde)"></span>
+     <span style="font-size:7pt;font-weight:800;color:var(--gris);letter-spacing:.06em">TALLER<br>BELÉN</span></div>
+   <div style="font-size:6.2pt;color:var(--gris);margin-top:2mm;font-weight:700;letter-spacing:.06em">CO-BRANDING</div></div>
+ </div>
+
+ <h2>Una publicación</h2>
+ <div class="cols">
+  <div style="flex:.75">
+   <div style="background:var(--marfil);border:.4pt solid var(--borde);padding:5mm;aspect-ratio:1;
+        display:flex;flex-direction:column;justify-content:space-between">
+    <div>
+     <div style="font-family:'DM Serif Display',serif;font-size:14pt;line-height:1.12;color:var(--hondo)">
+       ¿Cuánto cambia una camiseta cuando pasa de holgada a oversize?</div>
+     <div style="margin-top:4mm;display:flex;gap:5mm;align-items:flex-end">
+      <div><div style="font-weight:800;font-size:15pt;color:var(--verde)">+1,6 %</div>
+        <div style="font-size:6.4pt;color:var(--gris);letter-spacing:.06em">ROLLO DE 1,50 m</div></div>
+      <div><div style="font-weight:800;font-size:15pt;color:var(--verde)">+33,9 %</div>
+        <div style="font-size:6.4pt;color:var(--gris);letter-spacing:.06em">ROLLO DE 1,20 m</div></div>
+     </div>
+     <div style="font-size:7.4pt;color:var(--gris);margin-top:3mm;max-width:52mm">El mismo cambio.
+       Por eso una tabla de recargos no puede decirte cuánto cuesta.</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:2mm">
+     <img src="../MOLDE_Symbol_Green.svg" style="width:5mm">
+     <span style="font-size:6.4pt;color:var(--gris)">MOLDE · De la idea al costo real.</span></div>
+   </div>
+  </div>
+  <div>
+   <h3>Cómo se compone un post</h3>
+   <p>Mucho espacio. Un titular corto en DM Serif. <b>Un dato, no cinco.</b> Verde solo en la cifra.
+      La firma abajo, pequeña, con el símbolo y nunca con el logo horizontal.</p>
+   <p>El contenido de MOLDE no es «tips de emprendimiento». Es enseñar el oficio: cada post explica
+      una cosa que pasa de verdad cuando se corta tela. Si un post no contiene un número que la
+      persona no sabía, no se publica.</p>
+   <h3>Documentos y cotizaciones</h3>
+   <p>Blanco, tinta, verde, líneas finas, tablas sin fondos pesados. Impreso en blanco y negro, la
+      jerarquía sobrevive por tamaño, peso y espaciado — nunca solo por color.</p>
+   <h3>Email</h3>
+   <p>Cabecera pequeña con el símbolo. Prioriza qué pasó, qué tiene que hacer la persona y cuál es el
+      siguiente paso. Sin banner.</p>
+  </div>
+ </div>
+
+ <h2>Lenguaje gráfico</h2>
+ <div class="cols">
+  <div><p><b>Líneas de escalado:</b> patrones de distintas tallas superpuestos. Entre 3 y 7 líneas,
+    trazo fino, Verde MOLDE al 6–16 % de opacidad. Nunca detrás de datos.</p></div>
+  <div><p><b>Piquetes:</b> los cortes del símbolo como separador editorial, con moderación.</p></div>
+  <div><p><b>Iconos:</b> monolineales, geométricos, stroke 1,75–2 px a 24 px, terminales rectos.
+    Nada caricaturesco.</p></div>
+ </div>
+ <p><b>Fotografía:</b> textura de telas, manos trabajando, mesas de corte, talleres reales. Luz natural,
+    color neutro ligeramente cálido, encuadre editorial. <span class="no">Nunca</span> personas sonriendo
+    a una laptop, neón tecnológico, circuitos ni stock empresarial.
+    <b>MOLDE es tecnología: no necesita disfrazarse de tecnología.</b></p>
+
+ <div class="pie"><span>MOLDE Brand System 2.0 · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<!-- 15 ACTIVOS Y GOBERNANZA -->
+<section class="hoja crema">
+ <div class="cab"><span><img src="../MOLDE_Symbol_Green.svg">MOLDE / MANUAL DE MARCA</span><span>13</span></div>
+ <div class="capitulo">13 · ACTIVOS Y GOBERNANZA</div>
+ <h1>Qué existe<br>y qué falta</h1>
+
+ <div class="cols">
+  <div>
+   <h3>Los archivos</h3>
+   <pre>marca/
+├── MOLDE_Primary_Green.svg    9.815 B
+├── MOLDE_Primary_White.svg    9.824 B
+├── MOLDE_Compact_Green.svg    2.903 B
+├── MOLDE_Compact_White.svg    2.912 B
+├── MOLDE_Symbol_Green.svg     1.318 B
+├── MOLDE_Symbol_White.svg     1.327 B
+├── MOLDE_Symbol_Black.svg     1.328 B
+├── MOLDE_Micro.svg              632 B
+├── generar_micro.php     deriva Micro del maestro
+├── generar_anatomia.php  arma el diagrama de rasgos
+├── generar_area.php      arma el diagrama de aire
+├── tipografia/           Manrope y DM Serif, subconjunto latino
+└── manual/               este documento
+
+Los ocho SVG son trayecto puro. Ninguno depende
+de una fuente instalada. Todos abren en Figma,
+Inkscape, Illustrator y cualquier navegador.</pre>
+  </div>
+  <div>
+   <h3>Formatos</h3>
+   <table style="margin:0">
+    <tr><th style="width:34mm">Destino</th><th>Formato</th></tr>
+    <tr><td>Digital</td><td>SVG · PNG transparente si no acepta SVG</td></tr>
+    <tr><td>Imprenta</td><td>PDF vectorial</td></tr>
+    <tr><td>Presentaciones</td><td>PNG transparente de alta resolución</td></tr>
+    <tr><td><b>Nunca</b></td><td>JPEG para el logotipo</td></tr>
+   </table>
+   <p style="margin-top:2mm">Nomenclatura: <code>MOLDE_[VARIANTE]_[COLOR].svg</code>.</p>
+   <h3>Versión</h3>
+   <p><b>MOLDE Brand System 2.0 · agosto 2026.</b> Todo cambio importante genera versión nueva y
+      ninguno sobrescribe el maestro en silencio. Requieren aprobación explícita: geometría del símbolo,
+      color, proporción, tipografía, tono y contexto de aplicación.</p>
+   <h3>Si hay que volver a trazar</h3>
+   <p>El trazador vive en <code>publico/_trace/</code>. Recorre el bitmap con Moore-neighbour,
+      simplifica con Douglas-Peucker y separa el verde del gris por matiz. Sirve para cualquier
+      logotipo, no solo para este.</p>
+  </div>
+ </div>
+
+ <h2>Lo que todavía no está cerrado</h2>
+ <table>
+  <tr><th style="width:8mm"></th><th style="width:46mm">Pendiente</th><th>Qué desbloquea</th></tr>
+  <tr><td class="num">1</td><td><b>Consultar MOLDE en la SIC</b></td><td>Confirma que el nombre se puede usar y registrar en Colombia. Es lo único que puede obligar a cambiar todo.</td></tr>
+  <tr><td class="num">2</td><td><b>Comprar el dominio</b></td><td>Fija la URL del descriptor, del email y del co-branding.</td></tr>
+  <tr><td class="num">3</td><td><b>Prueba de impresión</b></td><td>Elige el Pantone contra el maestro, no por parecido en pantalla.</td></tr>
+  <tr><td class="num">4</td><td><b>Aplicar el sistema al diseñador público</b></td><td>Hoy esa pantalla usa otro verde (#2F6F5B) y ninguna de las dos familias.</td></tr>
+ </table>
+ <div class="nota"><b>Por qué está escrito</b>
+   Un manual que no declara sus pendientes obliga a la siguiente persona a descubrirlos por su cuenta,
+   normalmente el día de la impresión.</div>
+
+ <h2>Regla final</h2>
+ <div class="rejilla3" style="margin-top:2mm">
+  <div><p style="margin-bottom:1mm;color:var(--gris);font-size:7.6pt">Entre llamativo y claro</p>
+       <div class="destacado" style="font-size:13pt;margin:0">más claro</div></div>
+  <div><p style="margin-bottom:1mm;color:var(--gris);font-size:7.6pt">Entre tecnológico y útil</p>
+       <div class="destacado" style="font-size:13pt;margin:0">más útil</div></div>
+  <div><p style="margin-bottom:1mm;color:var(--gris);font-size:7.6pt">Entre llenar y respirar</p>
+       <div class="destacado" style="font-size:13pt;margin:0">respirar</div></div>
+ </div>
+
+ <div class="pie"><span>MOLDE Brand System 2.0 · agosto 2026</span><span class="num"></span></div>
+</section>
+
+<!-- 16 CIERRE -->
+<section class="hoja oscura">
+ <div class="cab" style="color:#8FB5A6"><span><img src="../MOLDE_Symbol_White.svg">MOLDE / MANUAL DE MARCA</span><span>2.0</span></div>
+ <div style="height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+  <img src="../MOLDE_Symbol_White.svg" style="width:44mm;margin-bottom:12mm">
+  <div style="font-family:'DM Serif Display',serif;font-size:26pt;color:#fff">De la idea al costo real.</div>
+  <div style="width:30mm;height:.6mm;background:#4E8571;margin:10mm 0"></div>
+  <p style="color:#B9D3C9;font-size:9pt;max-width:110mm">
+    Si una regla de este manual estorba la captura del consumo real del taller,<br>
+    la regla está mal. Gana la captura.</p>
+ </div>
+ <div class="pie" style="color:#7FA695"><span>MOLDE Brand System 2.0 · agosto 2026</span><span class="num" style="color:#7FB39F"></span></div>
+</section>
+
+</body></html>

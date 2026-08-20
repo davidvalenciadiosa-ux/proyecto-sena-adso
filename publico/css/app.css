@@ -1,0 +1,722 @@
+/* =====================================================================
+   TRAZO — Hoja de estilos
+   ---------------------------------------------------------------------
+   MOBILE-FIRST: los estilos base son los del celular y las media queries
+   solo AÑADEN a partir de pantallas grandes. Es al revés de lo habitual
+   y es a propósito: la mayoría de usuarias abren TRAZO desde el teléfono,
+   muchas veces de pie en el taller.
+   ===================================================================== */
+
+@import url("marca.css");
+
+/* Los tokens viven en marca.css. Aqui solo quedan los alias con los
+   nombres que ya usaba esta hoja, para no reescribir 600 lineas. */
+:root {
+    --tinta-suave:  var(--suave);
+    --acento:       var(--verde);
+    --acento-claro: var(--verde-claro);
+    --alerta:       var(--rojo);
+    --alerta-claro: var(--rojo-c);
+    --aviso:        var(--oro);
+    --aviso-claro:  var(--oro-c);
+    --radio:        var(--r-s);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--tinta);
+    font-family: var(--tipo);
+    font-size: 16px;          /* nunca menos: en iOS, <16px hace zoom al enfocar */
+    line-height: 1.5;
+}
+
+/* --- Barra superior -------------------------------------------------- */
+
+.barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--papel);
+    border-bottom: 1px solid var(--borde);
+}
+
+.marca-logo {
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--acento);
+    text-decoration: none;
+    font-size: 1.05rem;
+}
+
+/* min-width: 0 permite que la navegación se encoja en lugar de empujar
+   el bloque de sesión fuera de la pantalla. Con flex-wrap, si aun así no
+   cabe, la sesión baja de línea. */
+.nav { display: flex; gap: 1rem; flex: 1 1 auto; min-width: 0; }
+.nav a { color: var(--tinta); text-decoration: none; font-size: 0.95rem; }
+.nav a:hover { color: var(--acento); }
+.nav-salir { margin-left: auto; }
+
+/* --- Estructura ------------------------------------------------------ */
+
+.contenedor {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 3rem;
+}
+
+.tarjeta {
+    background: var(--papel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 1.15rem;
+    margin-bottom: 1rem;
+}
+
+.tarjeta-angosta { max-width: 30rem; margin-left: auto; margin-right: auto; }
+.centrado { text-align: center; }
+.vacio { padding: 2.5rem 1.15rem; color: var(--tinta-suave); }
+
+.encabezado-seccion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: 1.4rem; margin: 0 0 0.25rem; }
+h2 { font-size: 1.1rem; margin: 0 0 0.75rem; }
+
+.pie {
+    text-align: center;
+    padding: 1.5rem 1rem 2.5rem;
+    color: var(--tinta-suave);
+    font-size: 0.8rem;
+}
+
+/* --- Texto auxiliar -------------------------------------------------- */
+
+.nota  { color: var(--tinta-suave); font-size: 0.88rem; }
+.meta  { color: var(--tinta-suave); font-size: 0.88rem; margin: 0.2rem 0; }
+.pista { color: var(--tinta-suave); font-weight: 400; font-size: 0.8rem; }
+.meta-inline { color: var(--tinta-suave); font-size: 0.78rem; }
+.pendiente { color: var(--aviso); }
+.nowrap { white-space: nowrap; }
+.codigo-error { font-size: 3rem; font-weight: 700; color: var(--borde); margin: 0; }
+
+.etiqueta {
+    display: inline-block;
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    padding: 0 0.35rem;
+    font-size: 0.78rem;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* Procedencia del precio: es la distinción que sostiene la calibración,
+   así que tiene que verse de un vistazo y no esconderse en un tooltip. */
+.marca-estimado,
+.marca-propio {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+.marca-estimado { background: var(--aviso-claro);  color: var(--aviso); }
+.marca-propio   { background: var(--acento-claro); color: var(--acento); }
+
+.resumen-procedencia { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0; }
+
+/* --- Avisos ---------------------------------------------------------- */
+
+.aviso {
+    border-radius: var(--radio);
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.92rem;
+    border: 1px solid transparent;
+}
+.aviso-ok    { background: var(--acento-claro); border-color: #c9ded6; color: #14402f; }
+.aviso-error { background: var(--alerta-claro); border-color: #eec9c2; color: var(--alerta); }
+.aviso-aviso { background: var(--aviso-claro);  border-color: #ecdcb4; color: var(--aviso); }
+.aviso-info  { background: var(--papel);        border-color: var(--borde); }
+
+/* --- Formularios ----------------------------------------------------- */
+
+label {
+    display: block;
+    margin: 0.9rem 0 0.3rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: var(--papel);
+    color: var(--tinta);
+    font: inherit;
+    font-size: 1rem;
+}
+
+input:focus, select:focus {
+    outline: 2px solid var(--acento);
+    outline-offset: 1px;
+    border-color: var(--acento);
+}
+
+input[type="checkbox"] { width: 1.25rem; height: 1.25rem; }
+
+fieldset {
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 0.5rem 1rem 1rem;
+    margin: 1.25rem 0 0;
+}
+legend { font-size: 0.82rem; color: var(--tinta-suave); padding: 0 0.4rem; }
+
+.rejilla-formulario,
+.rejilla-medidas,
+.rejilla-curva { display: grid; gap: 0.5rem 1rem; }
+
+.alinear-abajo { display: flex; align-items: flex-end; }
+.barra-acciones { position: sticky; bottom: 0; padding: 0.75rem 0; background: var(--fondo); }
+.separado { margin-top: 1rem; text-align: center; }
+
+/* --- Botones --------------------------------------------------------- */
+
+.boton {
+    display: inline-block;
+    padding: 0.65rem 1.1rem;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: var(--papel);
+    color: var(--tinta);
+    font: inherit;
+    font-size: 0.95rem;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+.boton:hover { border-color: var(--acento); color: var(--acento); }
+
+.boton-principal {
+    width: 100%;
+    margin-top: 1.25rem;
+    background: var(--acento);
+    border-color: var(--acento);
+    color: #fff;
+    font-weight: 600;
+}
+.boton-principal:hover { background: #17493a; color: #fff; }
+
+.boton-pequeno { padding: 0.4rem 0.7rem; font-size: 0.85rem; }
+
+.boton-principal-suave {
+    background: var(--acento-claro);
+    border-color: #c9ded6;
+    color: var(--acento);
+    font-weight: 600;
+}
+.boton-peligro:hover { border-color: var(--alerta); color: var(--alerta); }
+
+.enlace-boton {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--tinta-suave);
+    font: inherit;
+    font-size: 0.88rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.enlace-boton:hover { color: var(--acento); }
+
+/* --- Tablas ---------------------------------------------------------- */
+
+/* En móvil la tabla se desplaza en horizontal dentro de su caja, para que
+   la página nunca se desplace en horizontal completa. */
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.tabla th, .tabla td {
+    padding: 0.55rem 0.4rem;
+    border-bottom: 1px solid var(--borde);
+    text-align: left;
+    vertical-align: top;
+}
+.tabla th { font-size: 0.78rem; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: 0.04em; }
+.tabla tr:last-child td { border-bottom: none; }
+.tabla input { font-size: 0.9rem; padding: 0.4rem 0.5rem; }
+
+.col-check { width: 2rem; }
+.col-cantidad { width: 7rem; }
+.ocultar-movil { display: none; }
+
+/* --- Lista de referencias -------------------------------------------- */
+
+.lista-tarjetas { display: grid; gap: 0.75rem; }
+
+.fila-referencia { display: grid; gap: 0.75rem; margin-bottom: 0; }
+.fila-referencia h2 { margin: 0; font-size: 1.05rem; }
+.fila-referencia h2 a { color: var(--tinta); text-decoration: none; }
+.fila-referencia h2 a:hover { color: var(--acento); }
+.fila-referencia-acciones { display: flex; gap: 0.5rem; }
+
+.desplegable summary { cursor: pointer; padding: 0.2rem 0; }
+
+/* =====================================================================
+   CONFIGURADOR
+   ---------------------------------------------------------------------
+   El panel de consumo va arriba, fijo y en grande: es lo que cambia al
+   instante cuando se mueve un control, y es la causa. El costo está al
+   lado pero deliberadamente más pequeño y más lento — es la consecuencia.
+   ===================================================================== */
+
+.panel-consumo {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: grid;
+    gap: 0.75rem;
+    background: var(--papel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.consumo-telas { display: grid; gap: 0.75rem; }
+
+.consumo-rol {
+    margin: 0;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tinta-suave);
+}
+
+.consumo-cifra {
+    margin: 0.1rem 0;
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;   /* que no bailen los dígitos */
+    color: var(--acento);
+}
+
+.consumo-cifra-secundaria {
+    margin: 0.1rem 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.consumo-cifra .unidad { font-size: 1.1rem; font-weight: 500; }
+.consumo-detalle { margin: 0; font-size: 0.82rem; color: var(--tinta-suave); }
+
+.consumo-costo {
+    border-top: 1px solid var(--borde);
+    padding-top: 0.75rem;
+}
+
+/* El consumo se atenúa apenas mientras recalcula; no se vacía, para que
+   no parpadee en cada movimiento del control. */
+.panel-consumo[data-estado="calculando"] .consumo-cifra { opacity: 0.55; }
+.panel-consumo[data-estado="error"] .consumo-cifra { color: var(--alerta); }
+
+/* El costo sí se marca claramente como desactualizado: es peor leer un
+   precio viejo que no leer ninguno. */
+.consumo-costo[data-estado="pendiente"] .consumo-cifra-secundaria,
+.consumo-costo[data-estado="calculando"] .consumo-cifra-secundaria {
+    opacity: 0.35;
+}
+
+/* --- Controles de medida --------------------------------------------- */
+
+.control-medida { padding: 0.9rem 0; border-bottom: 1px solid var(--borde); }
+.control-medida:last-of-type { border-bottom: none; }
+
+.control-cabecera {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+.control-cabecera label { margin: 0; }
+
+.control-valor { display: flex; align-items: baseline; gap: 0.3rem; }
+.entrada-numero { width: 5.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+.control-valor .unidad { font-size: 0.85rem; color: var(--tinta-suave); }
+
+/* El riel y sus marcas.
+
+   Las marcas son fijas: se calculan al cargar la página y no se mueven.
+   Esa quietud es intencional — una marca que lleva ahí desde el principio
+   se lee como información («ahí hay un borde»), mientras que un mensaje
+   que aparece de golpe se lee como que algo se rompió. El usuario tiene
+   que ver el borde antes de pisarlo. */
+.riel { position: relative; padding-top: 1.35rem; margin-top: 0.4rem; }
+
+.riel-marcas {
+    position: absolute;
+    top: 0;
+    left: 0.6rem;                 /* medio pulgar de margen a cada lado */
+    right: 0.6rem;
+    height: 100%;
+    pointer-events: none;
+}
+
+.marca-umbral {
+    position: absolute;
+    top: 0;
+    bottom: 0.35rem;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--aviso);
+    opacity: 0.45;
+    transition: opacity 0.12s ease, background-color 0.12s ease;
+}
+
+.marca-etiqueta {
+    position: absolute;
+    top: -0.15rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.62rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--aviso);
+    background: var(--papel);
+    padding: 0 0.15rem;
+    white-space: nowrap;
+}
+
+/* Ya pasaste este borde: la pieza cabe una vez menos por fila. */
+.marca-umbral.marca-cruzada { background: var(--alerta); opacity: 0.75; }
+.marca-umbral.marca-cruzada .marca-etiqueta { color: var(--alerta); }
+
+/* Lo tienes al lado. Se resalta la marca que YA estaba, en vez de
+   aparecer un mensaje nuevo. */
+.marca-umbral.marca-cerca { opacity: 1; width: 3px; }
+.marca-umbral.marca-cerca .marca-etiqueta { font-weight: 700; }
+
+/* Marca sin rótulo: cuando varias tallas cruzan casi en el mismo punto,
+   los textos se encabalgan y quedan ilegibles. La raya se conserva
+   —esa densidad ES información, avisa de una zona sensible— pero solo
+   se rotula la que tiene espacio. El detalle se lee al tocarla. */
+.marca-umbral.marca-muda { top: 0.85rem; }
+
+input[type="range"] {
+    width: 100%;
+    margin: 0;
+    accent-color: var(--acento);
+    background: transparent;
+}
+
+.riel-limites {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.74rem;
+    color: var(--tinta-suave);
+    font-variant-numeric: tabular-nums;
+}
+
+/* El aviso de cercanía va en su propia línea. Metido entre el mínimo y
+   el máximo envolvía a dos líneas y descolocaba la fila entera. */
+.riel-aviso {
+    margin: 0.3rem 0 0;
+    min-height: 1.1em;             /* reserva el hueco: sin esto la página
+                                      da un salto al aparecer el texto */
+    font-size: 0.76rem;
+    color: var(--aviso);
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+.riel-aviso.visible { opacity: 1; }
+
+/* Sin position:sticky, al contrario que en el formulario de edición: el
+   botón tapaba el último control. Aquí no es la acción principal —la
+   acción principal es mover los controles y mirar los metros. */
+.acciones-configurador { padding-top: 1rem; }
+
+.celda-costo { font-variant-numeric: tabular-nums; }
+
+/* Las tablas anchas se desplazan dentro de su caja, nunca la página. */
+.tabla-envoltura { overflow-x: auto; }
+
+/* =====================================================================
+   RESULTADOS
+   ===================================================================== */
+
+/* --- Curva de escala -------------------------------------------------
+   Va arriba en la pantalla, antes del desglose por talla: es lo único
+   que le enseña algo nuevo a alguien que ya cree saber cuánto cuesta su
+   prenda. El desglose confirma; la curva revela. */
+
+.curva { display: grid; gap: 0.4rem; margin: 1rem 0; }
+
+.curva-fila {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr 4rem;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.curva-unidades { font-variant-numeric: tabular-nums; color: var(--tinta-suave); }
+
+.curva-marca {
+    display: block;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--acento);
+}
+
+.curva-barra {
+    position: relative;
+    height: 1.9rem;
+    background: var(--fondo);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.curva-relleno { height: 100%; background: #dfe8e4; }
+
+.curva-cifra {
+    position: absolute;
+    left: 0.55rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+.curva-actual .curva-relleno { background: var(--acento); }
+.curva-actual .curva-cifra   { color: #fff; }
+.curva-actual .curva-unidades { color: var(--tinta); font-weight: 700; }
+
+.curva-delta { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.8rem; }
+
+.delta-baja   { color: var(--acento); font-weight: 600; }
+.delta-sube   { color: var(--alerta); font-weight: 600; }
+.delta-neutro { color: var(--tinta-suave); font-size: 0.78rem; }
+
+/* Conclusión en palabras. Una cifra sola no cambia una decisión; la
+   frase que dice qué significa, sí. */
+.conclusion {
+    margin: 1rem 0 0;
+    padding: 0.8rem 0.9rem;
+    background: var(--acento-claro);
+    border-radius: var(--radio);
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.conclusion-alerta { background: var(--alerta-claro); color: #6f291d; }
+
+.marca-alerta {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: var(--alerta-claro);
+    color: var(--alerta);
+    white-space: nowrap;
+}
+
+.tabla .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* --- Versiones de ficha ---------------------------------------------- */
+
+.version-ficha {
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 0.9rem;
+}
+.version-revocada { opacity: 0.6; }
+
+.version-cabecera {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+}
+
+.version-numero {
+    font-weight: 700;
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.etiqueta-enlace {
+    margin: 0.5rem 0 0.25rem;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--tinta-suave);
+}
+
+/* El enlace se selecciona entero al tocarlo: en un celular es la
+   diferencia entre copiarlo y renunciar. */
+.campo-enlace {
+    width: 100%;
+    padding: 0.55rem 0.6rem;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    background: var(--fondo);
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.78rem;
+}
+
+/* =====================================================================
+   A PARTIR DE TABLETA
+   ===================================================================== */
+
+@media (min-width: 40rem) {
+    .contenedor { padding: 1.5rem 1.5rem 4rem; }
+    h1 { font-size: 1.7rem; }
+
+    .rejilla-formulario { grid-template-columns: repeat(2, 1fr); }
+    .rejilla-medidas    { grid-template-columns: repeat(3, 1fr); }
+    .rejilla-curva      { grid-template-columns: repeat(6, 1fr); }
+
+    .ocultar-movil { display: table-cell; }
+
+    .boton-principal { width: auto; }
+
+    .fila-referencia {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+    }
+
+    .panel-consumo { grid-template-columns: 2fr 1fr; align-items: start; }
+    .consumo-telas { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+    .consumo-costo { border-top: none; border-left: 1px solid var(--borde); padding: 0 0 0 1rem; }
+}
+
+@media (min-width: 60rem) {
+    .rejilla-formulario { grid-template-columns: repeat(3, 1fr); }
+    .rejilla-medidas    { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* =====================================================================
+   CIERRE DE PRODUCCIÓN
+   ---------------------------------------------------------------------
+   El campo de metros es lo más grande de la pantalla, a propósito. Es el
+   único dato obligatorio del sistema y el que decide si el proyecto
+   funciona: si registrarlo cuesta trabajo, no se registra, y sin ese dato
+   la calibración no existe.
+   ===================================================================== */
+
+.cierre-tela { margin-bottom: 1.5rem; }
+.cierre-tela label { margin-bottom: 0.35rem; }
+
+.cierre-campo { position: relative; }
+
+.cierre-metros {
+    width: 100%;
+    padding: 0.9rem 3.2rem 0.9rem 1rem;
+    border: 2px solid var(--acento);
+    border-radius: 10px;
+    font-size: 1.9rem;
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.cierre-unidad {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--tinta-suave);
+    pointer-events: none;
+}
+
+/* Una muestra fuera del promedio se atenúa pero NO se esconde: sigue en
+   el histórico, con su motivo, para poder auditarla. */
+.fila-excluida { opacity: 0.55; }
+.fila-excluida td { text-decoration: line-through; }
+.fila-excluida td:first-child,
+.fila-excluida td:last-child { text-decoration: none; }
+
+.subtitulo-tabla {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tinta-suave);
+    margin: 1.25rem 0 0.4rem;
+}
+
+/* =====================================================================
+   EL TABLERO
+   ---------------------------------------------------------------------
+   Entrar con sesión llevaba a la lista de referencias, que es un
+   archivador y no un punto de entrada. Lo primero que aparece ahora es
+   lo único que caduca: las producciones cuya fecha pactada ya pasó.
+   ===================================================================== */
+
+.rejilla-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.rejilla-panel .tarjeta { margin: 0; }
+.rejilla-panel h2 {
+    margin: 0 0 0.5rem;
+    font-size: 0.82rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--tinta-suave);
+}
+
+.cifra-panel {
+    margin: 0;
+    font-size: 2.4rem; font-weight: 800; line-height: 1;
+    color: var(--acento);
+    font-variant-numeric: tabular-nums;
+}
+.cifra-panel .unidad { font-size: 1.2rem; margin-left: 0.1rem; }
+
+/* Lo que caduca lleva ámbar, no rojo: una producción vencida no es un
+   error del sistema, es algo que hay que ir a hacer. */
+.tarjeta-urgente {
+    border-left: 5px solid var(--aviso);
+    background: var(--aviso-claro);
+}
+.tarjeta-urgente h2 { margin-top: 0; }
+
+.lista-simple { list-style: none; margin: 1rem 0 0; padding: 0; }
+.lista-simple li {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.9rem;
+    padding: 0.7rem 0; border-top: 1px solid var(--borde);
+}
+.lista-simple li a { margin-left: auto; font-weight: 600; }
+
+.enlace-peligro { color: var(--alerta); }
+
+td.acciones { white-space: nowrap; }
+td.acciones form { display: inline; }
+
+/* Si el taller no está en la agenda todavía, se puede escribir a mano.
+   Obligar a darlo de alta antes de abrir una producción sería poner un
+   trámite delante del dato que sostiene el sistema. */
+.taller-otro { margin-top: 0.4rem; }

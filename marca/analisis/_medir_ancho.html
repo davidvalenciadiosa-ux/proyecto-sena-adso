@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0">
+<div id="marcos"></div><pre id="out">midiendo…</pre>
+<script>
+const anchos=[320,360,390,414,768];
+let pend=anchos.length, res=[];
+anchos.forEach(w=>{
+  const f=document.createElement('iframe');
+  f.style.cssText=`width:${w}px;height:900px;border:0`;
+  f.src='http://localhost/trazo/publico/index.php?r=disenar';
+  f.onload=()=>{
+    const d=f.contentDocument, de=d.documentElement;
+    const cw=de.clientWidth, sw=de.scrollWidth;
+    // que elemento es el mas ancho
+    let culpables=[];
+    d.querySelectorAll('body *').forEach(e=>{
+      const r=e.getBoundingClientRect();
+      if (r.right > cw+1) culpables.push(e.tagName.toLowerCase()+'.'+(e.className||'')+' → '+Math.round(r.right));
+    });
+    res.push(`ancho ${w}: viewport ${cw}  contenido ${sw}  ${sw>cw?'DESBORDA +'+(sw-cw)+'px':'ok'}`
+      + (culpables.length?'\n     primeros culpables: '+culpables.slice(0,4).join(' | '):''));
+    if(--pend===0){ res.sort(); document.getElementById('out').textContent=res.join('\n'); }
+  };
+  document.getElementById('marcos').appendChild(f);
+});
+</script></body></html>

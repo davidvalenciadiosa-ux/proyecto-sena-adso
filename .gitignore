@@ -1,0 +1,15 @@
+# Dependencias: se reinstalan con composer install
+/vendor/
+
+# Credenciales reales. La plantilla (config.example.php) sí se versiona.
+/config/config.php
+
+# Lo que genera la aplicación al correr
+/almacenamiento/*
+!/almacenamiento/.gitkeep
+
+# Ruido de Windows y del editor
+Thumbs.db
+Desktop.ini
+.vscode/
+*.log

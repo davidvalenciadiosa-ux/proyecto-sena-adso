@@ -1,0 +1,134 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>traza</title></head>
+<body style="margin:0;background:#fff">
+<pre id="out" style="font:12px/1.45 monospace;padding:10px;white-space:pre-wrap;word-break:break-all">…</pre>
+<script>
+function log(t){ try{fetch('guardar.php',{method:'POST',body:t});}catch(e){}
+  document.getElementById('out').textContent = t.slice(0,3000); }
+window.onerror = function(m,f,l){ log('JS ERROR '+m+' linea '+l); };
+
+const img = new Image();
+img.onerror = function(){ log('ERROR cargando imagen'); };
+img.onload = function () {
+  const W = img.width, H = img.height;
+  const cv = document.createElement('canvas'); cv.width=W; cv.height=H;
+  const ctx = cv.getContext('2d',{willReadFrequently:true});
+  ctx.drawImage(img,0,0);
+  const px = ctx.getImageData(0,0,W,H).data;
+
+  // ---- 1. Clasificacion de pixeles ---------------------------------
+  const verde = new Uint8Array(W*H), gris = new Uint8Array(W*H);
+  let nv=0, ng=0;
+  const muestra = {};
+  for (let k=0;k<W*H;k++){
+    const p=k*4, r=px[p], g=px[p+1], b=px[p+2], a=px[p+3];
+    if (a<128) continue;
+    const lum = 0.2126*r+0.7152*g+0.0722*b;
+    if (lum > 200) continue;                       // fondo blanco
+    if (g > r+18 && g > b+4) { verde[k]=1; nv++; }
+    else { gris[k]=1; ng++; }
+    if (lum<200){ const key=(r>>4)+','+(g>>4)+','+(b>>4); muestra[key]=(muestra[key]||0)+1; }
+  }
+  const top = Object.entries(muestra).sort((a,b)=>b[1]-a[1]).slice(0,6)
+    .map(([k,v])=>{const c=k.split(',').map(n=>n*16);return 'rgb('+c.join(',')+') x'+v;});
+
+  // ---- 2. Moore-neighbour tracing ----------------------------------
+  const N8=[[-1,0],[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1]]; // horario desde el Oeste
+  function trazar(mask){
+    const vis = new Uint8Array(W*H);
+    const dentro=(x,y)=> x>=0&&y>=0&&x<W&&y<H&&mask[y*W+x]===1;
+    const anillos=[];
+    for (let y=0;y<H;y++){
+      for (let x=0;x<W;x++){
+        if(!dentro(x,y) || vis[y*W+x]) continue;
+        if(dentro(x-1,y)) continue;                 // no es borde izquierdo del trazo
+        // recorre el contorno
+        let px0=x, py0=y, bx=x-1, by=y;             // b = pixel de fondo de entrada
+        let cx=px0, cy=py0, pts=[[cx,cy]], guard=0;
+        let primerPaso=null;
+        do{
+          vis[cy*W+cx]=1;
+          // indice del vecino "backtrack" respecto al pixel actual
+          let s=0; for(let i=0;i<8;i++){ if(cx+N8[i][0]===bx && cy+N8[i][1]===by){s=i;break;} }
+          let hallado=false;
+          for(let t=1;t<=8;t++){
+            const i=(s+t)%8, nx=cx+N8[i][0], ny=cy+N8[i][1];
+            if(dentro(nx,ny)){
+              const j=(s+t-1+8)%8;
+              bx=cx+N8[j][0]; by=cy+N8[j][1];
+              cx=nx; cy=ny; pts.push([cx,cy]); hallado=true;
+              if(primerPaso===null) primerPaso=i;
+              break;
+            }
+          }
+          if(!hallado) break;                        // pixel aislado
+          guard++;
+        } while(!(cx===px0 && cy===py0) && guard<3000000);
+        if(pts.length>10) anillos.push(pts);
+      }
+    }
+    return anillos;
+  }
+
+  // ---- 3. Huecos: fondo no conectado al borde ----------------------
+  function huecos(mask){
+    const fuera=new Uint8Array(W*H), pila=[];
+    for(let x=0;x<W;x++){pila.push(x);pila.push((H-1)*W+x);}
+    for(let y=0;y<H;y++){pila.push(y*W);pila.push(y*W+W-1);}
+    while(pila.length){
+      const k=pila.pop();
+      if(fuera[k]||mask[k]) continue;
+      fuera[k]=1;
+      const x=k%W, y=(k-x)/W;
+      if(x>0)pila.push(k-1); if(x<W-1)pila.push(k+1);
+      if(y>0)pila.push(k-W); if(y<H-1)pila.push(k+W);
+    }
+    const hue=new Uint8Array(W*H); let n=0;
+    for(let k=0;k<W*H;k++) if(!mask[k] && !fuera[k]){hue[k]=1;n++;}
+    return {hue,n};
+  }
+
+  function dp(p,eps){
+    if(p.length<3) return p;
+    let dmax=0,ind=0; const [ax,ay]=p[0],[bx,by]=p[p.length-1];
+    const dx=bx-ax,dy=by-ay,den=Math.hypot(dx,dy)||1;
+    for(let i=1;i<p.length-1;i++){
+      const d=Math.abs(dy*p[i][0]-dx*p[i][1]+bx*ay-by*ax)/den;
+      if(d>dmax){dmax=d;ind=i;}
+    }
+    if(dmax>eps){ const a=dp(p.slice(0,ind+1),eps), b=dp(p.slice(ind),eps);
+      return a.slice(0,-1).concat(b); }
+    return [p[0],p[p.length-1]];
+  }
+  // Un contorno cerrado empieza y termina en el mismo punto, asi que
+  // Douglas-Peucker lo colapsa. Se parte por el punto mas lejano al inicio
+  // y se simplifica cada mitad por separado.
+  function dpCerrado(p,eps){
+    if(p.length>2 && p[0][0]===p[p.length-1][0] && p[0][1]===p[p.length-1][1]) p=p.slice(0,-1);
+    let far=0,dm=-1;
+    for(let i=1;i<p.length;i++){
+      const d=(p[i][0]-p[0][0])**2+(p[i][1]-p[0][1])**2;
+      if(d>dm){dm=d;far=i;}
+    }
+    const a=dp(p.slice(0,far+1),eps), b=dp(p.slice(far).concat([p[0]]),eps);
+    return a.slice(0,-1).concat(b.slice(0,-1));
+  }
+  const ruta=(p,eps)=>{const s=dpCerrado(p,eps);
+    return 'M'+s.map(q=>q[0]+','+q[1]).join('L')+'Z';};
+
+  const info=['imagen '+W+'x'+H+'  verde '+nv+'  gris '+ng,'colores: '+top.join(' | ')];
+  const salida={};
+  [['verde',verde],['gris',gris]].forEach(([nom,m])=>{
+    const ext=trazar(m).sort((a,b)=>b.length-a.length);
+    const h=huecos(m);
+    const int=[];  // no hace falta: trazar() ya devuelve los anillos internos, y con fill-rule evenodd eso basta
+    info.push(nom+': '+ext.length+' contornos externos ('+ext.slice(0,10).map(p=>p.length).join(',')+
+              ')  '+int.length+' huecos ('+int.slice(0,10).map(p=>p.length).join(',')+')');
+    salida[nom]=ext.filter(p=>p.length>10).map(p=>ruta(p,1.2))
+             .concat(int.filter(p=>p.length>60).map(p=>ruta(p,1.2)));
+  });
+  info.push('---RUTAS---');
+  for(const k in salida) salida[k].forEach((r,i)=>info.push(k+'#'+i+'|'+r));
+  log(info.join('\n'));
+};
+img.src='original.png';
+</script></body></html>

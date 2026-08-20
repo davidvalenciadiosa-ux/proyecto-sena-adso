@@ -60,14 +60,14 @@ corrige sus estimaciones futuras con ese histórico**.
 
 Usuario de prueba: `demo@trazo.local` / `trazo1234`
 
-**406 comprobaciones** en 8 suites. Y para auditar las cifras de cabecera:
+**441 comprobaciones** en 10 suites. Y para auditar las cifras de cabecera:
 
 ```
 C:
 mpp\php\php.exe clierificar_cifras.php
 ```
 
-**406 comprobaciones** en 8 suites.
+**441 comprobaciones** en 10 suites.
 
 Y para volver a auditar las cifras de cabecera:
 
@@ -290,3 +290,38 @@ Dos decisiones de fondo en `src/Servicio/EjeEscalon.php`:
 El servicio **no toca ningún motor**. Solo los usa. Y
 `cli/pruebas_escalon.php` comprueba en cada ejecución que lo que dice la
 pantalla coincida con lo que devuelve `Disenador::calcular()`.
+
+---
+
+## La agenda de talleres
+
+Cierra D-10. Hasta la fase D, `producciones.taller_id` quedaba **siempre en
+NULL** porque no existía forma de crear un taller: el nombre viajaba como
+texto libre dentro de la columna `notas`, y por eso la pantalla de dispersión
+no podía enlazar a nada.
+
+Ahora cada producción puede apuntar a un taller de verdad. Cuando dos
+producciones no cuadran, el sistema puede decir **en cuál de los dos talleres
+pasó**, que es lo que D-18 exige.
+
+**Aquí no hay estrellas ni reseñas.** La puntualidad no se pregunta: sale de
+comparar la fecha pactada con la de entrega. Y con menos de dos entregas no se
+dice nada — una entrega no distingue una costumbre de una casualidad, que es
+la misma regla que gobierna la calibración.
+
+Las columnas `es_patrocinado` y `trabajos_completados` siguen sin uso, por
+D-10. `RepositorioTalleres` no las lee ni las escribe: una insignia
+«Recomendado» respaldada por una columna llamada `es_patrocinado` sería
+publicidad disfrazada de consejo.
+
+Un taller con producciones **no se puede borrar**. Si desapareciera, el
+histórico dejaría de decir dónde se hizo cada una.
+
+## El tablero
+
+Entrar con sesión llevaba a la lista de referencias, que es un archivador y no
+un punto de entrada. Ahora lleva a `?r=panel`, y lo primero que aparece es lo
+único que caduca: **las producciones cuya fecha pactada ya pasó**. Cada una es
+un dato de consumo real que todavía no entró.
+
+Ningún dato del tablero necesitó una consulta nueva.

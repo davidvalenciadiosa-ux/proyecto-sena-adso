@@ -720,3 +720,8 @@ td.acciones form { display: inline; }
    Obligar a darlo de alta antes de abrir una producción sería poner un
    trámite delante del dato que sostiene el sistema. */
 .taller-otro { margin-top: 0.4rem; }
+
+/* En la columna de taller conviven el nombre, la marca de «escrito a
+   mano» y las unidades. Sin separarlos se leen como una sola frase. */
+td .pista, td .meta { display: block; margin-top: 0.15rem; }
+td .pista + .meta { margin-top: 0.05rem; }

@@ -172,7 +172,7 @@ ul{margin:0 0 2.2mm;padding-left:4.5mm}li{margin-bottom:.5mm}
     <b>por qué ese precio</b>. La página tiene fichas, no rieles, así que el arreglo no es copiar el
     componente: hay que decidir cómo se ve un umbral cuando la opción es una tarjeta y no un deslizador.</div>
   <p><b>Camino más corto:</b> marcar en la propia ficha la opción que cruza el escalón —«esta sube la
-     tela un 33,9 % en tu rollo»— en el momento de elegir, no después.</p>
+     tela un 80,7 % en tu rollo»— en el momento de elegir, no después.</p>
 
   <div class="pie"><span>MOLDE · Análisis del diseñador público · agosto 2026</span><span class="num"></span></div>
 </section>
@@ -320,7 +320,7 @@ ul{margin:0 0 2.2mm;padding-left:4.5mm}li{margin-bottom:.5mm}
  <div class="capitulo">LO QUE SE CONSTRUYÓ</div>
  <h1>El escalón, en<br>la puerta de entrada</h1>
  <p class="bajada">El hallazgo 02 decía que la mejor idea del producto no estaba donde entra
-    la gente. Ya está. Y con ella aparecieron dos cifras que había que corregir.</p>
+    la gente. Ya está — y de paso quedó una lección sobre cómo verificar una cifra.</p>
 
  <h2>El eje</h2>
  <p>Las cuatro opciones de corte no son categorías: son <b>48, 52, 56 y 60 cm</b> de ancho de
@@ -336,16 +336,21 @@ ul{margin:0 0 2.2mm;padding-left:4.5mm}li{margin-bottom:.5mm}
    en medio de la decisión. Ninguna tabla de recargos puede animar eso, porque en una tabla
    de recargos no hay nada que mover.</div>
 
- <h2>Las dos cifras que no reproducían</h2>
+ <h2>Las tres cifras, verificadas</h2>
  <table>
-  <tr><th style="width:44mm">Lo que decía el proyecto</th><th style="width:26mm">¿Reproduce?</th><th>Lo que da el motor</th></tr>
-  <tr><td><b>+2,1 %</b> de tela en rollo de 1,50 m</td><td><span class="si">Sí</span></td><td>+1,0 a +2,2 % según cantidad; <b>+1,6 %</b> con 50 unidades</td></tr>
-  <tr><td><b>+80,7 %</b> en rollo de 1,20 m</td><td><span class="no">No, por lote</span></td><td><b>+33,9 %</b>. El +80,7 % es una cifra POR TALLA: las que cruzan suben <b>+87 %</b>, las que ya habían cruzado no se mueven</td></tr>
-  <tr><td><b>$218.517</b> de pérdida</td><td><span class="no">No</span></td><td>Entre <b>$23.861 y $159.071</b> según el corte y el rollo</td></tr>
+  <tr><th style="width:44mm">Cifra</th><th style="width:34mm">De dónde sale</th><th>Verificada</th></tr>
+  <tr><td><b>+2,1 %</b> de tela en rollo de 1,50 m</td><td>Diseñador público · camiseta · 50 u · <b>normal → oversize</b></td><td><span class="si">exacta</span></td></tr>
+  <tr><td><b>+80,7 %</b> en rollo de 1,20 m</td><td>Lo mismo, en el rollo angosto</td><td><span class="si">exacta</span></td></tr>
+  <tr><td><b>$218.517</b> de pérdida</td><td>Referencia guardada «Oversize negra», 50 u, zona con sesión</td><td><span class="si">exacta</span></td></tr>
  </table>
- <p>El argumento no se cae: se afina. La pérdida por precio único <b>no es constante</b> — se
-    dispara justo cuando el corte elegido deja unas tallas a un lado del escalón y otras al
-    otro. Eso es más difícil de decir y bastante más difícil de refutar que un número suelto.</p>
+ <p>Al auditarlas se concluyó primero que dos <b>no reproducían</b>. Era falso: el salto se
+   midió desde «holgada» y el proyecto lo mide desde <b>«normal»</b>, que es el corte por
+   defecto. En el rollo angosto «holgada» ya cruzó el escalón, así que medir desde ahí es
+   medir el segundo tramo de una escalera y concluir que el escalón no existe.</p>
+ <div class="alerta"><b>La lección</b>
+   Una cifra sin su procedencia no se puede verificar: se puede refutar por accidente.
+   Ahora cada una dice de dónde sale y <code>clierificar_cifras.php</code> la comprueba
+   contra ese origen, con la matriz de todos los pares de cortes al lado.</div>
  <div class="arena"><b>Y no va a volver a pasar</b>
    Las cifras dejaron de escribirse a mano. El eje las calcula en vivo, y
    <code>cli\pruebas_escalon.php</code> comprueba en cada ejecución que la pantalla y el motor

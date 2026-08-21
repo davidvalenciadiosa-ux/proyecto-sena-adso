@@ -238,6 +238,112 @@ cierto('la marca dice cuántas piezas caben antes y después',
     && $primera['piezas_despues'] >= 0,
     $primera === null ? '' : $primera['piezas_antes'] . ' → ' . $primera['piezas_despues'] . ' por fila');
 
+// ---------------------------------------------------------------------
+seccion('8 · El hoodie: dos telas sobre dos rollos distintos');
+// ---------------------------------------------------------------------
+// Es la prueba de que el tipo de prenda dejó de estar quemado. Hasta la
+// fase C, Disenador llamaba a tipoPrenda(1), medidasBase(1), piezas(1) y
+// deltasPorTalla(1): solo existía la camiseta.
+
+$hoodie = $dis->porDefecto('hoodie');
+
+cierto('el hoodie no pregunta por la manga',
+    !isset($hoodie['manga']),
+    'un hoodie siempre es de manga larga');
+
+cierto('el hoodie trae bolsillo canguro por defecto',
+    ($hoodie['bolsillo'] ?? '') === 'si');
+
+cierto('y solo se ofrece en felpa', (int) $hoodie['tela'] === 3,
+    'tela ' . $hoodie['tela']);
+
+$rh = $dis->calcular($hoodie);
+
+cierto('consume DOS telas, no una', count($rh['costeo']->metrosPorRol) === 2,
+    implode(' + ', array_keys($rh['costeo']->metrosPorRol)));
+
+cierto('una de ellas es el rib', isset($rh['costeo']->metrosPorRol['rib']));
+
+cierto('las dos consumen metros de verdad',
+    ($rh['costeo']->metrosPorRol['principal'] ?? 0) > 0
+    && ($rh['costeo']->metrosPorRol['rib'] ?? 0) > 0,
+    sprintf('%.2f m de felpa · %.2f m de rib',
+        $rh['costeo']->metrosPorRol['principal'] ?? 0,
+        $rh['costeo']->metrosPorRol['rib'] ?? 0));
+
+// Un hoodie cuesta bastante más que una camiseta: más tela, tela más
+// cara, dos telas y más confección. Si algún día esto se invierte, es que
+// algo se rompió.
+$rc = $dis->calcular($dis->porDefecto('camiseta'));
+
+cierto('cuesta más que una camiseta',
+    $rh['costeo']->costoPromedioPonderado > $rc['costeo']->costoPromedioPonderado * 1.5,
+    sprintf('hoodie $%s contra camiseta $%s',
+        number_format($rh['costeo']->costoPromedioPonderado, 0, ',', '.'),
+        number_format($rc['costeo']->costoPromedioPonderado, 0, ',', '.')));
+
+// ---------------------------------------------------------------------
+seccion('9 · El eje respeta la prenda');
+// ---------------------------------------------------------------------
+// Un hoodie holgado no mide lo mismo que una camiseta holgada, así que
+// el eje tampoco puede ser el mismo. Antes de la fase C, EjeEscalon leía
+// siempre las opciones de la camiseta.
+
+$ejeH = $eje->para($hoodie);
+$ejeC = $eje->para($dis->porDefecto('camiseta'));
+
+cierto('el hoodie tiene su propio eje', $ejeH !== null);
+
+cierto('se traza sobre el rollo de la felpa',
+    abs($ejeH['ancho_rollo_cm'] - 180.0) < 0.01,
+    $ejeH['ancho_rollo_cm'] . ' cm');
+
+cierto('el eje avisa de que la prenda lleva más de una tela',
+    $ejeH['varias_telas'] === true);
+cierto('y el de la camiseta, de que lleva una sola',
+    $ejeC['varias_telas'] === false);
+
+$anchosH = array_column($ejeH['fichas'], 'valor_cm');
+$anchosC = array_column($ejeC['fichas'], 'valor_cm');
+
+cierto('las medidas del hoodie NO son las de la camiseta',
+    $anchosH !== $anchosC,
+    implode('/', $anchosH) . ' contra ' . implode('/', $anchosC));
+
+cierto('el hoodie parte de un pecho más ancho',
+    min($anchosH) > min($anchosC),
+    min($anchosH) . ' cm contra ' . min($anchosC) . ' cm');
+
+cierto('los saltos del hoodie salen calculados',
+    count(array_filter(
+        $ejeH['fichas'],
+        static fn (array $f): bool => $f['salto_pct'] !== null
+    )) === count($ejeH['fichas']));
+
+// ---------------------------------------------------------------------
+seccion('10 · Cambiar de prenda no contamina la otra');
+// ---------------------------------------------------------------------
+// sanear() resuelve la prenda PRIMERO, porque de ella depende qué
+// preguntas existen. Pedir un hoodie con manga de camiseta no es un error
+// que haya que reportar: es una opción que no existe.
+
+$mezcla = $dis->sanear([
+    'prenda' => 'hoodie',
+    'manga'  => 'sisa',        // no existe en un hoodie
+    'tela'   => 1,             // jersey: no se ofrece para hoodie
+    'corte'  => 'oversize',
+]);
+
+cierto('la manga inventada se descarta', !isset($mezcla['manga']));
+cierto('la tela que no aplica cae en la de la prenda', (int) $mezcla['tela'] === 3,
+    'tela ' . $mezcla['tela']);
+cierto('lo que sí aplica se respeta', $mezcla['corte'] === 'oversize');
+
+$vuelta = $dis->sanear(['prenda' => 'camiseta', 'corte' => 'oversize']);
+
+cierto('al volver a la camiseta reaparece la manga', isset($vuelta['manga']));
+cierto('y su tela por defecto es el jersey', (int) $vuelta['tela'] === 1);
+
 echo PHP_EOL . str_repeat('=', 72) . PHP_EOL;
 
 if ($fallos === 0) {

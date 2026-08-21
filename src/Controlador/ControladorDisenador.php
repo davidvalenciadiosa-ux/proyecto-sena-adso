@@ -43,6 +43,9 @@ final class ControladorDisenador
 
         echo Vista::renderParcial('disenar/pagina', [
             'catalogo'   => $this->disenador->catalogo(),
+            // Solo los grupos de ESTA prenda, con sus opciones: un hoodie
+            // no pregunta por la manga y solo se hace en felpa.
+            'grupos'     => $this->disenador->gruposDe($this->disenador->prenda($elecciones)),
             'elecciones' => $elecciones,
             'inicial'    => $resultado !== null ? $this->resumir($resultado, $elecciones) : null,
         ]);

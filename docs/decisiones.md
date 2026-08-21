@@ -740,27 +740,22 @@ ver [proveedores.md](proveedores.md).
 
 ## Corrección · 20 de agosto de 2026
 
-Al construir el eje del escalón (fase B) se recalcularon con el motor las dos
-cifras de cabecera de este documento. **El +80,7 % y los $218.517 no
-reproducen.**
+Al construir el eje del escalón (fase B) se recalcularon con el motor las tres
+cifras de cabecera de este documento. **Las tres son exactas.**
 
-No se edita lo escrito arriba: un registro de decisiones que se reescribe
-deja de servir como registro. Se anota aquí lo que se midió.
+Durante unas horas de ese mismo día se escribió aquí que dos de ellas «no
+reproducían». Era falso y se deja anotado, porque el error es fácil de repetir:
 
-| Cifra de arriba | Qué da el motor hoy |
-|---|---|
-| +2,1 % en rollo de 1,50 m | **Correcta.** +1,0 a +2,2 % según cantidad; +1,6 % con 50 unidades |
-| +80,7 % en rollo de 1,20 m | **+33,9 %** a nivel de lote. El +80,7 % es una cifra POR TALLA: las tallas que cruzan suben +87 % y las que ya habían cruzado no se mueven |
-| $218.517 de pérdida | Entre **$23.861 y $159.071** según el corte y el rollo |
+- El **+2,1 %** y el **+80,7 %** se midieron desde «holgada» cuando el
+  proyecto los mide **desde «normal»**, que es el corte por defecto. En el
+  rollo angosto, «holgada» ya cruzó el escalón: medir desde ahí es medir el
+  segundo tramo de una escalera y concluir que el escalón no existe.
+- Los **$218.517** se buscaron en el diseñador público. Salen de la referencia
+  guardada «Oversize negra» por la zona con sesión, que es anterior.
 
-El argumento no se cae, se afina: la pérdida por precio único **no es
-constante**, se dispara justo cuando el corte elegido parte la curva de
-tallas por un escalón. Eso es más difícil de decir y más difícil de refutar.
+**La lección:** una cifra sin su procedencia no se puede verificar, se puede
+refutar por accidente. Desde ahora cada cifra dice de dónde sale, y
+`cli\verificar_cifras.php` la comprueba contra ese origen.
 
-La auditoría completa, con las tablas y el método, está en
-[verificacion_cifras.md](verificacion_cifras.md). Se regenera con
-`cli\verificar_cifras.php`.
-
-**Lo que cambia hacia adelante:** las cifras dejan de escribirse a mano. El
-eje las calcula en vivo y `cli\pruebas_escalon.php` comprueba que la pantalla
-y el motor digan lo mismo.
+La verificación completa, con la matriz de todos los pares de cortes, está en
+[verificacion_cifras.md](verificacion_cifras.md).

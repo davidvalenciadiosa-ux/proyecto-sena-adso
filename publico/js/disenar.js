@@ -33,11 +33,22 @@
         var largo  = m.largo_total;
         var mangaL = m.largo_manga;
         var mangaA = m.ancho_manga;
-        var cuello = m.contorno_cuello;
+        /* Si la prenda no declara contorno de cuello —un hoodie no lo
+           tiene, porque su escote lo define la capucha— se deriva del
+           pecho. Antes de esto el dibujo salía en blanco: NaN. */
+        var cuello = m.contorno_cuello || pecho * 0.86;
+        var conCapucha = piezas.indexOf('capucha') !== -1;
 
         var medioCuerpo = pecho / 2;
         var medioCuello = Math.min(medioCuerpo * 0.42, cuello / 4.6);
         var hondoCuello = Math.max(4.5, cuello / 6.5);
+
+        if (conCapucha) {
+            /* El escote de un hoodie es más abierto y más hondo: por ahí
+               entra la cabeza con la capucha puesta. */
+            medioCuello = medioCuerpo * 0.34;
+            hondoCuello = Math.max(6, (m.alto_capucha || 34) * 0.22);
+        }
 
         /* El hombro cae un poco, como en una prenda de verdad. En corte
            oversize cae más: es lo que se ve como "hombro caído". */
@@ -98,6 +109,42 @@
         $('cuello').setAttribute('stroke', contraste(color));
         $('cuello').setAttribute('stroke-width', '1.6');
 
+        /* La capucha: dos paneles vistos de frente, así que se dibuja
+           su silueta con el ancho y el alto que declara la pieza. Es
+           la misma medida que el motor usa para trazarla en la felpa. */
+        var cap = $('capucha');
+
+        if (conCapucha) {
+            var cw = (m.ancho_capucha || 27) * 1.6;
+            var ch = (m.alto_capucha  || 34) * 0.55;
+            cap.style.display = '';
+            cap.setAttribute('fill', color);
+            cap.setAttribute('stroke', contraste(color));
+            cap.setAttribute('d',
+                'M ' + n(-cw / 2) + ' ' + n(hondoCuello * 0.5)
+                + ' C ' + n(-cw / 2) + ' ' + n(-ch)
+                + ' ' + n(cw / 2) + ' ' + n(-ch)
+                + ' ' + n(cw / 2) + ' ' + n(hondoCuello * 0.5));
+        } else {
+            cap.style.display = 'none';
+        }
+
+        /* La pretina de rib: la franja de abajo. Va en otro rollo (0,90 m)
+           y por eso tiene su propio escalón, aunque no se elija. */
+        var pre = $('pretina');
+
+        if (piezas.indexOf('pretina') !== -1) {
+            var ap = m.alto_pretina || 6;
+            pre.style.display = '';
+            pre.setAttribute('stroke', contraste(color));
+            pre.setAttribute('stroke-width', '1.2');
+            pre.setAttribute('d',
+                'M ' + n(-ruedo * 0.99) + ' ' + n(largo - ap)
+                + ' L ' + n(ruedo * 0.99) + ' ' + n(largo - ap));
+        } else {
+            pre.style.display = 'none';
+        }
+
         /* Bolsillo: solo si la pieza existe de verdad en el patrón. */
         var conBolsillo = piezas.indexOf('bolsillo') !== -1;
         var bolsillo = $('bolsillo');
@@ -106,8 +153,15 @@
         if (conBolsillo) {
             var bw = m.ancho_bolsillo || 13;
             var bh = m.alto_bolsillo || 14;
-            bolsillo.setAttribute('x', n(-medioCuerpo * 0.60));
-            bolsillo.setAttribute('y', n(hondoCuello + largo * 0.16));
+
+            /* El canguro va centrado y abajo; el de pecho, arriba a un
+               lado. Se distinguen por el ancho que declara la pieza. */
+            var canguro = bw > medioCuerpo * 0.8;
+
+            bolsillo.setAttribute('x', n(canguro ? -bw / 2 : -medioCuerpo * 0.60));
+            bolsillo.setAttribute('y', n(canguro
+                ? largo - bh - Math.max(4, largo * 0.09)
+                : hondoCuello + largo * 0.16));
             bolsillo.setAttribute('width', n(bw));
             bolsillo.setAttribute('height', n(bh));
             bolsillo.setAttribute('stroke', contraste(color));
@@ -118,8 +172,13 @@
         var anchoTotal = 2 * (puno.x + Math.abs(px)) + 10;
         var altoTotal  = Math.max(largo + medioCuerpo * 0.09, puno.y + Math.abs(py)) + 14;
 
+        /* Si hay capucha, el dibujo se sale por arriba: hay que darle
+           sitio o queda cortada. */
+        var arriba = conCapucha ? -((m.alto_capucha || 34) * 0.55) - 6 : -8;
+
         $('dibujo').setAttribute('viewBox',
-            n(-anchoTotal / 2) + ' -8 ' + n(anchoTotal) + ' ' + n(altoTotal));
+            n(-anchoTotal / 2) + ' ' + n(arriba) + ' ' + n(anchoTotal)
+            + ' ' + n(altoTotal - arriba - 8));
 
         $('medidaViva').textContent =
             Math.round(pecho) + ' cm de ancho · ' + Math.round(largo) + ' cm de largo';

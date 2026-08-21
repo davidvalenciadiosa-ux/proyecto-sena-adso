@@ -67,7 +67,12 @@ final class EjeEscalon
      */
     public function para(array $elecciones): ?array
     {
-        $opciones = $this->catalogo['corte']['opciones'] ?? [];
+        // Los grupos de ESTA prenda: un hoodie holgado no mide lo mismo
+        // que una camiseta holgada, así que el eje tampoco es el mismo.
+        $meta   = $this->disenador->prenda($elecciones);
+        $grupos = $this->disenador->gruposDe($meta);
+
+        $opciones = $grupos['corte']['opciones'] ?? [];
 
         if (count($opciones) < 2) {
             return null;
@@ -89,9 +94,17 @@ final class EjeEscalon
         $min = min($valores) - self::HOLGURA_REGLA_CM;
         $max = max($valores) + self::HOLGURA_REGLA_CM;
 
-        // --- El rollo ------------------------------------------------
-        $telaId    = (int) $elecciones['tela'];
-        $resueltos = $this->repoInsumos->porIds(0, [$telaId]);
+        // --- Los rollos ----------------------------------------------
+        // Una prenda puede llevar más de una tela. El usuario elige la
+        // del cuerpo; las demás vienen con la prenda, cada una sobre su
+        // propio rollo. Un hoodie es felpa de 1,80 m y rib de 0,90 m.
+        $telaId = (int) $elecciones['tela'];
+        $fijos  = $meta['roles_fijos'] ?? [];
+
+        $resueltos = $this->repoInsumos->porIds(
+            0,
+            array_merge([$telaId], array_values($fijos))
+        );
 
         if (!isset($resueltos[$telaId])) {
             return null;
@@ -105,9 +118,21 @@ final class EjeEscalon
             mermaPct: 10.0,
         )];
 
+        foreach ($fijos as $rol => $insumoId) {
+            if (!isset($resueltos[$insumoId])) {
+                return null;
+            }
+
+            $parametros[$rol] = new ParametrosTrazo(
+                anchoTelaCm: (float) $resueltos[$insumoId]->anchoTelaCm(),
+                eficienciaCorte: 0.85,
+                mermaPct: 10.0,
+            );
+        }
+
         // --- Las tallas del lote y cuánto suma cada una --------------
         $curva  = $this->disenador->curvaDeTallas((int) $elecciones['cantidad']);
-        $deltas = $this->repoCatalogo->deltasPorTalla(1);
+        $deltas = $this->repoCatalogo->deltasPorTalla((int) $meta['tipo_prenda_id']);
 
         $desplazamiento = [];
 
@@ -153,11 +178,23 @@ final class EjeEscalon
             ];
         }
 
+        // Si la prenda lleva más de una tela hay que decir sobre cuál
+        // están estas marcas: en un hoodie el cuerpo va en felpa de
+        // 1,80 m y los puños en rib de 0,90 m, y el ancho de pecho solo
+        // mueve la felpa.
+        $telas = [$resueltos[$telaId]->nombre()];
+
+        foreach ($fijos as $insumoId) {
+            $telas[] = $resueltos[$insumoId]->nombre();
+        }
+
         return [
             'medida'         => self::MEDIDA,
             'min_cm'         => round($min, 1),
             'max_cm'         => round($max, 1),
             'ancho_rollo_cm' => $anchoCm,
+            'tela_nombre'    => $resueltos[$telaId]->nombre(),
+            'varias_telas'   => count($telas) > 1,
             'fichas'         => $fichas,
             'marcas'         => $marcas,
         ];

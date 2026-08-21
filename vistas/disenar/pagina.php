@@ -21,7 +21,7 @@ $pesos = static fn ($v): string => '$' . number_format((float) $v, 0, ',', '.');
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diseña tu camiseta y mira cuánto cuesta · MOLDE</title>
+<title>Diseña tu <?= $e(mb_strtolower($catalogo['prenda']['opciones'][$elecciones['prenda']]['nombre'])) ?> y mira cuánto cuesta · MOLDE</title>
 <link rel="icon" href="img/MOLDE_Micro.svg" type="image/svg+xml">
 <meta name="description" content="Arma la camiseta como la quieres y mira al instante cuánto te costaría mandarla a hacer. Sin cuenta, sin compromiso.">
 <link rel="stylesheet" href="css/disenar.css">
@@ -37,7 +37,7 @@ $pesos = static fn ($v): string => '$' . number_format((float) $v, 0, ',', '.');
 </header>
 
 <section class="portada">
-    <h1>Arma tu camiseta y mira cuánto cuesta</h1>
+    <h1>Arma tu <?= $e(mb_strtolower($catalogo['prenda']['opciones'][$elecciones['prenda']]['nombre'])) ?> y mira cuánto cuesta</h1>
     <p>Mueve lo que quieras. El precio se actualiza solo, calculado sobre la tela
        que se gasta de verdad — no sobre una lista de recargos.</p>
 </section>
@@ -53,7 +53,10 @@ $pesos = static fn ($v): string => '$' . number_format((float) $v, 0, ',', '.');
                  aria-label="Vista previa de la camiseta">
                 <path id="cuerpo" fill="#1F5C4A" stroke="#1a1a1a" stroke-width="1.2"
                       stroke-linejoin="round" d=""></path>
+                <path id="capucha" fill="none" stroke="#1a1a1a" stroke-width="1.2"
+                      stroke-linejoin="round" d="" style="display:none"></path>
                 <path id="cuello" fill="none" stroke="#1a1a1a" stroke-width="1.2" d=""></path>
+                <path id="pretina" fill="none" stroke="#1a1a1a" stroke-width="1.2" d="" style="display:none"></path>
                 <rect id="bolsillo" fill="none" stroke="#1a1a1a" stroke-width="1"
                       rx="1.5" style="display:none"></rect>
                 <g id="deco" style="display:none"></g>
@@ -107,8 +110,28 @@ $pesos = static fn ($v): string => '$' . number_format((float) $v, 0, ',', '.');
          ============================================================= -->
     <form class="controles" id="controles" onsubmit="return false">
 
-        <?php foreach (['corte', 'largo', 'manga', 'bolsillo', 'decoracion', 'tela'] as $grupo): ?>
-            <?php $g = $catalogo[$grupo]; ?>
+        <!-- Qué prenda. Va primero porque de ella depende qué preguntas
+             existen: un hoodie no tiene grupo «manga» porque siempre es
+             de manga larga, y solo se hace en felpa. Cambiar de prenda
+             recarga la página entera en vez de recalcular, porque cambia
+             el formulario, no solo el número. -->
+        <fieldset class="grupo grupo-prenda">
+            <legend><?= $e($catalogo['prenda']['titulo']) ?></legend>
+            <div class="fichas">
+                <?php foreach ($catalogo['prenda']['opciones'] as $clave => $op): ?>
+                    <?php $sel = (string) $elecciones['prenda'] === (string) $clave; ?>
+                    <a class="ficha<?= $sel ? ' elegida' : '' ?>"
+                       href="index.php?r=disenar&amp;prenda=<?= $e($clave) ?>">
+                        <span class="ficha-nombre"><?= $e($op['nombre']) ?></span>
+                        <span class="ficha-detalle"><?= $e($op['detalle']) ?></span>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </fieldset>
+
+        <input type="hidden" name="prenda" value="<?= $e($elecciones['prenda']) ?>">
+
+        <?php foreach ($grupos as $grupo => $g): ?>
             <fieldset class="grupo">
                 <legend><?= $e($g['titulo']) ?></legend>
                 <?php if (!empty($g['ayuda'])): ?>

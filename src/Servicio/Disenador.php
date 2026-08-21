@@ -52,18 +52,76 @@ final class Disenador
     {
         return $this->catalogo;
     }
+    /**
+     * La prenda elegida, con sus grupos ya resueltos.
+     *
+     * Cada prenda declara qué preguntas se le hacen. Si sustituye alguna
+     * —un hoodie holgado no mide lo mismo que una camiseta holgada— la
+     * sustitución manda sobre el grupo general.
+     *
+     * @param array<string, mixed> $elecciones
+     * @return array<string, mixed>
+     */
+    public function prenda(array $elecciones): array
+    {
+        $clave = (string) ($elecciones['prenda'] ?? $this->catalogo['prenda']['defecto']);
+        $p = $this->catalogo['prenda']['opciones'][$clave]
+            ?? $this->catalogo['prenda']['opciones'][$this->catalogo['prenda']['defecto']];
+
+        $p['clave'] = $clave;
+
+        return $p;
+    }
+
+    /**
+     * Los grupos de preguntas de una prenda, en orden y ya sustituidos.
+     *
+     * @param array<string, mixed> $prenda
+     * @return array<string, array<string, mixed>>
+     */
+    public function gruposDe(array $prenda): array
+    {
+        $grupos = [];
+
+        foreach ($prenda['grupos'] as $nombre) {
+            $grupo = $prenda['sustituye'][$nombre] ?? $this->catalogo[$nombre] ?? null;
+
+            if ($grupo === null) {
+                continue;
+            }
+
+            // Aunque no sustituya el grupo entero, la prenda sí limita
+            // en qué telas se puede hacer.
+            if ($nombre === 'tela' && isset($prenda['telas'])) {
+                $grupo['opciones'] = array_intersect_key(
+                    $grupo['opciones'],
+                    array_flip($prenda['telas'])
+                );
+
+                if (!isset($grupo['opciones'][$grupo['defecto']])) {
+                    $grupo['defecto'] = (int) array_key_first($grupo['opciones']);
+                }
+            }
+
+            $grupos[$nombre] = $grupo;
+        }
+
+        return $grupos;
+    }
+
 
     /**
      * Elecciones por defecto: lo que ve alguien que acaba de entrar.
      *
      * @return array<string, mixed>
      */
-    public function porDefecto(): array
+    public function porDefecto(?string $prendaClave = null): array
     {
-        $elecciones = [];
+        $elecciones = ['prenda' => $prendaClave ?? $this->catalogo['prenda']['defecto']];
+        $prenda     = $this->prenda($elecciones);
 
-        foreach (['corte', 'largo', 'manga', 'bolsillo', 'decoracion', 'tela'] as $grupo) {
-            $elecciones[$grupo] = $this->catalogo[$grupo]['defecto'];
+        foreach ($this->gruposDe($prenda) as $nombre => $grupo) {
+            $elecciones[$nombre] = $grupo['defecto'];
         }
 
         $elecciones['cantidad'] = $this->catalogo['cantidad_defecto'];
@@ -73,28 +131,43 @@ final class Disenador
 
     /**
      * Limpia lo que llega del navegador contra el catálogo.
+     *
      * Cualquier cosa que no esté en el catálogo se sustituye por el
-     * valor por defecto: no hay forma de meter un valor inventado.
+     * valor por defecto: no hay forma de meter un valor inventado. Y la
+     * prenda se resuelve PRIMERO, porque de ella depende qué preguntas
+     * existen: pedir un hoodie con manga de camiseta no es un error que
+     * haya que reportar, es una opción que no existe.
      *
      * @param array<string, mixed> $recibido
      * @return array<string, mixed>
      */
     public function sanear(array $recibido): array
     {
-        $limpio = $this->porDefecto();
+        $clave = (string) ($recibido['prenda'] ?? '');
 
-        foreach (['corte', 'largo', 'manga', 'bolsillo', 'decoracion'] as $grupo) {
-            $valor = (string) ($recibido[$grupo] ?? '');
-
-            if (isset($this->catalogo[$grupo]['opciones'][$valor])) {
-                $limpio[$grupo] = $valor;
-            }
+        if (!isset($this->catalogo['prenda']['opciones'][$clave])) {
+            $clave = $this->catalogo['prenda']['defecto'];
         }
 
-        $tela = (int) ($recibido['tela'] ?? 0);
+        $limpio = $this->porDefecto($clave);
+        $prenda = $this->prenda($limpio);
 
-        if (isset($this->catalogo['tela']['opciones'][$tela])) {
-            $limpio['tela'] = $tela;
+        foreach ($this->gruposDe($prenda) as $nombre => $grupo) {
+            if ($nombre === 'tela') {
+                $tela = (int) ($recibido['tela'] ?? 0);
+
+                if (isset($grupo['opciones'][$tela])) {
+                    $limpio['tela'] = $tela;
+                }
+
+                continue;
+            }
+
+            $valor = (string) ($recibido[$nombre] ?? '');
+
+            if (isset($grupo['opciones'][$valor])) {
+                $limpio[$nombre] = $valor;
+            }
         }
 
         $cantidad = (int) ($recibido['cantidad'] ?? 0);
@@ -118,15 +191,22 @@ final class Disenador
      */
     public function armarPrenda(array $elecciones): array
     {
-        $tipo    = $this->repoCatalogo->tipoPrenda(1);          // camiseta
-        $medidas = $this->repoCatalogo->medidasBase(1);
-        $piezas  = $this->repoCatalogo->piezas(1)['piezas'] ?? [];
+        $prenda  = $this->prenda($elecciones);
+        $tipoId  = (int) $prenda['tipo_prenda_id'];
+
+        $tipo    = $this->repoCatalogo->tipoPrenda($tipoId);
+        $medidas = $this->repoCatalogo->medidasBase($tipoId);
+        $piezas  = $this->repoCatalogo->piezas($tipoId)['piezas'] ?? [];
 
         $quitar  = [];
         $añadir  = [];
 
+        // Solo los grupos que esta prenda tiene, y con SUS opciones: un
+        // hoodie holgado no mide lo mismo que una camiseta holgada.
+        $grupos = $this->gruposDe($prenda);
+
         foreach (['corte', 'largo', 'manga', 'bolsillo'] as $grupo) {
-            $opcion = $this->catalogo[$grupo]['opciones'][$elecciones[$grupo]] ?? null;
+            $opcion = $grupos[$grupo]['opciones'][$elecciones[$grupo] ?? ''] ?? null;
 
             if ($opcion === null) {
                 continue;
@@ -205,13 +285,20 @@ final class Disenador
      */
     public function calcular(array $elecciones): array
     {
+        $meta     = $this->prenda($elecciones);
+        $tipoId   = (int) $meta['tipo_prenda_id'];
         $prenda   = $this->armarPrenda($elecciones);
         $cantidad = (int) $elecciones['cantidad'];
         $curva    = $this->curvaDeTallas($cantidad);
 
         // --- Tela e insumos, con precios reales del catálogo ----------
+        // La tela del rol principal la elige el usuario. Los roles fijos
+        // vienen con la prenda: el rib de un hoodie no se pregunta, pero
+        // se traza sobre su propio rollo de 90 cm y por eso tiene su
+        // propio escalón.
         $telaId  = (int) $elecciones['tela'];
-        $ids     = array_merge([$telaId], array_keys($this->catalogo['siempre']));
+        $fijos   = $meta['roles_fijos'] ?? [];
+        $ids     = array_merge([$telaId], array_values($fijos), array_keys($this->catalogo['siempre']));
         $decorId = $this->catalogo['decoracion']['opciones'][$elecciones['decoracion']]['insumo'] ?? null;
 
         if ($decorId !== null) {
@@ -231,6 +318,12 @@ final class Disenador
 
         $insumos = [$tela->aInsumoCosteable(rolTela: 'principal')];
 
+        foreach ($fijos as $rol => $insumoId) {
+            if (isset($resueltos[$insumoId])) {
+                $insumos[] = $resueltos[$insumoId]->aInsumoCosteable(rolTela: $rol);
+            }
+        }
+
         foreach ($this->catalogo['siempre'] as $id => $porPrenda) {
             if (isset($resueltos[$id])) {
                 $insumos[] = $resueltos[$id]->aInsumoCosteable((float) $porPrenda);
@@ -242,28 +335,50 @@ final class Disenador
         }
 
         // --- Confección ----------------------------------------------
-        $manoDeObra = $this->catalogo['confeccion']['base'];
+        $confeccion = $meta['confeccion'];
+        $manoDeObra = $confeccion['base'];
 
-        if ($elecciones['bolsillo'] === 'si') {
-            $manoDeObra += $this->catalogo['confeccion']['bolsillo'];
+        // Un hoodie no tiene grupo «manga», así que la elección puede
+        // no existir. Preguntar por ella con ?? es más honesto que
+        // obligar a todas las prendas a declarar preguntas que no hacen.
+        if (($elecciones['bolsillo'] ?? 'no') === 'si') {
+            $manoDeObra += $confeccion['bolsillo'];
         }
 
-        if ($elecciones['manga'] === 'larga') {
-            $manoDeObra += $this->catalogo['confeccion']['manga_larga'];
+        if (($elecciones['manga'] ?? '') === 'larga') {
+            $manoDeObra += $confeccion['manga_larga'];
         }
 
         $procesos = [new Proceso('Confección', (float) $manoDeObra, 'Armado completo de la prenda')];
 
         // --- Los motores ---------------------------------------------
+        // Un juego de parámetros POR ROL. Es lo que hace representable
+        // un hoodie: el cuerpo se traza sobre felpa de 1,80 m y los puños
+        // sobre rib de 0,90 m, así que la misma prenda tiene dos
+        // escalones en sitios distintos.
         $parametros = ['principal' => new ParametrosTrazo(
             anchoTelaCm: (float) $tela->anchoTelaCm(),
             eficienciaCorte: 0.85,
             mermaPct: 10.0,
         )];
 
+        foreach ($fijos as $rol => $insumoId) {
+            if (!isset($resueltos[$insumoId])) {
+                throw new \RuntimeException(
+                    "Esta prenda necesita «{$rol}» y ese insumo no está disponible."
+                );
+            }
+
+            $parametros[$rol] = new ParametrosTrazo(
+                anchoTelaCm: (float) $resueltos[$insumoId]->anchoTelaCm(),
+                eficienciaCorte: 0.85,
+                mermaPct: 10.0,
+            );
+        }
+
         $medidasPorTalla = [];
 
-        foreach ($this->repoCatalogo->deltasPorTalla(1) as $talla => $deltas) {
+        foreach ($this->repoCatalogo->deltasPorTalla($tipoId) as $talla => $deltas) {
             if (isset($curva[$talla])) {
                 $medidasPorTalla[$talla] = Escalador::aplicar($prenda['medidas'], $deltas);
             }
@@ -279,6 +394,8 @@ final class Disenador
         );
 
         return [
+            'prenda'    => $meta['clave'],
+            'roles'     => array_keys($parametros),
             'medidas'   => $prenda['medidas'],
             'piezas'    => array_map(
                 static fn (array $p): string => (string) $p['clave'],

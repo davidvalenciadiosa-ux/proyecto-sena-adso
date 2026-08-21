@@ -448,3 +448,11 @@ body.calculando .precio-cifra { opacity: 0.5; }
     font: 0.82rem var(--mono);
     border: 1.5px solid var(--verde); border-radius: var(--r-s);
 }
+
+/* --- Qué prenda ------------------------------------------------------
+   Va primero y cambia el formulario entero, no solo el número: un hoodie
+   no pregunta por la manga. Por eso son enlaces y no radios — recargan la
+   página, que es lo honesto cuando cambian las preguntas. */
+
+.grupo-prenda .fichas { grid-template-columns: repeat(2, 1fr); }
+.grupo-prenda .ficha { text-decoration: none; color: inherit; }

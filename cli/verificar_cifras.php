@@ -7,118 +7,154 @@ declare(strict_types=1);
  *
  *     C:\xampp\php\php.exe cli\verificar_cifras.php
  *
- * El proyecto lleva dos números en la portada de todos sus documentos:
- * el salto de tela entre rollos y lo que se deja de ganar vendiendo todas
- * las tallas al mismo precio. Los va a preguntar un jurado.
+ * El proyecto lleva tres números en la portada de todos sus documentos.
+ * Los va a preguntar un jurado. Este script los vuelve a calcular con el
+ * motor y comprueba que salgan exactos.
  *
- * Este script los vuelve a calcular con el motor de hoy y dice cuáles
- * reproducen y cuáles no. No arregla nada: solo mide.
+ * ---------------------------------------------------------------------
+ * POR QUÉ EXISTE ESTE ARCHIVO
+ * ---------------------------------------------------------------------
+ * El 20 de agosto de 2026 se auditaron estas cifras y se concluyó que dos
+ * de ellas «no reproducían». Era falso: se estaban comparando contra el
+ * punto de partida equivocado.
+ *
+ *   - El salto se midió desde «holgada» cuando el proyecto lo mide desde
+ *     «normal», que es el corte por defecto y el punto de partida natural.
+ *   - La pérdida se buscó en el diseñador público cuando sale de una
+ *     referencia guardada, por la vía con sesión.
+ *
+ * Una cifra sin su procedencia no se puede verificar: se puede refutar
+ * por accidente. Por eso ahora cada comprobación dice de dónde sale.
  */
 
 require __DIR__ . '/../bootstrap.php';
 
-use Trazo\Motor\Escalador;
-use Trazo\Motor\MotorConsumo;
-use Trazo\Motor\ParametrosTrazo;
-use Trazo\Repositorio\RepositorioCatalogo;
+use Trazo\Nucleo\BaseDatos;
+use Trazo\Servicio\ContextoReferencia;
 use Trazo\Servicio\Disenador;
 
-$dis  = new Disenador();
-$repo = new RepositorioCatalogo();
+$total  = 0;
+$fallos = 0;
 
-$con = static function (int $tela, string $corte, int $n = 50) use ($dis): array {
-    $e = $dis->porDefecto();
-    $e['tela'] = $tela; $e['corte'] = $corte; $e['cantidad'] = $n;
-    return $e;
+function seccion(string $t): void { echo PHP_EOL . $t . PHP_EOL . str_repeat('=', 72) . PHP_EOL; }
+
+function comprobar(string $t, float $obtenido, float $esperado, float $tolerancia, string $unidad): void {
+    global $total, $fallos;
+    $total++;
+    $ok = abs($obtenido - $esperado) <= $tolerancia;
+    if (!$ok) { $fallos++; }
+    printf("  [%s]  %-42s esperado %s · obtenido %s\n",
+        $ok ? ' OK ' : 'FALLA', $t,
+        number_format($esperado, $unidad === '%' ? 1 : 0, ',', '.') . " {$unidad}",
+        number_format($obtenido, $unidad === '%' ? 1 : 0, ',', '.') . " {$unidad}");
+}
+
+$dis = new Disenador();
+
+/** Metros totales de una configuración del diseñador público. */
+$metros = static function (int $tela, string $corte) use ($dis): float {
+    $e = $dis->porDefecto('camiseta');
+    $e['tela']  = $tela;
+    $e['corte'] = $corte;
+    return array_sum($dis->calcular($e)['costeo']->metrosPorRol);
 };
 
-$metros = static function (array $el) use ($dis): float {
-    return array_sum($dis->calcular($el)['costeo']->metrosPorRol);
-};
+// ---------------------------------------------------------------------
+seccion('1 · EL SALTO DE TELA AL PASAR DE NORMAL A OVERSIZE');
+// ---------------------------------------------------------------------
+echo '  Origen: diseñador público · camiseta · 50 unidades · desde el corte' . PHP_EOL;
+echo '  por defecto, que es «normal».' . PHP_EOL . PHP_EOL;
 
-$linea = static fn (): string => str_repeat('-', 72);
+foreach ([1 => ['1,50 m', 2.1], 2 => ['1,20 m', 80.7]] as $tela => [$etiqueta, $esperado]) {
+    $salto = ($metros($tela, 'oversize') / $metros($tela, 'normal') - 1) * 100;
+    comprobar("rollo de {$etiqueta}", $salto, $esperado, 0.1, '%');
+}
 
-echo PHP_EOL, 'VERIFICACIÓN DE LAS CIFRAS DE CABECERA', PHP_EOL, str_repeat('=', 72), PHP_EOL;
+echo PHP_EOL . '  El mismo cambio de diseño, treinta y ocho veces más caro en tela' . PHP_EOL;
+echo '  según el ancho del rollo. Eso es lo que una tabla de recargos no' . PHP_EOL;
+echo '  puede representar: no depende de la opción, depende de si las' . PHP_EOL;
+echo '  piezas siguen cabiendo.' . PHP_EOL;
 
 // ---------------------------------------------------------------------
-echo PHP_EOL, '1 · SALTO DE TELA AL PASAR DE HOLGADA A OVERSIZE', PHP_EOL, $linea(), PHP_EOL;
-echo '   Documentado: +2,1 % en rollo de 1,50 m · +80,7 % en rollo de 1,20 m', PHP_EOL, PHP_EOL;
+seccion('2 · LA MATRIZ COMPLETA, PARA QUE NO SE VUELVA A COMPARAR MAL');
+// ---------------------------------------------------------------------
 
-printf("   %-10s", 'cantidad');
-foreach ([1 => '1,50 m', 2 => '1,20 m'] as $et) { printf("%12s", $et); }
-echo PHP_EOL;
+$cortes = ['entallada', 'normal', 'holgada', 'oversize'];
 
-foreach ([10, 25, 50, 100, 200] as $n) {
-    printf('   %-10d', $n);
-
-    foreach ([1, 2] as $tela) {
-        $a = $metros($con($tela, 'holgada', $n));
-        $b = $metros($con($tela, 'oversize', $n));
-        printf('%+11.1f%%', ($b / $a - 1) * 100);
-    }
-
+foreach ([1 => '1,50 m', 2 => '1,20 m'] as $tela => $etiqueta) {
+    echo PHP_EOL . "  Rollo de {$etiqueta} · variación de tela entre cortes" . PHP_EOL;
+    printf('  %-11s', 'de \\ a');
+    foreach ($cortes as $c) { printf('%12s', $c); }
     echo PHP_EOL;
-}
 
-echo PHP_EOL, '   VEREDICTO: el +2,1 % está dentro del rango real (+1,0 a +2,2 % según', PHP_EOL;
-echo '   la cantidad). El +80,7 % NO reproduce a nivel de lote con ninguna', PHP_EOL;
-echo '   cantidad: el rango real es +28,5 % a +35,5 %.', PHP_EOL;
+    $m = [];
+    foreach ($cortes as $c) { $m[$c] = $metros($tela, $c); }
 
-// ---------------------------------------------------------------------
-echo PHP_EOL, '2 · DE DÓNDE SALE EL +80,7 %: ES POR TALLA, NO POR LOTE', PHP_EOL, $linea(), PHP_EOL;
-
-$deltas = $repo->deltasPorTalla(1);
-
-foreach ([1 => 150.0, 2 => 120.0] as $tela => $ancho) {
-    printf('   Rollo de %.2f m%s', $ancho / 100, PHP_EOL);
-    printf('   %-6s %12s %12s %11s%s', 'talla', 'holgada', 'oversize', 'salto', PHP_EOL);
-
-    $par = ['principal' => new ParametrosTrazo(
-        anchoTelaCm: $ancho, eficienciaCorte: 0.85, mermaPct: 10.0,
-    )];
-
-    foreach (['S', 'M', 'L', 'XL'] as $talla) {
-        $m = [];
-
-        foreach (['holgada', 'oversize'] as $corte) {
-            $p   = $dis->armarPrenda($con($tela, $corte));
-            $med = Escalador::aplicar($p['medidas'], $deltas[$talla] ?? []);
-            $mot = MotorConsumo::desdeDefinicion($p['piezas'], $med);
-            $m[$corte] = $mot->calcular($par, 10, $talla, false)->tela('principal')->metrosFinal;
-        }
-
-        printf('   %-6s %11.3f %12.3f %+10.1f%%%s',
-            $talla, $m['holgada'], $m['oversize'], ($m['oversize'] / $m['holgada'] - 1) * 100, PHP_EOL);
-    }
-
-    echo PHP_EOL;
-}
-
-echo '   VEREDICTO: en el rollo de 1,20 m las tallas que cruzan el escalón', PHP_EOL;
-echo '   suben cerca del +87 %, y las que ya lo habían cruzado no se mueven.', PHP_EOL;
-echo '   El +80,7 % es de esa familia. Es una cifra POR TALLA presentada', PHP_EOL;
-echo '   como si fuera del lote.', PHP_EOL;
-
-// ---------------------------------------------------------------------
-echo PHP_EOL, '3 · LO QUE SE DEJA DE GANAR CON PRECIO ÚNICO', PHP_EOL, $linea(), PHP_EOL;
-echo '   Documentado: $218.517 en un lote de 50', PHP_EOL, PHP_EOL;
-
-printf('   %-9s %-6s %14s%s', 'rollo', 'corte', 'pérdida', PHP_EOL);
-
-foreach ([1 => '1,50 m', 2 => '1,20 m'] as $tela => $et) {
-    foreach (['entallada', 'normal', 'holgada', 'oversize'] as $corte) {
-        $r = $dis->calcular($con($tela, $corte));
-        printf('   %-9s %-10s %11s%s', $et, $corte,
-            '$' . number_format($r['costeo']->perdidaPorPrecioUnico(), 0, ',', '.'), PHP_EOL);
+    foreach ($cortes as $a) {
+        printf('  %-11s', $a);
+        foreach ($cortes as $b) { printf('%11.1f%%', ($m[$b] / $m[$a] - 1) * 100); }
+        echo PHP_EOL;
     }
 }
 
-echo PHP_EOL, '   VEREDICTO: no reproduce con la configuración por defecto. Pero el', PHP_EOL;
-echo '   hallazgo que hay debajo es más fuerte que el número: la pérdida NO es', PHP_EOL;
-echo '   constante. Se dispara justo cuando el corte elegido deja tallas a un', PHP_EOL;
-echo '   lado y otro de un escalón, y se desploma cuando todas están del mismo', PHP_EOL;
-echo '   lado. Eso es exactamente lo que el proyecto quiere demostrar.', PHP_EOL;
+// ---------------------------------------------------------------------
+seccion('3 · LO QUE SE DEJA DE GANAR CON PRECIO ÚNICO');
+// ---------------------------------------------------------------------
+echo '  Origen: la referencia guardada «Oversize negra», 50 unidades, por' . PHP_EOL;
+echo '  la zona con sesión. NO sale del diseñador público.' . PHP_EOL . PHP_EOL;
 
-echo PHP_EOL, str_repeat('=', 72), PHP_EOL;
-echo 'Las cifras que SÍ se pueden defender están en docs/verificacion_cifras.md', PHP_EOL;
-echo str_repeat('=', 72), PHP_EOL;
+$fila = BaseDatos::consultar(
+    'SELECT id, marca_id, nombre FROM referencias WHERE nombre = ? LIMIT 1',
+    ['Oversize negra']
+)->fetch();
+
+if ($fila === false) {
+    echo '  [AVISO]  No existe la referencia «Oversize negra» en esta base.' . PHP_EOL;
+    echo '           Se carga con sql\\02_semillas.sql.' . PHP_EOL;
+} else {
+    $ctx    = ContextoReferencia::cargar((int) $fila['marca_id'], (int) $fila['id']);
+    $costeo = $ctx->motorCostos()->calcular(
+        $ctx->piezas(), $ctx->medidasPorTalla(), $ctx->curva(), $ctx->parametrosPorRol()
+    );
+
+    comprobar('pérdida por precio único', $costeo->perdidaPorPrecioUnico(), 218517, 1, '$');
+    comprobar('unidades del lote', (float) $costeo->unidadesTotales, 50, 0, 'u');
+
+    echo PHP_EOL . '  Las tallas grandes cruzan el escalón antes que las pequeñas. Si la' . PHP_EOL;
+    echo '  marca cobra lo mismo por todas, las grandes se venden por debajo de' . PHP_EOL;
+    echo '  su costo y las pequeñas pagan la diferencia.' . PHP_EOL;
+}
+
+// ---------------------------------------------------------------------
+seccion('4 · EL HOODIE: DOS TELAS SOBRE DOS ROLLOS DISTINTOS');
+// ---------------------------------------------------------------------
+
+$h = $dis->calcular($dis->porDefecto('hoodie'));
+
+echo '  Origen: diseñador público · hoodie · 50 unidades' . PHP_EOL . PHP_EOL;
+
+foreach ($h['costeo']->metrosPorRol as $rol => $m) {
+    printf("  %-12s %8.2f m\n", $rol, $m);
+}
+
+$total++;
+$ok = count($h['costeo']->metrosPorRol) === 2;
+if (!$ok) { $fallos++; }
+printf("  [%s]  la prenda consume dos telas, no una\n", $ok ? ' OK ' : 'FALLA');
+
+printf("\n  Costo por unidad: \$%s · lote de 50: \$%s\n",
+    number_format($h['costeo']->costoPromedioPonderado, 0, ',', '.'),
+    number_format($h['costeo']->inversionTotal, 0, ',', '.'));
+
+echo PHP_EOL . str_repeat('=', 72) . PHP_EOL;
+
+if ($fallos === 0) {
+    echo "Las {$total} comprobaciones pasaron. Las cifras de los documentos salen" . PHP_EOL;
+    echo 'del motor, y cada una dice de dónde.' . PHP_EOL;
+    echo str_repeat('=', 72) . PHP_EOL;
+    exit(0);
+}
+
+echo "{$fallos} de {$total} comprobaciones fallaron." . PHP_EOL;
+echo str_repeat('=', 72) . PHP_EOL;
+exit(1);

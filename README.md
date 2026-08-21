@@ -336,3 +336,33 @@ logotipo.
 
 Proyecto formativo. Sin licencia declarada por ahora: si quieres usar algo,
 escríbeme.
+
+---
+
+## El hoodie: dos telas, dos rollos
+
+Hasta la fase C el tipo de prenda estaba **quemado en el código**:
+`Disenador` llamaba a `tipoPrenda(1)`, `medidasBase(1)`, `piezas(1)` y
+`deltasPorTalla(1)`. Solo existía la camiseta.
+
+Ahora cada prenda declara en `config/disenador.php` con qué tipo del catálogo
+se corresponde, **qué preguntas se le hacen** y qué roles de tela lleva sin
+preguntar:
+
+| | Camiseta | Hoodie |
+|---|---|---|
+| Preguntas | corte, largo, **manga**, bolsillo, decoración, tela | corte, largo, bolsillo, decoración, tela |
+| Telas que se ofrecen | jersey de 1,50 m o de 1,20 m | felpa de 1,80 m |
+| Telas que trae sin preguntar | — | **rib de 0,90 m** en puños y pretina |
+| Ancho de pecho | 48 / 52 / 56 / 60 cm | 56 / 60 / 64 / 68 cm |
+| Costo por unidad, 50 u | $17.158 | $46.188 |
+
+**El rib no se elige: viene con la prenda.** Pero se traza sobre su propio
+rollo, la mitad de ancho que la felpa, así que aporta sus propios metros:
+77,94 m de felpa más 16,98 m de rib para un lote de 50.
+
+Un hoodie no pregunta por la manga porque siempre es de manga larga, y un
+hoodie holgado no mide lo mismo que una camiseta holgada. Por eso
+`sanear()` resuelve la prenda **primero**: de ella depende qué preguntas
+existen. Pedir un hoodie con manga de camiseta no es un error que haya que
+reportar — es una opción que no existe.

@@ -1,0 +1,106 @@
+    // -----------------------------------------------------------------
+    // QUÉ PRENDA
+    // -----------------------------------------------------------------
+    // Cada prenda declara con qué tipo del catálogo se corresponde, qué
+    // preguntas se le hacen, en qué telas se puede hacer y qué roles de
+    // tela lleva SIN preguntar.
+    //
+    // Ese último punto es lo que hace distinto al hoodie: lleva felpa en
+    // el cuerpo y rib en puños y pretina. El rib no se elige —viene con
+    // la prenda— pero se traza sobre un rollo de 90 cm, la mitad de
+    // ancho que la felpa. O sea que una misma prenda tiene DOS escalones
+    // distintos, uno por rollo.
+    //
+    // «sustituye» permite que una prenda cambie las opciones de un grupo
+    // sin duplicar el grupo entero: un hoodie holgado no mide lo mismo
+    // que una camiseta holgada.
+    // -----------------------------------------------------------------
+    'prenda' => [
+        'titulo'  => '¿Qué vas a mandar a hacer?',
+        'ayuda'   => null,
+        'defecto' => 'camiseta',
+        'opciones' => [
+
+            'camiseta' => [
+                'nombre'  => 'Camiseta',
+                'detalle' => 'La de siempre',
+                'tipo_prenda_id' => 1,
+                'grupos'  => ['corte', 'largo', 'manga', 'bolsillo', 'decoracion', 'tela'],
+                'telas'   => [1, 2],
+                'roles_fijos' => [],
+                'confeccion'  => ['base' => 6500, 'bolsillo' => 1200, 'manga_larga' => 900],
+            ],
+
+            'hoodie' => [
+                'nombre'  => 'Hoodie',
+                'detalle' => 'Capucha y bolsillo canguro',
+                'tipo_prenda_id' => 3,
+                // Sin grupo «manga»: un hoodie es de manga larga y ya.
+                'grupos'  => ['corte', 'largo', 'bolsillo', 'decoracion', 'tela'],
+                'telas'   => [3],
+                // El rib no se pregunta: viene con la prenda. Insumo 4,
+                // rollo de 90 cm.
+                'roles_fijos' => ['rib' => 4],
+                'confeccion'  => ['base' => 14000, 'bolsillo' => 1800, 'manga_larga' => 0],
+
+                'sustituye' => [
+                    'corte' => [
+                        'titulo' => '¿Cómo te gusta que quede?',
+                        'ayuda'  => 'Un hoodie siempre queda más suelto que una camiseta.',
+                        'defecto' => 'normal',
+                        'opciones' => [
+                            'entallada' => ['nombre' => 'Ajustado', 'detalle' => 'Pegado al cuerpo',
+                                            'medidas' => ['ancho_pecho' => 56, 'ancho_manga' => 20]],
+                            'normal'    => ['nombre' => 'Normal',   'detalle' => 'Como un buzo corriente',
+                                            'medidas' => ['ancho_pecho' => 60, 'ancho_manga' => 22]],
+                            'holgada'   => ['nombre' => 'Holgado',  'detalle' => 'Cómodo, con aire',
+                                            'medidas' => ['ancho_pecho' => 64, 'ancho_manga' => 24]],
+                            'oversize'  => ['nombre' => 'Oversize', 'detalle' => 'Bien suelto, hombro caído',
+                                            'medidas' => ['ancho_pecho' => 68, 'ancho_manga' => 27]],
+                        ],
+                    ],
+                    'largo' => [
+                        'titulo' => '¿Qué tan largo?',
+                        'ayuda'  => 'Del hombro hasta abajo, sin contar la pretina.',
+                        'defecto' => 'normal',
+                        'opciones' => [
+                            'corta'  => ['nombre' => 'Cortico', 'detalle' => 'Tipo crop, arriba de la cadera',
+                                         'medidas' => ['largo_total' => 62]],
+                            'normal' => ['nombre' => 'Normal',  'detalle' => 'Lo de siempre',
+                                         'medidas' => ['largo_total' => 70]],
+                            'larga'  => ['nombre' => 'Largo',   'detalle' => 'Cae sobre la cadera',
+                                         'medidas' => ['largo_total' => 76]],
+                        ],
+                    ],
+                    'bolsillo' => [
+                        'titulo' => '¿Le ponemos bolsillo canguro?',
+                        'ayuda'  => 'El de adelante, donde uno mete las manos.',
+                        'defecto' => 'si',
+                        'opciones' => [
+                            'no' => ['nombre' => 'Sin bolsillo', 'detalle' => 'Más limpio adelante'],
+                            'si' => [
+                                'nombre'  => 'Con canguro',
+                                'detalle' => 'Lo normal en un hoodie',
+                                'medidas' => ['ancho_bolsillo' => 32, 'alto_bolsillo' => 21],
+                                'piezas'  => [[
+                                    'clave' => 'bolsillo', 'nombre' => 'Bolsillo canguro',
+                                    'tela' => 'principal', 'cantidad' => 1,
+                                    'ancho' => ['medida' => 'ancho_bolsillo', 'factor' => 1, 'holgura_cm' => 2],
+                                    'alto'  => ['medida' => 'alto_bolsillo',  'factor' => 1, 'holgura_cm' => 2],
+                                ]],
+                            ],
+                        ],
+                    ],
+                    'tela' => [
+                        'titulo' => '¿En qué tela?',
+                        'ayuda'  => 'Los puños y la pretina van en rib, que viene con la prenda.',
+                        'defecto' => 3,
+                        'opciones' => [
+                            3 => ['nombre' => 'Felpa francesa', 'detalle' => 'La de los buzos · rollo de 1,80 m'],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ],
+

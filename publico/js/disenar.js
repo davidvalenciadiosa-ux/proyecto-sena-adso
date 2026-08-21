@@ -316,6 +316,7 @@
            argumento: no basta con decir que las grandes cuestan más — hay
            que decir POR QUÉ y desde cuándo. */
         var cruce = {};
+        var fuera = (eje && eje.fuera_de_regla) || {};
         var elegido = null;
 
         if (eje && eje.fichas) {
@@ -346,6 +347,15 @@
                 linea = '<span class="talla-u' + (ya ? ' cruzada' : '') + '">'
                     + (ya ? 'ya saltó · ' : 'salta en ')
                     + corte.toString().replace('.', ',') + ' cm</span>';
+            } else if (fuera[t.talla] === 'antes') {
+                /* Su escalón queda a la izquierda de la primera opción:
+                   ya lo cruzó desde antes de empezar. Es el caso de la XL,
+                   que es la que más pecho suma. Callarlo sería peor que
+                   decirlo: la talla más cara se quedaba sin explicación. */
+                d.className += ' talla-cruzada';
+                linea = '<span class="talla-u cruzada">saltó desde la primera</span>';
+            } else if (fuera[t.talla] === 'despues') {
+                linea = '<span class="talla-u">no salta con ninguna</span>';
             }
 
             d.innerHTML =
@@ -372,7 +382,8 @@
 
             tallas.forEach(function (t) {
                 total++;
-                if (cruce[t.talla] !== undefined && elegido !== null && elegido >= cruce[t.talla]) {
+                if (fuera[t.talla] === 'antes'
+                    || (cruce[t.talla] !== undefined && elegido !== null && elegido >= cruce[t.talla])) {
                     cruzadas++;
                 }
             });

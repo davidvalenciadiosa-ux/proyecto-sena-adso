@@ -51,6 +51,17 @@ final class EjeEscalon
     /** @var array<string, mixed> */
     private array $catalogo;
 
+    /**
+     * Tallas cuyo escalón cae fuera de la regla.
+     *
+     * «antes» = lo cruzó a la izquierda de la primera opción, o sea que
+     * ya está del otro lado desde el principio. «despues» = no lo cruza
+     * con ninguna de las opciones que hay.
+     *
+     * @var array<string, string>
+     */
+    private array $fuera = [];
+
     public function __construct(
         private readonly Disenador $disenador = new Disenador(),
         private readonly RepositorioCatalogo $repoCatalogo = new RepositorioCatalogo(),
@@ -157,6 +168,7 @@ final class EjeEscalon
             $max + max($desplazamiento),
         );
 
+        $this->fuera = [];
         $marcas = $this->marcas($umbrales, $desplazamiento, $min, $max);
 
         // --- El salto de tela de cada opción -------------------------
@@ -197,6 +209,7 @@ final class EjeEscalon
             'varias_telas'   => count($telas) > 1,
             'fichas'         => $fichas,
             'marcas'         => $marcas,
+            'fuera_de_regla' => $this->fuera,
         ];
     }
 
@@ -221,7 +234,18 @@ final class EjeEscalon
             foreach ($desplazamiento as $talla => $delta) {
                 $enLaEscala = (float) $u['medida_cm'] - $delta;
 
-                if ($enLaEscala < $min || $enLaEscala > $max) {
+                // Fuera de la regla no se dibuja marca —no hay dónde—,
+                // pero sí se anota. Una talla cuyo escalón queda a la
+                // izquierda de la primera opción ya lo cruzó desde antes
+                // de empezar, y eso es información, no silencio: es
+                // justo el caso de la XL, que es la que más pecho suma.
+                if ($enLaEscala < $min) {
+                    $this->fuera[(string) $talla] = 'antes';
+                    continue;
+                }
+
+                if ($enLaEscala > $max) {
+                    $this->fuera[(string) $talla] ??= 'despues';
                     continue;
                 }
 

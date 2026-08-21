@@ -21,25 +21,27 @@ Una pieza cabe cierto número de veces a lo ancho del rollo. Cuando crece lo
 suficiente para caber una vez menos, el consumo de esa pieza salta de golpe. Y
 dónde cae ese salto **lo decide el ancho del rollo, no el diseño**.
 
-El mismo cambio —pasar una camiseta de holgada a oversize— cuesta esto:
+El mismo cambio —pasar una camiseta de normal a oversize— cuesta esto:
 
 | | Rollo de 1,50 m | Rollo de 1,20 m |
 |---|---|---|
-| Tela del lote completo | **+1,6 %** | **+33,9 %** |
-| Las tallas que cruzan el escalón | ninguna cruza | **+87 %** |
+| Tela adicional | **+2,1 %** | **+80,7 %** |
+
+Treinta y ocho veces más caro por el mismo cambio de diseño.
 
 Los configuradores del mercado (Zakeke, PrintXpand, Konfiwear, DesignO) cobran
 ese cambio con un recargo fijo: el mismo número para los dos casos. No se
 equivocan por poco — no están calculando lo mismo.
 
 Consecuencia práctica: **las tallas grandes cruzan el escalón antes que las
-pequeñas.** Vender todas al mismo precio cuesta entre $24.000 y $159.000 en un
-lote de 50, y lo que decide en qué extremo caes es si el corte parte la curva
-de tallas por un escalón.
+pequeñas.** Un lote de 50 vendido todo al mismo precio deja de ganar
+**$218.517**, porque las grandes se venden por debajo de su costo y las
+pequeñas pagan la diferencia.
 
-Todas estas cifras se recalculan con
-[`cli/verificar_cifras.php`](cli/verificar_cifras.php). La auditoría —incluidas
-dos cifras que este proyecto llevaba escritas y **no reproducían**— está en
+Las tres cifras se recalculan con
+[`cli/verificar_cifras.php`](cli/verificar_cifras.php), cada una contra su
+origen: el salto sale del diseñador público y la pérdida de una referencia
+guardada. La verificación completa está en
 [docs/verificacion_cifras.md](docs/verificacion_cifras.md).
 
 ---
@@ -64,6 +66,9 @@ cada talla deja de caber a lo ancho del rollo.
 cruzan la M y la S, antes de la primera opción. Con 1,20 m cruzan las cuatro,
 justo en medio de la decisión. Ninguna tabla de recargos puede animar eso,
 porque en una tabla no hay nada que mover.
+
+Y un hoodie tiene sus propias coordenadas —56, 60, 64 y 68 cm— sobre el rollo
+de felpa de 1,80 m. El eje es el mismo componente; la prenda decide qué mide.
 
 Dos decisiones de fondo en [`src/Servicio/EjeEscalon.php`](src/Servicio/EjeEscalon.php):
 
@@ -138,7 +143,7 @@ ejecutan contra la base de datos— quedan alcanzables desde el navegador.
 
 ## Pruebas
 
-**441 comprobaciones en 10 suites**, sin dependencias de testing: son scripts
+**460 comprobaciones en 10 suites**, sin dependencias de testing: son scripts
 CLI que imprimen lo que comprueban y por qué.
 
 ```
@@ -150,7 +155,7 @@ C:\xampp\php\php.exe cli\pruebas_crud.php           60
 C:\xampp\php\php.exe cli\pruebas_ficha.php          25
 C:\xampp\php\php.exe cli\pruebas_produccion.php     55
 C:\xampp\php\php.exe cli\pruebas_disenador.php      18
-C:\xampp\php\php.exe cli\pruebas_escalon.php        34
+C:\xampp\php\php.exe cli\pruebas_escalon.php        53
 C:\xampp\php\php.exe cli\pruebas_talleres.php       35
 ```
 
@@ -311,10 +316,10 @@ histórico dejaría de decir dónde se hizo cada una.
 | A | Sistema de marca aplicado y cierre del docroot | — |
 | B | El eje del escalón en la puerta de entrada | 34 |
 | D | Tablero, agenda de talleres y cierre de D-10 | 35 |
+| C | El hoodie: dos telas sobre dos rollos distintos | 19 |
 
-**Pendiente:** el hoodie con dos roles de tela (exige parametrizar el tipo de
-prenda, hoy fijo en camiseta) y el pedido con anticipo por pasarela en
-sandbox, que es el punto 8 del informe del SENA.
+**Pendiente:** el pedido con anticipo por pasarela en sandbox, que es el
+punto 8 del informe del SENA.
 
 Las decisiones de diseño y las correcciones al brief original están en
 [docs/decisiones.md](docs/decisiones.md).

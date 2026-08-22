@@ -47,42 +47,84 @@ tumolde.co      LIBRE
 
 ## 2 · LOGO
 
-Los moldes de papel llevan un **ojal reforzado** por el que se cuelgan
-del gancho en el taller. Ese detalle es el logotipo:
+El símbolo es una **M formada por dos piezas de patronaje enfrentadas**.
+No es una letra decorada con motivos de costura: son dos piezas de verdad,
+puestas frente a frente, y la V donde se encuentran es el vértice de la M.
 
-```
-M ⊙ L D E
-```
+**Anatomía** — todo lo que se ve viene del oficio:
 
-La **O de MOLDE es ese ojal**: un círculo con su anillo de refuerzo.
+| Elemento | Qué es |
+|---|---|
+| Hombro | Cae hacia afuera, como en una pieza real |
+| Sisa | El hueco del brazo, en el canto exterior de la pieza |
+| Piquete de registro | Marca de unión real, no adorno |
+| Vértice | Donde encajan las dos piezas |
+| Piquete de dobladillo | Abajo, en el pie de cada pieza |
+
+**Cómo se produjo el maestro.** El original era un mapa de bits. El vector
+se obtuvo **trazándolo** —Moore-neighbour tracing más Douglas-Peucker a
+1,2 px— y no redibujando algo parecido a ojo: **90 vértices** en retícula
+240 × 203. La versión **micro** se deriva del maestro simplificando a 43
+vértices, que es exactamente el detalle que desaparece a 16 px. El
+wordmark ya está en curvas: ningún archivo depende de una fuente instalada.
 
 **Criterios que cumple**
 
 | Criterio | Cómo se resuelve |
 |---|---|
-| Reconocible en 16 px (favicon) | El ojal solo, sin la palabra |
-| Legible fotocopiado en blanco y negro | Sin gradientes ni color de fondo; solo trazo |
-| Del oficio, no genérico | El ojal solo lo reconoce quien ha visto un molde real |
-| Escalable | Trazado vectorial, sin imagen de mapa de bits |
+| Reconocible en 16 px | La versión Micro, derivada del maestro |
+| Legible fotocopiado | Sin gradientes ni fondo; masa sólida |
+| Del oficio, no genérico | Las sisas y los piquetes solo los reconoce quien ha visto un molde |
+| Escalable | Trayecto vectorial puro |
 
-**Paleta**: verde profundo `#1F5C4A` (el color de los moldes industriales
-y del hilo de referencia), tinta `#17181A`, papel `#F5F4F1`.
+**Archivos:** `marca/MOLDE_Primary_Green.svg` (lockup con descriptor),
+`MOLDE_Compact_*`, `MOLDE_Symbol_*`, `MOLDE_Micro.svg`.
+
+**Paleta:** verde `#1F5C4A`, descriptor `#2E3A40`, tinta `#17181A`, papel
+`#F5F4F1`. **El verde ocupa entre el 5 y el 15 % de cualquier pieza** —
+regla fija del manual.
+
+> **Pendiente antes de invertir en papelería:** consultar la base de signos
+> distintivos de la SIC por «MOLDE» en clase 42 (software) y clase 25
+> (prendas de vestir).
 
 ---
 
 ## 3 · SLOGAN
 
-### **«Antes de cortar, sabes cuánto.»**
+### Idea central · **«De la idea al costo real.»**
 
-Recoge la verdad del oficio —la tela cortada no se descorta— y la
-promesa del producto en una sola línea.
+Concepto rector de comunicación. Nombra el recorrido entero: se parte de
+una prenda, se personaliza, se define material, se estima talla por talla,
+se produce, y lo que pasó en el taller vuelve a entrar.
 
-**Alternativas evaluadas**
+> **Regla del manual: la idea central NO va debajo del logotipo.** Lo que
+> va debajo del logotipo es el descriptor.
 
-| Slogan | Uso recomendado |
+### Descriptor · **«Software de costeo para confección»**
+
+Va con el lockup, en gris, bajo la palabra. Dice la categoría a quien
+nunca ha oído el nombre.
+
+### La promesa · para hablar, no para imprimir
+
+> Antes de producir, MOLDE te ayuda a entender qué estás haciendo y cuánto
+> puede costarte hacerlo.
+
+Es lo que se contesta cuando alguien pregunta «¿y eso para qué sirve?».
+
+### Encabezado del sitio público
+
+> **Arma tu camiseta y mira cuánto cuesta hacerla.**
+
+Es una invitación a hacer algo, no un dato. La cifra aparece después, en
+el caso propio de la persona, que es donde se cree.
+
+### Descartado
+
+| Frase | Por qué |
 |---|---|
-| «Diseña. Mira el precio real. Mándala a hacer.» | Encabezado del sitio público (descriptivo) |
-| «El precio sale de la tela, no de una lista.» | Sustentación y material técnico (el diferenciador literal) |
+| ~~«Antes de cortar, sabes cuánto.»~~ | Se descartó al cerrar la identidad el 20 de agosto de 2026. Quedó escrita en la versión del 19 de este mismo informe y desde ahí se coló en material posterior. **No se usa.** |
 
 ---
 
